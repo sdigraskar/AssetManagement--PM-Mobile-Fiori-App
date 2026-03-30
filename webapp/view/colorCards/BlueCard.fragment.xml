@@ -1,0 +1,261 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns:uxap="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<VBox class="cfg_card cfg_blueCard" visible="{=${Color>/selectedColor} === 'Blue' }">
+		<HBox class="cfg_colorFraming">
+			<Title text="{i18n>ttlAnomalyCard}" class="cfg_cardBigTitle cfg_Subtitle cfg_ColoredSubtitle"></Title>
+		</HBox>
+		
+		<HBox class="cfg_topCardSection" >
+			<VBox width="50%">
+				
+				<HBox fitContainer="true" class="cfg_centeredFrame">
+					<HBox fitContainer="true" width="50%" class="cfg_centeredFrame">
+						<Image src="images/campofrio.png" width="3rem" />
+					</HBox>
+					<HBox fitContainer="true" width="50%" class="cfg_centeredFrame">
+						<Text text="{i18n>txtTPM}" class="cfg_cardTitle"/>
+					</HBox>
+				</HBox>
+				
+				<HBox class="cfg_colorFraming">
+					<Text text="{i18n>txtOperator}" class="cfg_Subtitle cfg_ColoredSubtitle"/>
+				</HBox>
+				<HBox class="cfg_bigFrame">
+					<Text text="{i18n>txtDetectedAnomalies}" class="cfg_Subtitle"/>
+				</HBox>
+			</VBox>
+			
+			<VBox width="50%">
+				<HBox class="cfg_bigFrame" width="100%">
+					<Text text="{i18n>txtStages}" >
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Text>
+					<SegmentedButton selectedKey="ko" >
+						<layoutData>
+							<FlexItemData growFactor="10" />
+						</layoutData>
+						<items>
+							<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+							<SegmentedButtonItem text="0" key="0"/>
+							<SegmentedButtonItem text="1" key="1"/>
+							<SegmentedButtonItem text="2" key="2"/>
+							<SegmentedButtonItem text="3" key="3"/>
+							<SegmentedButtonItem text="4" key="4"/>
+							<SegmentedButtonItem text="5" key="5"/>
+							<SegmentedButtonItem text="6" key="6"/>
+							<SegmentedButtonItem text="7" key="7"/>
+						</items>
+					</SegmentedButton>
+				</HBox>
+				
+				<HBox class="cfg_bigFrame" width="100%">
+					<Text text="{i18n>txtPriority}" >
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Text> 
+					<SegmentedButton selectedKey="ko" >
+						<layoutData>
+							<FlexItemData growFactor="10" />
+						</layoutData>
+						<items>
+							<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+							<SegmentedButtonItem text="A" key="A"/>
+							<SegmentedButtonItem text="B" key="B"/>
+							<SegmentedButtonItem text="C" key="C"/>
+						</items>
+					</SegmentedButton>
+				</HBox>
+			</VBox>
+		</HBox>
+		<HBox class="cfg_MiddleCardSection" width="100%">
+				<form:Form editable="true" width="100%">
+					<form:layoutData>
+						<FlexItemData growFactor="1" />
+					</form:layoutData>
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement label="{i18n>lblTeam}">
+									<form:fields>
+										<Input value="{Card>/bcTeam}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblFoundBy}" >
+									<form:fields>
+										<ComboBox id="idFoundByBlue" items="{ path: 'Users>/', sorter: { path: 'text' } }" selectedKey="{Card>/bcFoundBy}">
+											<core:Item key="{Users>USERNAME}" text="{Users>FIRSTNAME} {Users>LASTNAME} - {Users>USERNAME}" />
+										</ComboBox>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				
+				<form:Form editable="true" >
+					<form:layoutData>
+						<FlexItemData growFactor="1" />
+					</form:layoutData>
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement label="{i18n>lblSection}">
+									<form:fields>
+										<Input />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblDate}" >
+									<form:fields>
+										<DatePicker dateValue="{Card>/bcDate}" displayFormat="dd-MM-yyyy"/>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				
+				<form:Form editable="true" class="cfg_cardNumberFrame" >
+					<form:layoutData>
+						<FlexItemData growFactor="1" />
+					</form:layoutData>
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement label="{i18n>lblCardNumber}" >
+									<form:fields>
+										<Input enabled="false"/>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+		</HBox>
+		
+		<VBox  width="100%">
+			<Title text="{i18n>ttlAnomalyTypes}" class="cfg_cardTitle"></Title>
+			<form:Form editable="true" width="100%">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="10" labelSpanL="10" labelSpanM="10" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblLeakage}">
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblDamageParts}" >
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblDeviation}" >
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblContaminationSource}" >
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblDefectsSource}">
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblHardAccess}" >
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblLubrication}">
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblOthers}" >
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</VBox>
+		<VBox class="cfg_BottomCardSection" width="100%">
+			<Title text="{i18n>ttlAnomalyDescription}" class="cfg_cardTitle"></Title>
+			<TextArea width="96%" class="cfg_cardTextArea"/>
+		</VBox>
+		
+		<VBox class="cfg_BottomCardSection" width="100%">
+			<form:Form editable="true" width="100%">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="10" labelSpanL="10" labelSpanM="10" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblNaturalDeterioration}">
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblForcedDeterioration}">
+								<form:fields>
+									<CheckBox />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblEstimatedTime}" >
+								<form:fields>
+									<Input />
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</VBox>
+		<HBox class="cfg_colorFraming cfg_bottomFrame">
+			<Text text="{i18n>txtSaveCardForControl}" class="cfg_Subtitle cfg_ColoredSubtitle">
+				<layoutData>
+					<FlexItemData growFactor="10" />
+				</layoutData>
+			</Text>
+			<Image src="images/LogoSigmaHeader.png" width="3rem" press="goToLaunchPad">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+			</Image>
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>

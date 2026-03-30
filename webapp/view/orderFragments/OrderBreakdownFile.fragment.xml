@@ -1,0 +1,84 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout" >
+	<Dialog id="OrderBreakdownFile" title="{i18n>completeForm}"> 
+		<content>
+			<form:Form id="idBreakdownForm" editable="true" width="500px" heigth="75%">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>idBreakdownFormTitle}: "  textAlign="Left">
+									</Label>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="newStandarsBreakdownMA" text="{i18n>newStandarsBreakdownMA}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="newStandarsBreakdownPM" text="{i18n>newStandarsBreakdownPM}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="visualAidsBreakdown" text="{i18n>visualAidsBreakdown}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="visualPokaYokeBreakdown" text="{i18n>visualPokaYokeBreakdown}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="OPLsBreakdown" text="{i18n>OPLsBreakdown}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+										<CheckBox id="otherBreakdown" text="{i18n>otherBreakdown}" select="handleChangeCheckBreakdown"></CheckBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>lblComments}: "  textAlign="Left">
+									</Label>
+									<!--<Input id="idNotificationTxt" value="{NotifOper>/Ltxa1}" maxLength="40"/>-->
+									<TextArea id="idCommentBreakdown"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>responsibleBreakdownForm}: "  textAlign="Left">
+									</Label>
+									<Select id="idResponsibleBreakdownForm" items="{Workcenter>/}" forceSelection="false"
+										icon="sap-icon://filter" autoAdjustWidth="true" >
+										<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idDateBreakdownForm" label="{i18n>lblDateBreakdown}" >
+								<form:fields>
+									<!--<Label text="{i18n>idDateBreakdown}: " required="true" textAlign="Left">-->
+									<DateTimePicker id="idDatePickerBreakdown" 
+										placeholder="{i18n>lblDateBreakdownField}"
+										displayFormat = "dd/MM/yyyy HH:mm:ss"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button id="idBtnSendBreakdown" text="{i18n>btnAccept}" icon="sap-icon://accept" press="handleBreakdownSubmit" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleBreakdownCancel" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

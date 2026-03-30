@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Dialog id="FavoriteSearchName" title="{i18n>titleFavoriteSearchName}" contentWidth="30rem">
+		<content>
+				<Input id="FilterNameInput"></Input>
+		</content>
+		<buttons>
+			<Button text="{i18n>globalSave}" icon="sap-icon://add-favorite" type="Accept" press="saveFavoriteNameDialog" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="closeFavoriteNameDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

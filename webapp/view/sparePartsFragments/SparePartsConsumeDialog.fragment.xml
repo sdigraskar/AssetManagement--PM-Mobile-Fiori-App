@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout">
+	<Dialog id="SparePartsConsumeDialog" title="{i18n>tltConsume}">
+		<content>
+			<form:Form editable="true" width="500px">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement id="SparePartsConsumeLbl" label="{i18n>lblQuantityToConsume}">
+								<form:fields>
+									<Input id="idConsumeQuantity" type="Number" liveChange="onChangeCant">
+										<layoutData>
+											<l:GridData span="XL10 L10 M10 S10"/>
+										</layoutData>
+									</Input>
+									<Input id="idConsumeUnit" enabled="false">
+										<layoutData>
+											<l:GridData span="XL1 L1 M1 S2"/>
+										</layoutData>
+									</Input>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnAccept}" icon="sap-icon://accept" press="handleConsumeSubmit" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleConsumeCancel" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

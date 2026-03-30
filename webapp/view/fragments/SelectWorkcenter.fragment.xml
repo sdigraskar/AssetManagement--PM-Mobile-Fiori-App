@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="SelectWorkcenterDialog"
+		title="{i18n>selectWorkcenterDialogTitle}"
+		search=".onSearch"
+		confirm=".onDialogWorkcenterClose"
+		cancel=".onDialogWorkcenterClose"
+		showClearButton="true"
+		contentHeight="24rem"
+		contentWidth="30rem"
+		class="selectWorkcenterDialog"
+		items="{workcenterList>/}">
+		<StandardListItem
+			title="{workcenterList>ARBPL}"
+			description="{workcenterList>KTEXT}"
+			type="Active" />
+	</SelectDialog>
+</core:FragmentDefinition>

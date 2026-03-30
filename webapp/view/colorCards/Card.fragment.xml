@@ -1,0 +1,483 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns:uxap="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<VBox id="idCard" class="cfg_card" >
+		<!--HBox class="cfg_colorFraming"-->
+			<Toolbar class="cfg_colorFraming">
+				<ToolbarSpacer/>
+				<Title text="{i18n>ttlAnomalyCard}" class="cfg_cardBigTitle cfg_Subtitle cfg_ColoredSubtitle"></Title>
+				<ToolbarSpacer/>
+				<Text text="{path:'Card>/cardStatusTxt',formatter: '.orasCheck'}" class="cfg_Subtitle cfg_ColoredSubtitle"></Text>
+			</Toolbar>
+		<!--/HBox-->
+		
+		<HBox class="cfg_topCardSection" >
+			<VBox width="50%">
+				
+				<HBox fitContainer="true" class="cfg_centeredFrame">
+					<HBox fitContainer="true" width="50%" class="cfg_centeredFrame">
+						<Image src="images/LOGOTPM.png" width="5rem" />
+					</HBox>
+					<HBox fitContainer="true" width="50%" class="cfg_centeredFrame">
+						<Text text="{i18n>txtTPM}" class="cfg_cardTitle"/>
+					</HBox>
+				</HBox>
+				
+				<HBox class="cfg_colorFraming">
+					<Text id="idTypeCard" class="cfg_Subtitle cfg_ColoredSubtitle"/><!--text="{i18n>txtOperator}" -->
+				</HBox>
+				<HBox class="cfg_bigFrame">
+					<VBox>
+					<Text text="{i18n>txtDetectedAnomalies}" class="cfg_Subtitle"/>
+					
+					</VBox>				
+				</HBox>
+				
+				<VBox visible="{= ${Card>/cardStatusCod} === 'E0015'}">	<!--Se muestra en caso de cierre--> 
+					<form:Form editable="false" width="100%"  title="{Card>/cardStatusTxt}">
+						<form:layoutData>
+							<FlexItemData growFactor="1" />
+						</form:layoutData>
+						<form:layout>
+							<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+								emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true"/>
+						</form:layout>
+						<form:formContainers>
+							<form:FormContainer>
+								<form:formElements>
+									<form:FormElement label="{i18n>lblResolutionDate}">
+										<form:fields>
+											<DatePicker editable="false" dateValue="{Card>/Ausbs}" displayFormat="dd-MM-yyyy"/>
+										</form:fields>
+									</form:FormElement>
+									<form:FormElement label="{i18n>lblResolutionAction}" >
+										<form:fields>
+											<Text text="{Card>/Urstx}"></Text>
+										</form:fields>
+									</form:FormElement>
+									<form:FormElement label="{i18n>lblComments}">
+										<form:fields>
+											<TextArea editable="false" value="{Card>/cancelComment}"></TextArea>
+										</form:fields>
+									</form:FormElement>
+								</form:formElements>
+							</form:FormContainer>
+						</form:formContainers>
+					</form:Form>
+				</VBox>
+				
+				<VBox visible="{= RegExp('E0016', 'g').test(${Card>/cardStatusCod})}">	<!--Se muestra en caso de Anulación--> 
+				
+					<form:Form editable="false" width="100%" title="{Card>/cardStatusTxt}">
+						<form:layoutData>
+							<FlexItemData growFactor="1" />
+						</form:layoutData>
+						<form:layout>
+							<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+								emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true"/>
+						</form:layout>
+						<form:formContainers>
+							<form:FormContainer>
+								<form:formElements>
+									<form:FormElement label="{i18n>lblResolutionDate}">
+										<form:fields>
+											<DatePicker editable="false" dateValue="{Card>/Ausbs}" displayFormat="dd-MM-yyyy"/>
+										</form:fields>
+									</form:FormElement>
+									<form:FormElement label="{i18n>itmNotRes}" >
+										<form:fields>
+											<Text text="{Card>/Urstx}"></Text>
+										</form:fields>
+									</form:FormElement>
+									<form:FormElement label="{i18n>lblComments}">
+										<form:fields>
+											<TextArea editable="false" value="{Card>/cancelComment}"></TextArea>
+										</form:fields>
+									</form:FormElement>
+								</form:formElements>
+							</form:FormContainer>
+						</form:formContainers>
+					</form:Form>
+				</VBox>
+			</VBox>
+			
+			<VBox width="50%">
+				<!--MERY START-->
+				<form:Form editable="true" width="100%">
+					<form:layoutData>
+						<FlexItemData growFactor="1" />
+					</form:layoutData>
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="3" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement label="{i18n>txtStages}">
+									<form:fields>
+										<SegmentedButton id="idStagesZeroToThree" class="bigCheckbox " 
+											enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}" selectionChange="onChangeStages">
+												<items>
+													<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+													<SegmentedButtonItem text="0" key="000"/>
+													<SegmentedButtonItem text="1" key="001"/>
+													<SegmentedButtonItem text="2" key="002"/>
+													<SegmentedButtonItem text="3" key="003"/>
+													
+												</items>
+										</SegmentedButton>
+										<SegmentedButton id="idStagesFourToSeven" class="bigCheckbox" 
+											enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}" selectionChange="onChangeStages">
+											<items>
+												<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+												<SegmentedButtonItem text="4" key="004"/>
+												<SegmentedButtonItem text="5" key="005"/>
+												<SegmentedButtonItem text="6" key="006"/>
+												<SegmentedButtonItem text="7" key="007"/>
+											</items>
+										</SegmentedButton>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>txtPriority}" >
+									<form:fields>
+										<SegmentedButton id="idPriority" class="bigCheckbox" selectedKey="{Card>/cardPriority}" 
+											enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}">
+											<items>
+												<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+												<SegmentedButtonItem text="A" key="A"/>
+												<SegmentedButtonItem text="B" key="B"/>
+												<SegmentedButtonItem text="C" key="C"/>
+											</items>
+										</SegmentedButton>
+									</form:fields>
+								</form:FormElement>
+								<!--<form:FormElement label="{i18n>txtQ}" >
+									<form:fields>
+										<CheckBox selected="{Card>/cardQ}" width="2.2rem" editable="{= (${CardMode>/selectedMode} === 'Creation' ||  ${CardMode>/selectedMode} === 'Edition' ) &amp;&amp; (${Color>/selectedColor} !== 'Yellow')}"
+											class="nearFormCheckbox bigAloneCheckBox">
+										</CheckBox>
+									</form:fields>
+								</form:FormElement> -->
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				<HBox>
+					<HBox visible="{= (${Color>/selectedColor} === 'Blue' || ${Color>/selectedColor} === 'Red')}">
+						<Text text="{i18n>Quality}:" class="bigLabel sapUiSmallMarginBegin sapUiSmallMarginTop">	</Text>
+						<CheckBox selected="{Card>/cardQ}" width="2.2rem" editable="{= (${CardMode>/selectedMode} === 'Creation' ||  ${CardMode>/selectedMode} === 'Edition' ) &amp;&amp; (${Color>/selectedColor} !== 'Yellow')}"
+						class="bigAloneCheckBox sapUiSmallMarginBottom sapUiTinyMarginBegin">
+						</CheckBox>
+					</HBox>
+					<HBox class="sapUiLargeMarginBegin">
+						<Text text="{i18n>locationName}:" class="bigLabel sapUiSmallMarginBegin sapUiSmallMarginTop">	</Text>
+						<CheckBox selected="false" id="infraCheck" width="2.2rem" select="onInfraestructure" editable="{= (${CardMode>/selectedMode} === 'Creation' ||  ${CardMode>/selectedMode} === 'Edition' )}"
+						class="bigAloneCheckBox sapUiSmallMarginBottom sapUiTinyMarginBegin">
+						</CheckBox>
+					</HBox>
+				</HBox>
+				<!--HBox class="cfg_bigFrame" width="100%">
+					<Text text="{i18n>txtStages}" >
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Text>
+					<SegmentedButton id="idStages" selectedKey="{Card>/cardStages}" 
+						enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}">
+						<layoutData>
+							<FlexItemData growFactor="10" />
+						</layoutData>
+						<items>
+							<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+							<SegmentedButtonItem text="0" key="000"/>
+							<SegmentedButtonItem text="1" key="001"/>
+							<SegmentedButtonItem text="2" key="002"/>
+							<SegmentedButtonItem text="3" key="003"/>
+							<SegmentedButtonItem text="4" key="004"/>
+							<SegmentedButtonItem text="5" key="005"/>
+							<SegmentedButtonItem text="6" key="006"/>
+							<SegmentedButtonItem text="7" key="007"/>
+						</items>
+					</SegmentedButton>
+				</HBox>
+				
+				<HBox class="cfg_bigFrame" width="100%">
+					<Text text="{i18n>txtPriority}" >
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Text> 
+					<SegmentedButton id="idPriority" selectedKey="{Card>/cardPriority}" 
+						enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}">
+						<layoutData>
+							<FlexItemData growFactor="10" />
+						</layoutData>
+						<items>
+							<SegmentedButtonItem text="ko" key="ko" visible="false"/>
+							<SegmentedButtonItem text="A" key="A"/>
+							<SegmentedButtonItem text="B" key="B"/>
+							<SegmentedButtonItem text="C" key="C"/>
+						</items>
+					</SegmentedButton>
+				</HBox>
+				<HBox class="cfg_bigFrame" width="100%">
+					<Text text="{i18n>txtQ}">
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Text>
+					<CheckBox selected="{Card>/cardQ}" editable="{= ${CardMode>/selectedMode} === 'Creation'}">
+						<layoutData>
+							<FlexItemData growFactor="10" />
+						</layoutData>
+					</CheckBox>
+				</HBox-->
+				<!--MERY END-->
+			</VBox>
+		</HBox>
+		<HBox class="cfg_MiddleCardSection" width="100%">
+			<form:Form editable="true" width="100%">
+				<form:layoutData>
+					<FlexItemData growFactor="1" />
+				</form:layoutData>
+				<form:layout>
+					<!--MERY START-->
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="true"/>
+					<!--MERY END-->
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblEquipment}">
+								<form:fields>
+									<!--<Input value="{Card>/cardTeam}" valueState="{CardState>/cardTeam}"
+									editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' &amp;&amp; ${Card>/cardStatus} === 'MEAB' )}"/> -->
+									<ComboBox class="tpmCombo" id="idEquipment" selectedKey="{Card>/cardTeam}" valueState="{CardState>/cardTeam}" items="{Equipment>/}" selectionChange="selectEquipmentsUT"
+									editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' ) &amp;&amp; (${Card>/cardStatusCod} === 'E0013')}">
+										<core:Item  key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}" 
+										/>
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblFoundBy}" >
+								<form:fields>
+									<ComboBox class="tpmCombo" id="idFoundBy" selectedKey="{hanaCardModel>/FOUND_BY}" items="{ path: 'Users>/', sorter: { path: 'text' } }" valueState="{CardState>/cardFoundBy}"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}">
+										<core:Item key="{Users>USERNAME}" text="{Users>FIRSTNAME} {Users>LASTNAME} - {Users>USERNAME}" />
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			
+			<form:Form editable="true" >
+				<form:layoutData>
+					<FlexItemData growFactor="1" />
+				</form:layoutData>
+				<form:layout>
+					<!--MERY START-->
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+					<!--MERY END-->
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblSection}">
+								<form:fields>
+									<!--<Input value="{Card>/cardSection}" valueState="{CardState>/cardSection}"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' &amp;&amp; ${Card>/cardStatus} === 'MEAB' )}"/>
+								-->
+								<ComboBox class="tpmCombo" id="idLocation" items="{Location>/}" selectionChange="changeLocation" selectedKey="{Card>/cardSection}"
+								editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )&amp;&amp; (${Card>/cardStatusCod} === 'E0013')}"> 
+									<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+								</ComboBox>
+								
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblDate}" >
+								<form:fields>
+									<DatePicker class="tpmCombo" id="idDate" dateValue="{hanaCardModel>/DATE}" displayFormat="dd-MM-yyyy" valueState="{CardState>/cardDate}"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )&amp;&amp; (${Card>/cardStatusCod} === 'E0013')}"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			
+			<VBox>
+				
+			
+			<form:Form editable="true" class="cfg_cardNumberFrame" >
+				<form:layoutData>
+					<FlexItemData growFactor="1" />
+				</form:layoutData>
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblCardNumber}" >
+								<form:fields>
+									<Input id="idCardNumber" value="{Card>/cardCardNumber}" editable="false" 
+										valueState="{CardState>/cardCardNumber}"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			
+			<!-- nttData ACR - CFES00004094 - INICIO: Nuevo Select para añadir el tipo de asignación -->
+			<form:Form editable="true" >
+				<form:layoutData>
+					<FlexItemData growFactor="1" />
+				</form:layoutData>
+				<form:layout>
+					<!--MERY START-->
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+					<!--MERY END-->
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblAssignation}" visible="{= ${Color>/selectedColor} === 'Yellow'  &amp;&amp; ${CurrentUser>/TPMYellowCard}}">
+								<form:fields>
+									<ComboBox  class="tpmCombo" id="idAssignationType" items="{ASGN>/}" selectedKey="{Card>/cardAssignation}"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}" > 
+										<core:Item key="{ASGN>EXT_CODE}" text="{ASGN>DESCRIPTION}"/>
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			<!-- nttData ACR - CFES00004094 - FIN -->
+				
+			</VBox>
+		</HBox>
+		
+		<VBox  width="100%">
+			<Title text="{i18n>ttlAnomalyTypes}" class="cfg_cardTitle"></Title>
+			<form:Form id="idAmonalyTypeForm" editable="true" width="100%" class="cfg_cardForm">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="10" labelSpanL="10" labelSpanM="10" labelSpanS="8" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true"/>
+				</form:layout>
+			</form:Form>
+			
+			<form:Form editable="true"  visible="{= (${Color>/selectedColor} === 'Blue')}">
+				<form:layoutData>
+					<FlexItemData growFactor="1" />
+				</form:layoutData>
+				<form:layout>
+					<!--MERY START-->
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" singleContainerFullSize="true"/>
+					<!--MERY END-->
+				</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement label="{i18n>lblSintCode}" >
+									<form:fields>
+										<Select  class="tpmCombo" id="idSintCode" items="{CS>/}" forceSelection="false" selectedKey="{Card>/Fecod}" enabled="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )&amp;&amp; (${Card>/cardStatusCod} === 'E0013')}">
+											<core:Item key="{CS>EXT_CODE}" text="{CS>EXT_CODE} - {CS>DESCRIPTION}"/>
+										</Select>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+		</VBox>
+		<VBox class="cfg_BottomCardSection" width="100%">
+			<Title text="{i18n>ttlAnomalyDescription}" class="cfg_cardTitle"></Title>
+			<!--Al añadir growing se buguea y sale el texto en la parte derecha del TextArea-->
+				<TextArea id="idHistDescription" value="{Card>/cardHistDescription}" height="7rem" width="96%" editable="false" class="cfg_cardTextArea"
+					visible="{= ${CardMode>/selectedMode} === 'Display' ||  (${CardMode>/selectedMode} === 'Edition' )}"/>
+				<Text text="{i18n>lblNewDescription}"  visible="{= ${CardMode>/selectedMode} === 'Edition' }"/>
+				<TextArea id="idCardDescription"  value="{Card>/cardDescription}" width="96%" class="cfg_cardTextArea" valueState="{CardState>/cardDescription}"
+					editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}" visible="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}"/>
+		</VBox>
+		
+		<VBox class="cfg_BottomCardSection" width="100%">
+			<form:Form editable="true" width="100%" class="cfg_cardForm">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="10" labelSpanL="10" labelSpanM="10" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblNaturalDeterioration}" visible="{= (${Color>/selectedColor} === 'Blue' || ${Color>/selectedColor} === 'Red')}">
+								<form:fields>
+									<CheckBox id="idNaturalDeterioration" selected="{Card>/cardNaturalDeterioration}" select="selectDeterioration"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' || ${CardMode>/selectedMode} === 'Edition'}"
+										valueState="{CardState>/cardDeterioration}" app:CODE="0002" class= "bigAloneCheckBox"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblForcedDeterioration}" visible="{= (${Color>/selectedColor} === 'Blue' || ${Color>/selectedColor} === 'Red')}">
+								<form:fields>
+									<CheckBox id="idForcedDeterioration" selected="{Card>/cardForcedDeterioration}" select="selectDeterioration"
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' )}"
+										valueState="{CardState>/cardDeterioration}" app:CODE="0001" class= "bigAloneCheckBox"/>
+								</form:fields>
+							</form:FormElement>
+							<!--<form:FormElement label="{i18n>lblEstimatedTime}" >
+								<form:fields>
+									<Input id="idEstimatedDate" value="{Card>/cardEstimatedTime}" type="Number" 
+										editable="{= ${CardMode>/selectedMode} === 'Creation' ||  (${CardMode>/selectedMode} === 'Edition' 
+											&amp;&amp; ( ${Color>/selectedColor} === 'Blue' || ${Color>/selectedColor} === 'Red'))}"
+										valueState="{CardState>/cardEstimatedTime}"/>
+								</form:fields>
+							</form:FormElement>-->
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</VBox>
+		<VBox class="cfg_BottomCardSection" width="100%">
+			<UploadCollection id="idUploadCreationAlert" uploadButtonInvisible="{=${CardMode>/selectedMode} === 'Display'}"
+											uploadEnabled="{=${CardMode>/selectedMode} === 'Display'}" 
+											maximumFilenameLength="55000" maximumFileSize="1000" multiple="false" sameFilenameAllowed="true" instantUpload="false"
+											noDataDescription="{i18n>uploadNoData}" mode="SingleSelect" selectionChange="onSelectionDocument" class="cfg_uploader"
+											fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv" items="{path:'Card>/cardAttachedData', templateShareable: true}" >
+											<items>
+												<UploadCollectionItem documentId="{Card>Objno}" fileName="{Card>Objdes}.{Card>FileExt}"
+													mimeType="{Card>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+													<attributes>
+														<ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'Card>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+														<ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'Card>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+													</attributes>
+												</UploadCollectionItem>
+											</items>
+			</UploadCollection>
+		</VBox>
+		<HBox class="cfg_colorFraming cfg_bottomFrame">
+			<Text text="{i18n>txtSaveCardForControl}" class="cfg_Subtitle cfg_ColoredSubtitle">
+				<layoutData>
+					<FlexItemData growFactor="10" />
+				</layoutData>
+			</Text>
+			<Image src="images/LogoSigmaHeader.png" width="3rem" press="goToLaunchPad">
+				<layoutData>
+					<FlexItemData growFactor="1" />
+				</layoutData>
+			</Image>
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>

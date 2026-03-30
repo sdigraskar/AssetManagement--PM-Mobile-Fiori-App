@@ -1,0 +1,83 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<Table id="tbNotifications" selectionMode="None" rows="{OrderDetail>/OrdenToNotificacion/results/}"  visibleRowCount="15" 
+		ariaLabelledBy="title" enableColumnReordering="false" class="cfg_SelecTable"> <!--fixedColumnCount="4"-->
+		<rowSettingsTemplate>
+			<RowSettings highlight="{ parts: [{path:'OrderDetail>Arbid'}, {path:'OrderDetail>Iedd'}], formatter: '.formatter.formatNotificationStatusRow' }" />
+		</rowSettingsTemplate>
+		<columns>
+			<Column width="6%" sortProperty="code">
+				<m:Label text="{i18n>tblColOperation}" />
+				<template>
+					<m:Text text="{OrderDetail>Vornr}" class="cfg_opCode">
+						<m:customData>
+							<core:CustomData key="typeNotification" value="{ parts: [{path:'OrderDetail>Arbid'}, {path:'OrderDetail>Iedd'}], formatter: '.formatter.formatNotificationStatusRow' }" writeToDom="true"></core:CustomData>
+						</m:customData>
+					</m:Text>
+				</template>
+			</Column>
+			<Column width="17%" sortProperty="job">
+				<m:Label text="{i18n>tblColJob}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Arbid}" text="{OrderDetail>CrKtext}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="4%" sortProperty="cont">
+				<m:Label text="{i18n>tblColCont}" />
+				<template>
+					<m:ObjectIdentifier text="{OrderDetail>Rueck}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="inidate">
+				<m:Label text="{i18n>tblColInitDate}" />
+				<template>
+					<m:ObjectIdentifier title="{path:'OrderDetail>Isdd', formatter:'.formatter.dateSAPtoString'}" text="{path:'OrderDetail>Isdz', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="enddate">
+				<m:Label text="{i18n>tblColEndDate}" />
+				<template>
+					<m:ObjectIdentifier title="{path:'OrderDetail>Iedd', formatter:'.formatter.dateSAPtoString'}" text="{path:'OrderDetail>Iedz', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="duration" >
+				<m:Label text="{i18n>tblColDuration}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Ismnw}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="unit" >
+				<m:Label text="{i18n>tblColUnit}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Ismne}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="31%" sortProperty="text">
+				<!--INI MOD FGP 30.09.2020: Textos ampliados de notificaciones-->
+				<m:Label text="{i18n>tblColNofitText}" />
+				<template>
+					<m:FlexBox alignItems="Center">
+						<m:FlexBox width="75%" alignItems="Center"> 
+							<m:Label text="{path: 'OrderDetail>Ltxa1'}"/>
+							<m:layoutData>
+								<m:FlexItemData growFactor="2" />
+							</m:layoutData>	
+						</m:FlexBox>
+						<m:Button icon="sap-icon://zoom-in" width="100%" class="sapUiSmallMarginEnd sapUiSizeCompact cfg_simpleButton cpg_btnPress" press="openTextNotif">
+							<m:layoutData>
+								<m:FlexItemData growFactor="1" />
+							</m:layoutData>	
+						</m:Button>
+					</m:FlexBox>
+				</template>
+				<!--FIN MOD FGP 30.09.2020: Textos ampliados de notificaciones-->
+			</Column>
+			<Column width="8%" sortProperty="text">
+				<m:Label text="{i18n>tblColShift}" />
+				<template>
+					<m:Label text="{ path: 'OrderDetail>Grdtx'}" />
+				</template>
+			</Column>
+		</columns>
+	</Table>
+</core:FragmentDefinition>

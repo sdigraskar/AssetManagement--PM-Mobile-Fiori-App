@@ -1,0 +1,183 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form">
+	<m:VBox>
+		
+		<form:Form  id="formMeasurementDocument">
+			<form:layout>
+				<form:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+					emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement id="MDLocation" label="{i18n>lblTecLocation}">
+							<form:fields>
+								<m:Label id="lblMDLocation" text="" />
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement id="MDEquipment" label="{i18n>equipment}">
+							<form:fields>
+								<m:Label id="lblMDEquipment" text="" />
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+		
+		<Table id="tbMeasurementDocuments" selectionMode="None" rows="{OrderDetail>/OrdenToPuntoMedida/results/}"  visibleRowCount="5" 
+			ariaLabelledBy="title" enableColumnReordering="false" class="cfg_SelecTable" cellClick="getHistoryMeasurementDocuments"
+			rowSelectionChange="getHistoryMeasurementDocuments"> 
+			<columns>
+				<Column width="7%" sortProperty="Point">
+					<m:Label text="{i18n>tblMeasuringPoint}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Point'}" />
+					</template>
+				</Column>
+				<Column width="10%" sortProperty="Pttxt">
+					<m:Label text="{i18n>tblDenomination}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Pttxt'}" />
+					</template>
+				</Column>
+				<!--Column width="4%" sortProperty="cont">
+					<m:Label text="{i18n>tbPosition}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Grdtx'}" />
+					</template>
+				</Column-->
+				<Column width="7%" sortProperty="Psort">
+					<m:Label text="{i18n>tblArea}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Psort'}" />
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="Mrmin" >
+					<m:Label text="{i18n>tblInfLimit}" />
+					<template>
+						<!--m:Label text="{ path: 'OrderDetail>Mrmin'}" /-->
+						<m:ObjectNumber
+							number="{OrderDetail>Mrmin}"
+							unit="{OrderDetail>Mrngu}" />
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="Mrmax" >
+					<m:Label text="{i18n>tblSupLimit}" />
+					<template>
+						<!--m:Label text="{ path: 'OrderDetail>Mrmax'}" /-->
+						<m:ObjectNumber
+							number="{OrderDetail>Mrmax}"
+							unit="{OrderDetail>Mrngu}" />
+					</template>
+				</Column>
+				<!--Column width="8%" sortProperty="text">
+					<m:Label text="{i18n>tblRangeUnit}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Mrngu'}" />
+					</template>
+				</Column-->
+				<Column width="7%" sortProperty="Desir">
+					<m:Label text="{i18n>tblTheoricValue}" />
+					<template>
+						<m:ObjectNumber
+							number="{OrderDetail>Desir}"
+							unit="{OrderDetail>Mrngu}" />
+						<!--<m:Label text="{ path: 'OrderDetail>Desir'}" />-->
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="Dstxt">
+					<m:Label text="{i18n>tblText}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Dstxt'}" />
+					</template>
+				</Column>
+				
+				<!--Column width="8%" sortProperty="text">
+					<m:Label text="{i18n>tblDifference}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>Grdtx'}" />
+					</template>
+				</Column-->
+				<!--<Column width="10rem" sortProperty="text">-->
+				<!--	<m:Label text="{i18n>tblDate}" />-->
+				<!--	<template>-->
+				<!--		<m:Label text="{parts: [{path:'OrderDetail>Idate_new'},{value:'date'}],formatter: '.formatter.dateAndTimeFormatToDisplay'}"/>-->
+				<!--	</template>-->
+				<!--</Column>-->
+				<!--<Column width="10rem" sortProperty="text">-->
+				<!--	<m:Label text="{i18n>tblHour}" />-->
+				<!--	<template>-->
+				<!--		<m:Label text="{parts: [{path:'OrderDetail>Itime_new'},{value:'time'}],formatter: '.formatter.dateAndTimeFormatToDisplay'}" />-->
+				<!--	</template>-->
+				<!--</Column>-->
+				<!--<Column width="10rem" sortProperty="text">-->
+				<!--	<m:Label text="User" />-->
+				<!--	<template>-->
+				<!--		<m:Label text="{ path: 'OrderDetail>Readr_new'}" />-->
+				<!--	</template>-->
+				<!--</Column>-->
+				<Column width="7%">
+						<m:Label text="{i18n>ttlAttachments}" />
+						<template>
+						<m:Link
+						    text="{OrderDetail>Filename}"
+						    href=""
+						    target="_blank"
+						    press="onSelectionImageMD" />	
+						    <!--text="{path: 'OrderDetail>ListaAvisoDatosAnexo/results/0/Objdes'}"-->
+						</template>
+					</Column>
+				<Column width="7%" sortProperty="lastDate">
+					<m:Label text="{i18n>tblLastDate}" />
+					<template>
+						<m:Label text="{parts: [{path:'OrderDetail>lastDate'},{value:'date'}],formatter: '.formatter.dateAndTimeFormatToDisplay'}" />
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="lastTime">
+					<m:Label text="{i18n>tblLastTime}" />
+					<template>
+						<m:Label text="{parts: [{path:'OrderDetail>lastTime'},{value:'time'}],formatter: '.formatter.dateAndTimeFormatToDisplay'}" />
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="lastUser">
+					<m:Label text="{i18n>tblLastUser}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>lastUser'}" />
+					</template>
+				</Column>
+				<Column width="7%" sortProperty="lastValue">
+					<m:Label text="{i18n>tblLastValue}" />
+					<template>
+						<m:Label text="{ path: 'OrderDetail>lastValue'}" />
+					</template>
+				</Column>
+				<!--Column width="8%" sortProperty="text">
+					<m:Label text="{i18n>tblHistoric}" />
+					<template>
+						<m:Button press="getHistoryMeasurementDocuments" icon="sap-icon://history"/>
+					</template>
+				</Column-->
+				<Column width="7%" sortProperty="inidate">
+					<m:Label text="{i18n>tblNewValue}" />
+					<template>
+						<m:Input id="readcNewInput" type="Number" value="{OrderDetail>Readc_new}" change="setDataAndUser"/>
+					</template>
+				</Column>
+				<Column width="" sortProperty="text">
+					<m:Label  />
+					<template>
+						<m:Button press="createNewMeasureDocument" icon="sap-icon://save"/>
+					</template>
+				</Column>
+			</columns>
+		</Table>
+		<!--<m:Text text="{i18n>lblDescription}"/>-->
+		<!--<m:TextArea growing="true" growingMaxLines="7" width="100%" editable="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>-->
+	</m:VBox>
+</core:FragmentDefinition>

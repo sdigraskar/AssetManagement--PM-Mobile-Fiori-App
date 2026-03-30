@@ -1,0 +1,82 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<Popover id="detailsPopover" title="{AppointmentDetail>/Aufnr} - {AppointmentDetail>/Ktext}" class="sapUiPopupWithPadding" placement="Auto">
+		<form:Form editable="true" width="500px">
+			<form:layout>
+				<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+					emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false"/>
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement label="{i18n>formOrderClass}">
+							<form:fields>
+								<Text id="idOrderType" text="{AppointmentDetail>/Auart} - {AppointmentDetail>/Txt}"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>tblColInitDate}">
+							<form:fields>
+								<DateTimePicker id="idStartDate" change="validateDates" displayFormat="dd-MM-yyyy HH:mm:ss" 
+								enabled="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" editable="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" >
+									<!--dateValue="{parts:[{path:'AppointmentDetail>/Gstrp'},{path:'AppointmentDetail>/Gsuzp'}],formatter: '.formatter.giveObjectDate'}" -->
+									<layoutData><!--{AppointmentDetail>/Gstrp}dateValue="{parts:[{path:'AppointmentDetail>/Gstrp'},{path:'AppointmentDetail>/Gsuzp'}],formatter: '.formatter.giveObjectDate'}"-->
+			                            <l:GridData span="L8 M10 S10" />
+			                        </layoutData>
+								</DateTimePicker>
+								<!--TimePicker id="idStartHour" dateValue="{AppointmentDetail>/start}" editable="{CalendarMode>/appointEdition}">
+									<layoutData>
+			                            <l:GridData span="L6 M6 S6" />
+			                        </layoutData>
+								</TimePicker-->
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>tblColEndDate}">
+							<form:fields>
+								<DateTimePicker id="idEndDate" change="validateDates" displayFormat="dd-MM-yyyy HH:mm:ss" 
+								enabled="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" editable="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" >
+									<!--dateValue="{parts:[{path:'AppointmentDetail>/Gltrp'},{path:'AppointmentDetail>/Gluzp'}],formatter: '.formatter.giveObjectEmptyEndDate'}" -->
+									<layoutData><!--{AppointmentDetail>/Gltrp} dateValue="{parts:[{path:'AppointmentDetail>/Gltrp'},{path:'AppointmentDetail>/Gluzp'}],formatter: '.formatter.giveObjectDate'}"-->
+			                            <l:GridData span="L8 M10 S10" />
+			                        </layoutData>
+								</DateTimePicker>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>location}">
+							<form:fields>
+								<Text id="idLocation" text="{AppointmentDetail>/Tplnr} - {AppointmentDetail>/Pltxt}"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>equipment}">
+							<form:fields>
+								<Text id="idEquipment" text="{AppointmentDetail>/Equnr} - {AppointmentDetail>/Eqktx}"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>tblColOrderCode}">
+							<form:fields>
+								<Link text="{AppointmentDetail>/Aufnr}" press="onNavToOrderDetail" enabled="{=! ${CalendarMode>/appointEdition}}" /><!--{= ${CalendarMode>/appointEdition} === false)}-->
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="{i18n>fJob}">
+							<form:fields>
+								<ComboBox id="comboBoxJob" enabled="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" editable="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }" items="{Workcenter>/}">
+									<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+								</ComboBox>
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<!--Button text="{i18n>globalEdit}" type="Emphasized" press="handleEditAppointment" class="cpg_btnPress"
+					visible="{ parts: [{path:'CalendarMode>/drag'}, {path:'CalendarMode>/appointEdition'}], formatter: '.formatter.showAppointEdition' }"/-->
+				<Button id="idDetailSave" text="{i18n>globalSave}" type="Accept" press="handleSaveAppointment" class="cpg_btnPress"
+					visible="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }"/>
+				<Button text="{i18n>btnDiscard}" press="handleCancelAppointment" class="cpg_btnPress"
+					visible="{ parts: [ {path:'CalendarMode>/appointEdition'}, {path:'AppointmentDetail>/StatSistTxt04'}], formatter: '.formatter.showAppointEdition' }"/>
+				<Button text="{i18n>btnClose}" press="handleCloseAppointment" class="cpg_btnPress"/>
+			</OverflowToolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>

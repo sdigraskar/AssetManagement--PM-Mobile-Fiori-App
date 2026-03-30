@@ -1,0 +1,36 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.WarehouseMenu" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:core="sap.ui.core">
+	<App id="app">
+		<pages>
+			<Page id="page" >
+				<customHeader>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+				</customHeader>
+				<content>
+					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppMovementGoods}"
+						subheader="" press="goTo" app:viewName="MovementGoods"  visible="{= RegExp('MG', 'g').test(${CurrentUser>/whpermits})}" >
+						<TileContent> 
+							<ImageContent src="sap-icon://product" />
+						</TileContent>
+					</GenericTile>
+					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppWarehouseCount}"
+						subheader="" press="goTo"  app:viewName="WarehouseCount" visible="{= RegExp('SR|IC', 'g').test(${CurrentUser>/whpermits})}" >
+						<TileContent> 
+							<ImageContent src="sap-icon://customer-order-entry" />
+						</TileContent>
+					</GenericTile>
+					<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppOrderRequest}"
+						subheader="" press="goTo"  app:viewName="OrderRequestManagement" visible="{= RegExp('OR', 'g').test(${CurrentUser>/whpermits})}" >
+						<TileContent> 
+							<ImageContent src="sap-icon://accounting-document-verification" />
+						</TileContent>
+					</GenericTile>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

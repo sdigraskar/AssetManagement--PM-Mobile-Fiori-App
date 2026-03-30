@@ -1,0 +1,64 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.ui.layout.form">
+	<Dialog id="idCloseDialog" title="{i18n>ttlCloseCard}" class="cfg_selectDialog" >
+		<content>
+			<f:Form editable="true">
+				<f:layout>
+					<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+						emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer >
+						<f:formElements>
+							<f:FormElement label="{i18n>lblResolutionDate}">
+								<f:fields>
+									<DatePicker id="idResolutionDate" dateValue="{Card>/cardResolutionDate}" displayFormat="dd-MM-yyyy" valueState="{CardState>/cardResolutionDate}"
+										/> <!--enabled="{= (${CardMode>/selectedMode} === 'Edition' || ${CardMode>/selectedMode} === 'Creation')}"-->
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>lblResolutionAction}">
+								<f:fields>
+									<ComboBox id="idResolutionAction" items="{RCA>/}" selectedKey="{Card>/cardResolutionAction}" valueState="{CardState>/cardResolutionAction}"
+									change="resolutionActionSelected">
+										<core:Item key="{RCA>INT_CODE}" text="{RCA>DESCRIPTION}"/>
+									</ComboBox>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>itmNotRes}">
+								<f:fields>
+									<ComboBox id= "idNotResolve" items="{slcNR>/}" selectedKey="" change="resolutionActionSelected">
+										<core:Item key="{slcNR>key}" text="{i18n>slcNR>text}"/>
+									</ComboBox>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>lblComments}">
+								<f:fields>
+									<TextArea id="idCommentCloseDialog" value="{Card>/cardResolutionComments}" valueState="{CardState>/cardResolutionComments}"></TextArea>
+								</f:fields>
+							</f:FormElement>
+							<!-- Formaba parte del antiguo diálogo pero no esta definido en el documento
+							<f:FormElement label="{i18n>lblTransferableToProduction}">
+								<f:fields>
+									<CheckBox selected="{Card>/cardResolutionTransferableToProduction}" valueState="{CardState>/cardResolutionTransferableToProduction}"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>lblResolutionDeterioration}">
+								<f:fields>
+									<ComboBox items="{RCD>/}" selectedKey="{Card>/cardResolutionDeterioration}" valueState="{CardState>/cardResolutionDeterioration}">
+										<core:Item key="{RCD>key}" text="{RCD>text}"/>
+									</ComboBox>
+								</f:fields>
+							</f:FormElement>
+							-->
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</content>
+		<beginButton>
+			<Button text="{i18n>btnSend}" press="handleCloseCard" class="cpg_btnPress"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>btnClose}" press="closeCloseDialog" class="cpg_btnPress"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

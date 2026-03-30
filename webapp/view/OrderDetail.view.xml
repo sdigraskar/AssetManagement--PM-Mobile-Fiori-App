@@ -1,0 +1,320 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.OrderDetail" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<m:Page enableScrolling="true" class="detailPage">
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<ObjectPageLayout id="idDetailPage" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true"
+				navigate="showFooterButtons" preserveHeaderStateOnScroll="true">
+				<headerTitle>
+					<ObjectPageDynamicHeaderTitle>
+						<expandedHeading>
+							<m:Title id="idTltOrder" wrapping="true"/>
+						</expandedHeading>
+						<expandedContent>
+							<form:Form editable="false">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>hdrTypeOrder}">
+												<form:fields>
+													<m:Text text="{OrderDetail>/Auart} - {OrderDetail>/Txt}"/>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>hdrStatus}">
+												<form:fields>
+													<m:Text text="{OrderDetail>/StatSistTxt04} - {OrderDetail>/StatSistTxt30}"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</expandedContent>
+						<actions>
+							<m:Link id="idLinkAlert" press="onNavToAlertDetail" visible="{path:'OrderDetail>/Qmnum',formatter: '.formatter.showOrderDetailNavToAlert'}"/>
+							<m:Button icon="sap-icon://print" tooltip="{i18n>btnPrint}" press="printOrder" class="cpg_btn cpg_btnPress" enabled="{Mode>/modeEdit}"/>
+							<m:Button id="idButtonDownloadExcel" icon="sap-icon://activity-items" tooltip="{i18n>btnFailureReport}" press="downloadExcel" class="cpg_btn cpg_btnPress" visible="{Mode>/modeDownloadTemplate}" enabled="{Mode>/modeEdit}"/>
+							<!--visible="{Mode>/modeDownloadTemplate}" enabled="{Mode>/modeEdit}"/>-->
+						</actions>
+					</ObjectPageDynamicHeaderTitle>
+				</headerTitle>
+				<sections>
+					<ObjectPageSection id="idOrderDetail" title="{i18n>tabOrderDetail}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<m:VBox>
+										<m:OverflowToolbar class="cfg_detailToolbar">
+											<m:ToolbarSpacer/>
+											<m:Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="editPage" app:editOrderData="modeOrderData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeOrderData',formatter: '.formatter.showEditButton'}" enabled="{Mode>/modeEdit}"/>
+											<m:Button icon="sap-icon://save" tooltip="{i18n>btnSave}" press="savePage" app:editOrderData="modeOrderData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>
+											<m:Button icon="sap-icon://decline" tooltip="{i18n>btnDiscard}" press="cancelEdition" app:editAlertData="modeOrderData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>
+										</m:OverflowToolbar>
+										<m:Text text="{i18n>lblDescription}"/>
+										<m:TextArea id="idLongText" growing="true" growingMaxLines="7" width="100%" editable="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>
+										<!--<m:Text text="{i18n>lblNewDescription}" visible="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>-->
+										<!--<m:TextArea id="idLongText" growing="true" growingMaxLines="7" width="100%"-->
+										<!--	visible="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>-->
+										<form:Form id="formBiographicalInfo" editable="true">
+											<form:layout>
+												<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+													emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+											</form:layout>
+											<form:formContainers>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>lblActivity}">
+															<form:fields>
+																<m:Select items="{CAC>/}" forceSelection="false" selectedKey="{OrderDetail>/Ilart}"
+																	enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}">
+																	<core:Item key="{CAC>EXT_CODE}" text="{CAC>EXT_CODE} - {CAC>DESCRIPTION}"/>
+																</m:Select>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>formFunctionalLocation}" visible="{= (${OrderDetail>/Auart} !== &apos;PM24&apos;)}">
+															<form:fields>
+																<m:ComboBox id="idLocation" selectedKey="{OrderDetail>/Tplnr}" items="{Location>/}" change="selectEquipmentsfromUT"
+																	enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" app:location="idLocation" app:equipment="idEquipment">
+																	<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblEquipment}" visible="{= (${OrderDetail>/Auart} !== &apos;PM24&apos;)}">
+															<form:fields>
+																<m:ComboBox id="idEquipment" selectedKey="{OrderDetail>/Equnr}" items="{Equipment>/}" change="selectEquipmentsUT"
+																	enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" app:location="idLocation" app:equipment="idEquipment">
+																	<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+														
+														<form:FormElement label="{i18n>lblSparePartCode}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/Matnr} - {OrderDetail>/Matxt}"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblQuant}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/Gamng} - {OrderDetail>/Gmein}"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>formFromCenter}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/WerksFrom} - {OrderDetail>/Name1From}"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>formToCenter}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/WerksTo} - {OrderDetail>/Name1To}"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>formFromWarehouse}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/LgortFrom} - {OrderDetail>/LgobeFrom}" />
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>formToWarehouse}" visible="{= (${OrderDetail>/Auart} === &apos;PM24&apos;)}">
+															<form:fields>
+																<m:Text text="{OrderDetail>/LgortTo} - {OrderDetail>/LgobeTo}" />
+															</form:fields>
+														</form:FormElement>
+														
+														
+														<form:FormElement label="{i18n>fPlanifGroup}">
+															<form:fields>
+																<m:Select enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" items="{GP>/}" forceSelection="false"
+																	icon="sap-icon://filter" autoAdjustWidth="true" selectedKey="{OrderDetail>/Ingpr}">
+																	<core:Item key="{GP>EXT_CODE}" text="{GP>EXT_CODE} - {GP>DESCRIPTION}"/>
+																</m:Select>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>fJob}">
+															<form:fields>
+																<m:ComboBox selectedKey="{OrderDetail>/Vaplz}"
+																	enabled="{= (${Mode>/modeOrderData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeWorkspace} === true)}" items="{Workcenter>/}">
+																	<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>lblExtremeStart}">
+															<form:fields>
+																<!--<m:DateTimePicker value="{parts:[{path:'OrderDetail>/Gstrp'},{path:'OrderDetail>/Gsuzp'}], formatter:'.formatter.dateTimeSAPToObjectDate'}"-->
+																<!--	editable="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" displayFormat="dd/MM/yyyy - HH:mm:ss" valueFormat="yyyyMMdd - HHmmss"/>-->
+																<m:DateTimePicker id="dateExtremeStart" value="{OrderDetail>/Gstrp} {OrderDetail>/Gsuzp}"
+																	enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" displayFormat="dd/MM/yyyy HH:mm:ss" valueFormat="yyyyMMdd HHmmss"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblRealStart}">
+															<form:fields>
+																<m:DateTimePicker value="{OrderDetail>/Gstri} {OrderDetail>/Gsuzi}" enabled="false" displayFormat="dd/MM/yyyy HH:mm:ss"
+																	valueFormat="yyyyMMdd HHmmss"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblExtremeEnd}">
+															<form:fields>
+																<m:DateTimePicker id="dateExtremeEnd" value="{OrderDetail>/Gltrp} {OrderDetail>/Gluzp}"
+																	enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}" displayFormat="dd/MM/yyyy HH:mm:ss" valueFormat="yyyyMMdd HHmmss"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblRealEnd}">
+															<form:fields>
+																<m:DateTimePicker value="{OrderDetail>/Getri} {OrderDetail>/Geuzi}" enabled="false" displayFormat="dd/MM/yyyy HH:mm:ss"
+																	valueFormat="yyyyMMdd HHmmss"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblStop}" visible="{= ${OrderDetail>/Qmart} === &apos;R1&apos;}" >
+															<form:fields>
+																<m:Switch state="{OrderDetail>/Msaus}" class="cfg_redSwitch" enabled="{path:'Mode>/modeOrderData',formatter: '.formatter.editionMode'}"/>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+											</form:formContainers>
+										</form:Form>
+										<form:Form editable="true">
+											<form:layout>
+												<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+													emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+											</form:layout>
+											<form:formContainers>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>formInsertImage}">
+															<form:fields>
+																<m:UploadCollection id="idUploadCreationOrder" uploadButtonInvisible="{= (${Mode>/modeOrderData} === &apos;display&apos;)}"
+																	uploadEnabled="{=${Mode>/modeOrderData} === &apos;display&apos;}" maximumFilenameLength="55000" maximumFileSize="1000" multiple="false"
+																	sameFilenameAllowed="true" instantUpload="false" noDataDescription="{i18n>uploadNoData}" mode="SingleSelect"
+																	selectionChange="onSelectionDocument" class="cfg_uploader" fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv"
+																	items="{path:'OrderDetail>/OrdenToDatosAnexo/results/', templateShareable: true}">
+																	<m:items>
+																		<m:UploadCollectionItem documentId="{OrderDetail>Objno}" fileName="{OrderDetail>Objdes}.{OrderDetail>FileExt}"
+																			mimeType="{OrderDetail>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+																			<m:attributes>
+																				<m:ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'OrderDetail>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+																				<m:ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'OrderDetail>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+																			</m:attributes>
+																		</m:UploadCollectionItem>
+																	</m:items>
+																</m:UploadCollection>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+											</form:formContainers>
+										</form:Form>
+									</m:VBox>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idOrderOperations" title="{i18n>tabOrderOperations}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderDetailOperations" type="XML"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idNotifications" title="{i18n>tabNotifications}">
+						<subSections>
+							<ObjectPageSubSection id="idNotifications1">
+								<blocks>
+									<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderDetailNotifications" type="XML"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idSpareParts" title="{i18n>tabSpareParts}">
+						<subSections>
+							<ObjectPageSubSection id="idSpareParts1">
+								<blocks>
+									<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderDetailSpareParts" type="XML"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idMeasurementDocuments" title="{i18n>tblMeasuringPoints}" visible="{CurrentUser>/Preventives}">
+						<subSections>
+							<ObjectPageSubSection id="idMeasurementDocuments1">
+								<blocks>
+									<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderDetailMeasurementDocuments" type="XML"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+				</sections>
+			</ObjectPageLayout>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:content>
+					<m:Button id="btnLiberateOrder" text="{i18n>btnLiberateOrder}" press="liberateOrder" type="Accept"
+						visible="{= RegExp('btnLiberateOrder', 'g').test(${Mode>/modeOperationButtons})}"/>
+					<m:Button id="btnOpenOrder" text="{i18n>btnOpenOrder}" press="openOrder" type="Accept"
+						visible="{= RegExp('btnOpenOrder', 'g').test(${Mode>/modeOperationButtons})}"/>
+					<m:Button id="btnNewOperation" text="{i18n>btnNewOperation}" press="createOperation" type="Accept"
+						visible="{= RegExp('btnNewOperation', 'g').test(${Mode>/modeOperationButtons})}"/>
+					<m:ToolbarSpacer/>
+					<m:Button id="btnStart" text="{i18n>btnStartWork}" type="Accept" visible="{= RegExp('btnStart', 'g').test(${Mode>/modeOperationButtons})}"
+						enabled="{= RegExp('btnStart', 'g').test(${Mode>/modeOperationButtons})}" press="startWorkOperation"/>
+					<m:MenuButton id="btnEnd" text="{i18n>btnEndWork}" type="Reject" visible="{= RegExp('btnEndWork', 'g').test(${Mode>/modeOperationButtons})}"
+						enabled="{= RegExp('btnEndWork', 'g').test(${Mode>/modeOperationButtons})}">
+						<m:menu>
+							<m:Menu>
+								<m:MenuItem text="{i18n>btnPauseOperation}" icon="sap-icon://pause" press="onEndPauseOperation" app:finishAction="pause"/>
+								<m:MenuItem text="{i18n>btnFinishOperation}" icon="sap-icon://complete" press="onEndPauseOperation" app:finishAction="complete"/>
+								<m:MenuItem text="{i18n>btnUnfinishOperation}" icon="sap-icon://pending" press="onEndPauseOperation" app:finishAction="uncomplete"/>
+							</m:Menu>
+						</m:menu>
+					</m:MenuButton>
+					<m:Button id="btnAssign" text="{i18n>btnAssign}" press="openAssign" class="cfg_simpleButton cpg_btnPress"
+						visible="{= RegExp('btnAssign', 'g').test(${Mode>/modeOperationButtons}) }"
+						enabled="{= RegExp('btnAssign', 'g').test(${Mode>/modeOperationButtons}) }"/>
+					<m:Button id="btnSupport" text="{i18n>btnSupport}" class="cfg_simpleButton cpg_btnPress" press="createSupportOperation"
+						visible="{= RegExp('btnSupport', 'g').test(${Mode>/modeOperationButtons}) }"
+						enabled="{= RegExp('btnSupport', 'g').test(${Mode>/modeOperationButtons}) }"/>
+					<m:Button id="btnConsume" text="{i18n>btnConsume}" type="Accept" press="openConsume" app:title="{i18n>tltConsume}"
+						app:label="{i18n>lblQuantityToConsume}" visible="{= RegExp('btnConsume', 'g').test(${Mode>/modeSpareButtons}) }" class="cpg_btnPress"/>
+					<m:Button id="btnCancel" text="{i18n>btnAnnul}" type="Reject" class="cpg_btnPress" press="onCancelMaterial"
+						visible="{= RegExp('btnCancel', 'g').test(${Mode>/modeSpareButtons}) }"/>
+					<m:Button id="btnBook" text="{i18n>btnOrderParts}" class="cpg_btnPress" visible="{= RegExp('btnBook', 'g').test(${Mode>/modeSpareButtons}) }"
+						press="openSearchMaterial" app:sparePartAction="book"/>
+					<m:Button id="btnApply" text="{i18n>btnApply}" class="cpg_btnPress" visible="{= RegExp('btnApply', 'g').test(${Mode>/modeSpareButtons}) }"
+						press="openSearchMaterial" app:sparePartAction="apply"/>
+				</m:content>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.operationFragments.OperationCreationDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.operationFragments.OperationAssignDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.operationFragments.OperationFinishDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderPrinterDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.sparePartsFragments.SparePartsConsumeDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.sparePartsFragments.SearchSpareDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.stockReportFragments.StockDetailDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.SelectWorkcenter" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderBreakdownFile" type="XML"/>
+			<!--INI MOD FGP 30.09.2020: Textos ampliados de notificaciones-->
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.notificationOrderFragments.NotificationText" type="XML"/>
+			<!--FIN MOD FGP 30.09.2020: Textos ampliados de notificaciones-->
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderDetailMDHistoryDialog" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+	<ResponsivePopover title="{i18n>tltLegend}" placement="Bottom" showHeader="true">
+		<PlanningCalendarLegend
+				appointmentItems="{LegendItems>/}" appointmentItemsHeader="" standardItems="">
+			<appointmentItems>
+				<u:CalendarLegendItem text="{LegendItems>text}" color="{LegendItems>color}" tooltip="{LegendItems>text}"/>
+			</appointmentItems>
+		</PlanningCalendarLegend>
+		<HBox justifyContent="SpaceAround">
+			<Label text="{i18n>tblColPriority}:"></Label>
+			<HBox justifyContent="SpaceAround" width="40%">
+				<core:Icon color="orange" src="sap-icon://color-fill" class="LegendClassIcon"/>
+				<Label text=">"></Label>
+				<core:Icon color="grey" src="sap-icon://color-fill" class="LegendClassIcon"/>
+				<Label text=">"></Label>
+				<core:Icon color="white" src="sap-icon://color-fill" class="LegendClassIcon"/>
+			</HBox>
+		</HBox>
+	</ResponsivePopover>
+</core:FragmentDefinition>

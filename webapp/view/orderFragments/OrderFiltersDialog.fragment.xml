@@ -1,0 +1,84 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog id="OrderFiltersDialog" title="{i18n>titleOrderFilters}" contentWidth="45rem">
+		<content>
+			<form:Form editable="true">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="4" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>startDate}">
+								<form:fields>
+									<DateRangeSelection id="idDateFilter" delimiter="-" dateValue="{path:'/dateValueDRS1'}" displayFormat="dd/MM/yyyy"
+										secondDateValue="{path:'/secondDateValueDRS1'}" change="handleChange"/>
+								</form:fields>
+							</form:FormElement>
+							<!--WFDFilter: Filtro de fecha de trabajo -->
+							<form:FormElement label="{i18n>workFinishDate}">
+								<form:fields>
+									<DateRangeSelection id="idWorkFinishDateFilter" delimiter="-" dateValue="{path:'/dateValueDRS1'}"
+										secondDateValue="{path:'/secondDateValueDRS1'}"  displayFormat="dd/MM/yyyy" change="handleChange"/>
+								</form:fields>
+							</form:FormElement>
+							
+							<form:FormElement label="{i18n>status}">
+								<form:fields>
+									<MultiComboBox id="idOrderStatus" items="{EO>/}">
+										<core:Item key="{EO>EXT_CODE}" text="{EO>DESCRIPTION}"/><!--{EO>EXT_CODE} - -->
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>location}">
+								<form:fields>
+									<MultiComboBox id="idLocationFilter"  items="{Location>/}" 
+										app:location="idLocationFilter" app:equipment="idEquipmentFilter">
+										<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>equipment}">
+								<form:fields>
+									<MultiComboBox id="idEquipmentFilter" items="{Equipment>/}" 
+										app:location="idLocationFilter" app:equipment="idEquipmentFilter">
+										<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblJob}">
+								<form:fields> 
+									<MultiComboBox id="idJob" width="500px" items="{Workcenter>/}">
+										<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>formOrderClass}">
+								<form:fields>
+									<MultiComboBox id="idOrderType" items="{CO>/}" >
+										<core:Item key="{CO>EXT_CODE}" text="{CO>EXT_CODE} - {CO>DESCRIPTION}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblOrderNumber}">
+								<form:fields>
+									<Input id="idOrderFilter" liveChange="filterByOrder" type="Text" showSuggestion="false"
+										showTableSuggestionValueHelp="false" filterSuggests="false" enableSuggestionsHighlighting="false" />
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnLoad}" icon="sap-icon://favorite" class="cpg_btnUser cpg_btnPress" press="loadFavoriteListDialog"/>
+			<Button text="{i18n>globalDelete}" icon="sap-icon://favorite" class="cpg_btnUser cpg_btnPress" press="deleteFavoriteSearchDialog"/>
+			<Button text="{i18n>globalSave}" icon="sap-icon://add-favorite" type="Accept" press="saveSearchDialog" class="cpg_btnPress"/>
+			<Button text="{i18n>btnRemoveFilters}" icon="sap-icon://clear-filter" press="clearAllDialogFilters" class="cpg_btnPress"/>
+			<Button text="{i18n>btnSearch}" icon="sap-icon://search" press="searchMultiFilter" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="closeDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

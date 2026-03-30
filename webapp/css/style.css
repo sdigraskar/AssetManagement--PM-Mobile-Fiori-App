@@ -1,0 +1,1571 @@
+/* Enter your custom styles here */
+
+/*
+Colors
+Orange warning: #ef9600
+Rojo sigma: #d50032
+verde: #b7bf10
+amarillo: #ffc72c
+marrón: #bf9474
+Gris background button: 9f3b4612
+
+gris press button: ebebeb
+
+
+*/
+
+/*  Reemplazo de azul SAP*/
+/*buttons*/
+/*
+.sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner, .sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+    background: #e4162b;
+    border-color: #e4162b;
+    border-top: 1px solid #e4162b;
+    border-bottom: 1px solid #e4162b;
+}
+
+button, .sapMBtnInner, .sapMBtn:hover>.sapMBtnHoverable{
+	border-color: #e4162b;
+}
+
+.sapMBtn:hover>.sapMBtnHoverable{
+	background: #b0b0b045;
+}
+
+.sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel .sapMSegBBtnInner {
+    border-right: 1px solid #e4162b;
+}
+
+.sap-desktop .sapMTB-Transparent-CTX .sapMBtn:not(.sapMBtnDisabled):hover>.sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnAttention):not(.sapMBtnReject):not(.sapMBtnActive):not(.sapMBtnGhost):not(.sapMBtnCritical):not(.sapMBtnNegative):not(.sapMBtnNeutral):not(.sapMBtnSuccess) {
+    border-color: #e4162b;
+}
+
+button span, button bdi, button .sapMBtnIcon, .sapMBtnInner {
+    color: #e4162b;
+}
+
+.sapMTB-Transparent-CTX .sapMBtn:hover>.sapMBtnDefault.sapMBtnHoverable {
+    background: #9f3b4612;
+}*/
+
+/* header */
+.sapMShellBrandingBar {
+    background-color: #ffc72c;
+}
+
+.sapMIBar.sapMHeader-CTX {
+    background-color: #ffffff;
+}
+
+.sapMBar {
+    box-shadow: inset 0 -0.0625rem #ffc72c !important;
+}
+
+.sapMNCIconImage, .sapMImageContentImageIcon.sapUiIcon {
+    color: #d50032d9 !important; /*rojo claro tiles*/
+}
+
+/*.sapMBtnIcon, .sapMBtnInner, .sapContrast .sapMBtnIcon {
+    color: #d50032 ;
+    background-color: #ffffff;
+}*/
+
+.sapContrast.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive), .sapContrast .sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive) {
+    background-color: #ebebeb;
+    color: #d50032;
+}
+
+/* title */
+.sapMIBar-CTX .sapMTitle {
+    color: #000;
+    text-shadow: none;
+    font-size: 1.3rem !important;
+}
+
+/* buttons */
+
+span.sapMBtnInner.sapMBtnEmphasized {
+    background-color: #d50032;
+    border-color: #d50032;
+    color: #fff;
+}
+
+.sapMSltHoverable:not(.sapMSltState):not(.sapMSltIconOnly):hover {
+    border-color: #d50032;
+}
+
+.sapMSltPressed>.sapMSltArrow {
+    background: #d50032;
+}
+
+.sapMSelectListItemBaseSelected {
+    background: #e8eff6;
+}
+
+.sapMSelectListItemBaseSelected {
+    background: #a5a5a538;
+}
+
+:not(.sapMBtnDisabled)>.sapMBtnBack.sapMBtnActive, 
+:not(.sapMBtnDisabled):hover>.sapMBtnBack.sapMBtnActive, 
+:not(.sapMBtnDisabled)>.sapMBtnTransparent.sapMBtnActive, 
+:not(.sapMBtnDisabled):hover>.sapMBtnTransparent.sapMBtnActive, 
+:not(.sapMBtnDisabled)>.sapMBtnGhost.sapMBtnActive, 
+:not(.sapMBtnDisabled):hover>.sapMBtnGhost.sapMBtnActive {
+    background-color: #ebebeb;
+    border-color: #ebebeb;
+}
+
+.cfg_simpleButton>span{
+	border: 2px solid #d50032 !important;
+}
+
+
+
+/* graphic button - segmented*/
+
+.sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel .sapMSegBBtnInner {
+    border-right: 1px solid #e11838;
+}
+
+.sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+    color: #e11838;
+}
+
+.sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner {
+    background: #e11838;
+    color: #fff !important;
+    border-color: #e11838;
+}
+
+
+html.sap-desktop .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel:hover .sapMSegBBtnInner, html.sap-desktop .sapMSegBBtnFocusable.sapMBtnActive:hover .sapMSegBBtnInner {
+    background: #e11838;
+}
+
+/* generic buttons press*/
+
+.cpg_btnPress span{
+	color: #d50032 !important ;
+}
+
+.cpg_btnPressBreakDown span{
+	background-color: #d50032 !important ;
+	color: #cacaca !important;
+}
+
+.cpg_btnPress span.sapMBtnActive, .cpg_btnPress span.sapMBtnActive span{
+	background-color: #cacaca !important;
+}
+
+.cpg_btnPress:hover span.sapMBtnActive, .cpg_btnPress:hover span.sapMBtnActive span{
+	background-color: #cacaca !important;
+}
+
+.cpg_btnPress span.sapMBtnActive.sapMBtnAccept, .cpg_btnPress span.sapMBtnActive.sapMBtnAccept span{
+	background-color: #c3ca32 !important;
+}
+
+.cpg_btnPress span.sapMBtnActive.sapMBtnReject, .cpg_btnPress span.sapMBtnActive.sapMBtnReject span{
+	background-color: #e45555 !important;
+}
+
+.cpg_btnPress .sapMBtnAccept, .cpg_btnPress .sapMBtnReject {
+	color: white !important;
+}
+
+/*span.sapMBtnActive span{
+	color: #d50032 !important;	
+}
+
+:not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive {
+    border: none;
+}*/
+
+.sapMTB-Transparent-CTX .sapMBtnInner:not(.sapMToggleBtnPressed):not(.sapMBtnEmphasized):not(.sapMBtnAccept):not(.sapMBtnAttention):not(.sapMBtnReject):not(.sapMBtnActive):not(.sapMBtnGhost):not(.sapMBtnCritical):not(.sapMBtnNegative):not(.sapMBtnNeutral):not(.sapMBtnSuccess){
+	color: #d50032 !important;
+}
+
+
+/* menu buttons*/
+
+.cfg_btnReject.sapMBtnActive{
+	background-color: #c9cf4c !important;
+}
+
+.cfg_btnReject span{
+	background-color: red !important;
+}
+
+/* approve button*/
+.sapMBtnAccept, .sapMBtnAccept span, .sapMBtnAccept bdi, .sapMBtnAccept .sapUiIcon {
+    color: #ffffff !important;
+    background-color: #b7bf10 !important;
+}
+
+.sapContrast span.sapMBtnInner.sapMBtnAccept {
+    border-color: #b7bf10 !important;
+}
+
+/* reject button*/
+.sapMBtnReject, .sapMBtnReject span, .sapMBtnReject .sapUiIcon {
+    color: #ffffff !important;
+    background-color: #d50032 !important; /* rojo oscuro*/
+}
+
+/*  enphazised button */
+:not(.sapMBtnDisabled)>span.sapMBtnInner.sapMBtnEmphasized.sapMBtnActive {
+    background-color: #969696;
+    border-color: #969696;
+}
+
+.sapContrast span.sapMBtnInner.sapMBtnEmphasized {
+    background-color: #f15235;
+    border-color: #f05237;
+}
+
+.sapContrast.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive), .sapContrast .sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive) {
+    border-color: #f05237;
+}
+
+/*  normal button */
+.sapContrast :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive {
+    border: none;
+}
+
+.sapContrast.sapMIBar-CTX.sapMFooter-CTX, .sapContrast .sapMIBar-CTX.sapMFooter-CTX {
+    text-shadow: none;
+    background-color: #ffffff;
+}
+
+
+/* tile */
+.sapMGT {
+    border-bottom: 3px solid #ffc72c;
+}
+
+/* iputs */
+.sapMSFB, .sapMfocus>.sapMSFF>.sapMSFB {
+    color: #d50032 !important;
+}
+
+:not(.sapMSFDisabled)>.sapMSFF:hover{
+	border-color: #d50032  !important;
+}
+
+.sapMInputBaseContentWrapper:not(.sapMInputBaseReadonlyWrapper):not(.sapMInputBaseContentWrapperState):not(.sapMInputBaseDisabledWrapper):hover {
+    border-color: #d91832;
+}
+
+.sapMInputBaseIconPressed .sapMInputBaseIcon, .sapMInputBaseIconPressed .sapMInputBaseIcon:hover {
+    background: #d91832;
+}
+
+.sapMInputBaseIcon {
+    color: #d91832;
+}
+
+.sapMInputBaseIconPressed .sapMInputBaseContentWrapper:not(.sapMInputBaseReadonlyWrapper):not(.sapMInputBaseContentWrapperState):not(.sapMInputBaseDisabledWrapper) {
+    border-color: #d91832;
+}
+
+.sapMToken, .sapMTokenIcon {
+    color: #d91832;
+}
+
+.sapMInputBaseIcon:active{
+	background-color: #d91832;
+}
+
+.sapMSFF>.sapMSFB:not(.sapMSFBF):active{
+	background-color: #d50032 !important;
+	color: white !important;
+}
+
+.inputRangeExceeded, .inputRangeExceeded .sapMInputBaseInner {
+   background: rgba(255, 0, 0, 0.4196078431372549) !important;
+}
+
+/* select pressed */
+
+.sapMSelectListItemBase.sapMSelectListItemBasePressed, 
+.sapMSelectListItemBase.sapMSelectListItemBasePressed.sapMSelectListItemBaseSelected {
+    background: #d50032;
+}
+
+/* page */
+.sapMMessagePageInner, section{
+	background-color: #fff !important;
+}
+
+.sapUiRootBackground, .sapMShellGlobalOuterBackground {
+    background: linear-gradient(to bottom, #919191, #a5a5a5);
+}
+
+.sapFDynamicPageTitle, .sapUxAPAnchorBar.sapMTB {
+    background: #ffffff !important;
+}
+
+.cfg_reviewPage{
+	width: 96%;
+	margin: 0 2%;
+}
+
+/* wizard */
+.sapMWizardProgressNav {
+    background: #ffffff;
+}
+
+.sapMWizardProgressNavStepCircle {
+    border-color: #d91832;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-current="true"] .sapMWizardProgressNavStepCircle {
+    background: #d91832;
+    color: #fff;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-current="true"] .sapMWizardProgressNavStepContainer::after {
+    background: #d50032;
+}
+
+.sapMWizardProgressNav {
+    box-shadow: 0 0.125rem 0 0 #ffc72c38, inset 0 -0.125rem 0 0 #ffc72c38;
+}
+
+.sapMWizardProgressNavStepTitleContainer {
+    background: #ffffff;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-active="true"]~.sapMWizardProgressNavStep .sapMWizardProgressNavStepCircle {
+    border-color: rgb(228, 207, 147);
+    color: rgb(228, 207, 147);
+}
+
+.sapMWizardProgressNavStepCircle {
+    background: #ffffff;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-current="true"]:hover .sapMWizardProgressNavStepCircle {
+    background-color: #d91832;
+    color: #fff;
+}
+
+.sapMWizardProgressNavStep[data-sap-ui-wpn-step-active="true"]::after, .sapMWizardProgressNavStep[data-sap-ui-wpn-step-active="true"]~.sapMWizardProgressNavStep::after {
+    border-bottom-color: rgb(228, 207, 148);
+}
+
+.sapMWizardProgressNavStep::after {
+    border-bottom-color: #d91832;
+}
+
+.sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive):not(.sapMToggleBtnPressed) {
+    background-color: #969696;
+    border-color: #969696;
+    color: #fff;
+}
+
+/* detail tab bar*/
+.sapUxAPObjectPageSectionHeader {
+    border-bottom: .125rem solid #ffc72c !important;
+}
+
+.sapUxAPObjectPageContainerNoBar>.sapUxAPObjectPageSection:first-child:not(.sapUxAPObjectPageSectionNoTitle) {
+    margin-top: 0rem !important;
+}
+
+.sapUxAPObjectPageSectionTitle {
+    color: #d50032 !important;
+    font-size: 0.875rem !important;
+    border-bottom: .125rem solid #d50032 !important;
+}
+
+.sapUxAPAnchorBar.sapMTB {
+    box-shadow: inset 0 -0.125rem #ffc72c73 !important;
+}
+
+.sapUxAPAnchorBarButton.sapUxAPAnchorBarButtonSelected .sapMBtnContent {
+    border-bottom: .125rem solid #d50032  !important;
+}
+
+.sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapUxAPAnchorBarButtonSelected .sapMBtnContent, .sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapUxAPAnchorBarButtonSelected .sapMBtnIcon {
+    color: #d50032  !important;
+}
+
+.sapUxAPObjectPageNavigation {
+    background: #ffffff  !important;
+}
+
+.sapUxAPAnchorBar .sapUxAPAnchorBarButton .sapMBtnContent {
+    color: #848484;
+}
+
+/* table */
+.sapUiTableHeaderRow, .sapUiTableHeaderCell:not(.sapUiTableRowActionHeaderCell):hover, .sapUiTableColHdrCnt   {
+    background-color: #ffffff !important;
+}
+
+.sapUiTableCell.sapUiTableHeaderCell {
+    border-bottom: 1px solid #ffc72c !important;
+}
+
+.sapUiTableContentRow.sapUiTableRowSel, .sapUiTableContentRow.sapUiTableRowSel.sapUiTableRowHvr{
+    background-color: #ececec !important;
+}
+
+
+/* footer */
+html.sap-desktop .sapContrast .sapMIBar.sapMFooter-CTX, html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
+    background-color: #fff;
+    border-top: 3px solid #ffc72c;
+}
+
+.sapContrast.sapMBtnInner, .sapContrast .sapMBtnInner {
+    text-shadow: none;
+}
+
+.sapMSplitContainerMaster .sapMIBar.sapMSubHeader-CTX {
+    box-shadow: none !important;
+}
+
+html.sap-desktop .sapContrast .sapMFooter-CTX .sapMBtnInner.sapMBtnAccept, html.sap-desktop .sapContrast.sapMFooter-CTX .sapMBtnInner.sapMBtnAccept {
+    border-color: #b7bf10;
+}
+
+.sapContrast span.sapMBtnInner.sapMBtnAccept {
+    color: #fff;
+}
+
+.sapContrast.sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive):not(.sapMBtnDisabled):not(.sapMToggleBtnPressed) bdi, .sapContrast .sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive):not(.sapMBtnDisabled):not(.sapMToggleBtnPressed) bdi {
+    color: #fff;
+}
+
+.sapContrast.sapMIBar-CTX.sapMHeader-CTX :not(.sapMBtnDisabled)>.sapMBtnActive span, 
+.sapContrast .sapMIBar-CTX-sapMHeader-CTX :not(.sapMBtnDisabled)>.sapMBtnActive span,
+.sapContrast.sapMIBar-CTX.sapMFooter-CTX :not(.sapMBtnDisabled)>.sapMBtnActive span{
+	color: #d50032;
+}
+
+.sapMLIB.sapMLIBActive{
+	background-color: #d50032;
+}
+
+.sapMTokenizer.sapMTokenizerReadonly .sapMTokenizerIndicator {
+    color: #d50032;
+}
+
+.sapContrast.sapMBtnInner, .sapContrast .sapMBtnInner {
+    color: #d50032;
+}
+
+.sapContrast.sapMBtnInner, .sapContrast .sapMBtnInner {
+    border: 2px solid #d50032;
+}
+
+/* boton reject */
+.sapContrast span.sapMBtnInner.sapMBtnReject {
+    background-color: #d50032;
+    color: #fff;
+}
+
+html.sap-desktop .sapContrast .sapMFooter-CTX .sapMBtnInner.sapMBtnReject, html.sap-desktop .sapContrast.sapMFooter-CTX .sapMBtnInner.sapMBtnReject {
+    border-color: #d50032;
+}
+
+.sapContrast.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive), .sapContrast .sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive) {
+    background-color: #d50032b8 !important;
+    border-color: #d50032b8 !important;
+    color: #fff;
+}
+
+.sapContrast.sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive):not(.sapMToggleBtnPressed) bdi, .sapContrast .sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive):not(.sapMToggleBtnPressed) bdi {
+    color: #fff;
+}
+
+/* busy */
+.sapUiLocalBusyIndicatorAnimation>div::before {
+    background: #d50032;
+}
+
+.sapUiLocalBusyIndicatorAnimation>div::after {
+    box-shadow: inset 0 0 2px 1px #d8214b;
+}
+
+/*  BODY  */
+
+body, section {
+	background: url("fondoInicio_PEC.jpg") no-repeat center 0 fixed !important; 
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover;
+	background-color: white !important;
+}
+
+/*  HEADER   */
+.cfg_hdrUser{
+	margin-top: 1rem !important;
+}
+
+/*  LOGIN */
+.loginLabel, .loginLabel .sapMInputBaseInner, .loginLabel .sapMBtnInner.sapMBtnText, .loginLabel .sapMInputBasePlaceholder{
+    font-size: 1.8rem !important;
+}
+
+.loginBox {
+	width: 600px !important;
+    margin: 1.8rem;
+    padding: 1.8rem;
+}
+
+.loginBox .loginLabel{
+	width: 12rem !important;
+}
+
+.loginTitle {
+    font-size: 1.8rem !important;
+    margin-top: 7rem;
+    color: #d50032;
+}
+
+.cfg_loginIcon{
+	margin-top: 5rem;
+	margin-right: 1rem;
+}
+
+/****  LAUNCHPAD ****/
+.cfg_tile{
+	margin-top: 5rem !important;
+    margin-left: 4rem !important;
+}
+
+
+/****  ALERT LIST ****/
+.cfg_rowOrange{
+	background-color: orange;
+}
+
+td[data-className="orange"]{	
+  background:   #ff9933 !important;
+}
+
+.sapUiTableRowHighlight.sapUiTableRowHighlightIndication01 {
+    background-color: #b0b0b0 !important;
+}
+
+a[data-typealert="Warning"]{	
+  color:   #ff7f00 !important;
+}
+		
+a[data-typealert="Indication01"]{
+  color: #747474 !important;
+}
+
+a[data-typealert="None"] { /*.sapMLnk:visited , .sapMLnk:hover:not(.sapMLnkDsbl)*/
+    color: #000000 !important;
+}
+
+a[data-typeOrder="Success"]{	
+  color:   #949b00 !important;
+}
+
+a[data-typeOrder="Warning"]{	
+  color:   #ff7f00 !important;
+}
+		
+a[data-typeOrder="Indication01"]{
+  color: #747474 !important;
+}
+
+a[data-typeOrder="None"] { 
+    color: #000000 !important;
+}
+
+a[data-typeNotification="Success"]{	
+  color:   #949b00 !important;
+}
+
+a[data-typeNotification="Warning"]{	
+  color:   #ff7f00 !important;
+}
+		
+a[data-typeNotification="Indication01"]{
+  color: #747474 !important;
+}
+
+a[data-typeNotification="None"] { 
+    color: #000000 !important;
+}
+
+/* hightlight de la tabla de avisos*/
+.sapUiTableRowHighlight, .sapUiTableRowHighlights:not(.sapUiTableRowSelectors) .sapUiTableRowHdrScr,
+.sapUiTableRowHighlights:not(.sapUiTableRowSelectors) .sapUiTableRowSelectionHeaderCell{
+    width: 20px !important;
+} 
+
+.iconStop{
+	margin-left: 17px;
+}
+
+		
+/*tr[data-mydata="Rejected"]{
+  background: #ff3333!important;
+}
+
+tr[data-mydata="Approved"]{
+  background:  #33cc33!important;
+}*/
+
+/***    ALERT DETAIL  **/
+
+.detailPage .sapMPage.sapUiContentPadding > section {
+    padding: 0rem !Important;
+}
+.cfg_detailToolbar {
+	border-bottom: none;
+}
+
+/*Texto uploader*/
+.cfg_uploader .sapMTB-Transparent-CTX .sapMTitle{
+	color: rgba(213, 0, 50, 1) !Important;
+    font-size: 15px !Important;
+}
+
+
+/****  CREATE ALERT  ****/
+.cfg_bigIcon{
+	font-size: 1rem !important;
+	height: 3rem;
+	margin-top: 1rem;
+}
+
+/*.cfg_bigIcon span{
+	margin-top: 1rem;
+	height: 3rem;
+}*/
+
+
+/*  ORDER LIST*/
+
+/* tabla ordenes */
+
+.sapUiTableRowHighlight.sapUiTableRowHighlightSuccess {
+    background-color: #949b00 !important;
+}
+
+/*  ORDER DETAIL*/
+/* tabla operciones */
+
+.cfg_OperationTable .sapUiTableRowHdrScr {
+    width: calc(3rem + 6px) !important;
+}
+
+.cfg_OperationTable .sapUiTableRowSelectionCell::after {
+    margin-left: 20px !important;
+}
+
+.cfg_opCode{
+	margin-left: 15px;
+}
+
+.cfg_searchMaterialDiallog{
+	width: 1100px;
+}
+
+
+.cfg_searchMaterialButtons button{
+	width: 300px;
+	margin-left: 400px;
+}
+
+.cfg_SelecTable{
+	margin: 1rem !important;
+}
+
+/*  operations actios finish*/
+.cfg_resumeTxt{
+	margin-left: 2rem !important;
+	margin-top: 1rem !important;
+}
+
+
+/****  GRAPHIC ****/
+.sapUiCalendarRowAppsNoWork {
+    background-color: #a3a3a354 !important;
+}
+
+.cfg_calendar .sapMLIB {
+    min-height: 5rem !important;
+}
+
+.cfg_calendar .sapMListTbl .sapMLIB {
+    margin: 5px 0 !important;
+}
+
+.cfg_calendar .sapMLIB.sapMLIBSelected {
+    background: #fec9073b !important;
+}
+
+.cfg_calendar button .sapMBtnIcon {
+    color: #e11838;
+}
+
+.cfg_panelGraphFilters header, .cfg_panelGraphFilters .sapMTBStandard, .cfg_calendar .sapMTBStandard  {
+	border-bottom: none !important;
+}
+
+.cfg_panelGraphFilters .sapUiFormResGrid>div {
+    padding: 0 0.75rem !important;
+}
+
+.cfg_panelGraphFilters .sapMPanelContent {
+    padding: 0 1rem 0 1rem;
+}
+
+.cfg_panelGraphFilters button .sapMBtnIcon {
+    color: #e11838 !important;
+}
+
+/*** STOCK ***/
+.cfg_dialogStockDetail{
+	 padding: 0.5rem 1rem 0.5rem 1rem;
+}
+
+/* colores de los iconos de las rows según el turno*/
+.cfg_calendar .sapMSLIDescription{
+	font-size: 1rem !important;
+}
+
+.cfg_calendar .sapUiIcon{
+	font-size: 1.5rem !important;
+}
+
+.cfg_calendar tr[data-shift='TM'] .sapMPlanCalRowHead .sapUiIcon , tr[data-shift='TM'] .sapMPlanCalRowHead .sapMSLIDescription{
+	color: #fccb0c;
+}
+
+.cfg_calendar tr[data-shift='TT'] .sapMPlanCalRowHead .sapUiIcon , tr[data-shift='TT'] .sapMPlanCalRowHead .sapMSLIDescription {
+	color: #f05237;
+}
+
+.cfg_calendar tr[data-shift='TN'] .sapMPlanCalRowHead .sapUiIcon , tr[data-shift='TN'] .sapMPlanCalRowHead .sapMSLIDescription {
+	color: rgba(89, 124, 190, 1);
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel>.sapUiCalendarAppCont .sapUiIcon, .sapUiCalendarApp.sapUiCalendarAppSel>.sapUiCalendarAppCont .sapUiIcon {
+    color: #fff  !important;
+}
+
+/* selected apointment */
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel .sapUiIcon {
+    color: #fff;
+}
+
+/* rojo*/
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel, .sapUiCalendarApp:active,.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel:active {
+    background-color: #e11838  !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel:hover:not(:active),.sapUiCalendarApp.sapUiCalendarAppSel:focus:not(:active),
+.sapUiCalendarApp.sapUiCalendarAppSel:focus:not(:active)>.sapUiCalendarAppCont{
+    background-color: #e11838 !important;
+}
+
+.sapUiCalendarApp:hover:not(:active)>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel>.sapUiCalendarAppCont, 
+.sapUiCalendarApp:active>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel:active>.sapUiCalendarAppCont  {
+    border-color: #e11838 !important;
+}
+
+.sapUiCalendarAppType03 .sapUiCalendarAppIcon, .sapUiCalendarAppType03 .sapUiCalendarAppArrowIconLeft , 
+.sapUiCalendarAppType03 .sapUiCalendarAppArrowIconRight {
+	color: #e11838 !important;
+} 
+
+/* naranja sapUiCalendarAppType02*/
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02 , .sapUiCalendarApp:active, .cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02:active {
+    background-color: #dc5c0c !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02:hover:not(:active),.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02:focus:not(:active),
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02:focus:not(:active)>.sapUiCalendarAppCont{
+    background-color: #dc5c0c !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppType02:hover:not(:active)>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02>.sapUiCalendarAppCont, 
+.sapUiCalendarApp.sapUiCalendarAppType02:active>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02:active>.sapUiCalendarAppCont  {
+    border-color: #dc5c0c !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType02 .sapUiIcon {
+    color: #fff !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppType02 .sapUiIcon {
+    color: #dc5c0c !important;
+}
+
+/* morado sapUiCalendarAppType05 */
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05 , .sapUiCalendarApp:active, .cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05:active {
+    background-color: #da3fb9 !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05:hover:not(:active),.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05:focus:not(:active),
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05:focus:not(:active)>.sapUiCalendarAppCont{
+    background-color: #da3fb9 !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppType05:hover:not(:active)>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05>.sapUiCalendarAppCont, 
+.sapUiCalendarApp.sapUiCalendarAppType05:active>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05:active>.sapUiCalendarAppCont  {
+    border-color: #da3fb9 !important;
+}
+
+.sapUiCalendarAppType05 .sapUiCalendarAppArrowIcon, .sapUiCalendarRow .sapUiCalendarAppType05 .sapUiCalendarAppArrowIconLeft, 
+.sapUiCalendarRow .sapUiCalendarAppType05.sapUiCalendarAppArrowIconRight {
+    color: #da3fb9 !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType05 .sapUiIcon {
+    color: #fff !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppType05 .sapUiIcon {
+    color: #da3fb9 !important;
+}
+
+/* azul sapUiCalendarAppType06 */
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06 , .sapUiCalendarApp:active, .cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06:active {
+    background-color: #008bc7 !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06:hover:not(:active),.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06:focus:not(:active),
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06:focus:not(:active)>.sapUiCalendarAppCont{
+    background-color: #008bc7 !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppType06:hover:not(:active)>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06>.sapUiCalendarAppCont, 
+.sapUiCalendarApp.sapUiCalendarAppType06:active>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06:active>.sapUiCalendarAppCont  {
+    border-color: #008bc7 !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType06 .sapUiIcon {
+    color: #fff !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppType06 .sapUiIcon {
+    color: #008bc7 !important;
+}
+
+/* verde sapUiCalendarAppType08 */
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08 , .sapUiCalendarApp:active, .cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08:active {
+    background-color: #2b7c2b !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08:hover:not(:active),.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08:focus:not(:active),
+.sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08:focus:not(:active)>.sapUiCalendarAppCont{
+    background-color: #2b7c2b !important;
+}
+
+.sapUiCalendarApp.sapUiCalendarAppType08:hover:not(:active)>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08>.sapUiCalendarAppCont, 
+.sapUiCalendarApp.sapUiCalendarAppType08:active>.sapUiCalendarAppCont, .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08:active>.sapUiCalendarAppCont  {
+    border-color: #2b7c2b !important;
+}
+
+.sapUiCalendarAppType08 .sapUiCalendarAppArrowIcon, .sapUiCalendarRow .sapUiCalendarAppType08 .sapUiCalendarAppArrowIconLeft, 
+.sapUiCalendarRow .sapUiCalendarAppType08.sapUiCalendarAppArrowIconRight {
+    color: #2b7c2b !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppSel.sapUiCalendarAppType08 .sapUiIcon {
+    color: #fff !important;
+}
+
+.cfg_calendar .sapUiCalendarApp.sapUiCalendarAppType08 .sapUiIcon {
+    color: #2b7c2b !important;
+}
+
+
+/* row mark today */
+.cfg_calendar .sapUiCalItemNow>.sapUiCalItemText {
+    border: .125rem solid #e11838;
+}
+
+.cfg_calendar .sapUiCalendarRowNow {
+    border-color: #cc223f;
+}
+
+/* legend today */
+.sapUiUnifiedLegendToday>.sapUiUnifiedLegendSquare>.sapUiUnifiedLegendSquareColor {
+    border: 2px solid #e11838;
+}
+
+/* date calendar */
+.sapUiCalItemSel {
+    background-color: #f05237 !important;
+}
+
+.sapUiCalItemNow>.sapUiCalItemText {
+    border: .125rem solid #e11838 !important;
+}
+
+.sapContrast.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive), .sapContrast .sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive) {
+    background-color: #f0523794 !important;
+    border-color: #f05237 !important;
+}
+
+html.sap-desktop .sapUiCalItemSel:hover, html.sap-desktop .sapUiCalItemSel:focus {
+    background-color: #e41738;
+}
+
+/* time calendar */
+.sapMTimePickerContainer .sapMTPColumn .sapMTimePickerSlider .sapMTimePickerItem:hover,
+.sapMTimePickerContainer .sapMTPColumn.sapMTPSliderExpanded .sapMTimePickerSlider .sapMTimePickerItem:active,
+.sapMTimePickerContainer .sapMTPColumn.sapMTPSliderExpanded .sapMTimePickerSlider .sapMTPPickerSelectionFrame:active+ul>li.sapMTimePickerItem.sapMTimePickerItemSelected,
+.sapMTimePickerContainer .sapMTPColumn.sapMTPSliderExpanded .sapMTimePickerSlider .sapMTPPickerSelectionFrame+ul>li.sapMTimePickerItem.sapMTimePickerItemSelected {
+    background: #f05237;
+}
+
+.sapMTimePickerContainer .sapMTPColumn .sapMTimePickerSlider .sapMTimePickerItem {
+    background: #f05237;
+    border: 1px solid #f05237;
+}
+
+.sapMTimePickerContainer .sapMTPColumn.sapMTPSliderExpanded .sapMTimePickerSlider .sapMTPPickerSelectionFrame {
+    outline: 1px solid #f05237;
+}
+
+
+/****  Buttons  ****/
+
+/*  Filter buttons */
+.sapMBtnInner {
+    border: .0625rem solid #c4c4c4;
+}
+
+button[id$="overflowButton"] .sapUiIcon {
+	color: #dc2a54;
+    border-color: #dc2a54;
+}
+
+button[id$="overflowButton"] span.sapMToggleBtnPressed, button[id$="overflowButton"] span.sapMToggleBtnPressed.sapMBtnInner {
+	background-color: #dc2a54;
+    border-color: #dc2a54;
+}
+
+.cpg_btnStop .sapMBtnInner {
+    border: .0625rem solid #c93f3f;
+    color: #c93f3f;
+}
+
+.cpg_btnStop .sapMBtnInner span{
+    color: #c93f3f;
+}
+
+.cpg_btnUser .sapMBtnInner {
+    border: .0625rem solid #ef9600 !important;
+    color: #ef9600 !important;
+}
+
+.cpg_btnUser .sapMBtnInner span{
+    color: #ef9600 !important;
+}
+
+.cpg_btnTable {
+    width: 4rem !important;
+}
+
+.cpg_btnTable span{
+    background-color: #ffffff !important;
+    border-color: #e1183a !important;
+}
+
+.cpg_btn {
+	width: 4rem !important;
+}
+
+.cpg_btn>span {
+    border: none !important;
+}
+
+.cpg_btnFilters .sapMBtnInner {
+    border: .0625rem solid #67b661 !important;
+    color: #67b661 !important;
+}
+
+.cpg_btnFilters .sapMBtnInner span{
+    color: #67b661 !important;
+}
+
+.cpg_btnHeader{
+	margin: 0 1rem 0 0.5rem !important;
+	width: 4rem !important;
+}
+
+.cfg_redSwitch .sapMSwtOn:not(.sapMSwtAcceptReject) {
+    background: #b60f0f;
+    border-color: #b60f0f;
+}
+
+.cfg_redSwitch .sapMSwtHoverable.sapMSwtOn:not(.sapMSwtAcceptReject):hover {
+    background: #b60f0f;
+    border-color: #b60f0f;
+}
+
+.sapMIBar-CTX .sapMBtnInner, .sapMBar .sapMBtnInner, .sapMHeader-CTX .sapMBtnInner, .sapMFooter-CTX .sapMBtnInner {
+    background: transparent;
+    border-color: transparent;
+    color: #b60f0f;
+}
+
+/*FGP*/
+.sapMIBar-CTX.sapMFooter-CTX :not(.sapMBtnDisabled)>.sapMBtnActive {
+    background-color: #e1e2e2;
+    color: #b60f0f;
+    text-shadow: none;
+}
+
+.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive) {
+    border-color: transparent;
+    color: #b60f0f;
+}
+
+.sapMIBar-CTX .sapMBtnInner, .sapMBar .sapMBtnInner, .sapMHeader-CTX .sapMBtnInner, .sapMFooter-CTX .sapMBtnInner:hover {
+    background: transparent;
+    border-color: transparent;
+    color: #b60f0f;
+}
+
+/*** Calendar ***/
+.sapUiCalHead>.sapUiCalHeadB, .sapUiCalCancel, html.sap-desktop .sapUiCalHead>.sapUiCalHeadB:hover, html.sap-desktop .sapUiCalHead>.sapUiCalHeadB:focus {
+    color: #b60f0f !important;
+}
+
+.sapUiCalHead>button, .sapUiCalCancel {
+    background-color: transparent;
+    border: none;
+    color: #b60f0f !important;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    height: 2.5rem;
+    padding: 0;
+    font-size: .875rem;
+}
+
+.cfg_TotalCountText {
+	font-weight: bold;
+	font-size: 1rem;
+	margin-top: 1.5rem;
+}
+
+.smallCheckbox{
+	height: 2rem !important;
+}
+
+/***  Table Alerts  ***/
+.cfg_notBold span{
+	font-weight: normal !important;
+	font-size: 0.8rem !important;
+	white-space: nowrap;
+	
+}
+
+.cfg_notBold div{
+	margin-top: 0rem !important;
+}
+
+.selectWorkcenterDialog .sapMBtn {
+	visibility: hidden;
+ }
+.selectWorkcenterDialog .sapMSFF {
+ 	visibility: hidden;
+ }
+ .selectWorkcenterDialog {
+	 padding-top: 3rem !important;
+	 padding-bottom: 0rem !important;
+ }
+ .selectWorkcenterDialog .sapMDialogSubHeader{
+ 	visibility: hidden;
+ }
+  .selectWorkcenterDialog .sapMDialogFooter{
+ 	visibility: hidden;
+ }
+ 
+ 
+
+ .selectWorkcenterDialogFilter {
+	 padding-top: 3rem !important;
+	 padding-bottom: 0rem !important;
+ }
+ .selectWorkcenterDialogFilter .sapMDialogSubHeader{
+ 	visibility: hidden;
+ }
+
+ 
+ .boldURL{
+ 	font-size: 1rem;
+    font-weight: bold;
+ }
+ 
+ 
+ 
+
+
+
+
+
+
+/*  cosas raras botones*/
+
+/*
+:not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive, :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive>span{
+	background-color : #ebebeb !important;
+}
+
+.sapContrast.sapMIBar-CTX.sapMHeader-CTX :not(.sapMBtnDisabled)>.sapMBtnActive, 
+.sapContrast .sapMIBar-CTX-sapMHeader-CTX :not(.sapMBtnDisabled)>.sapMBtnActive,
+.sapContrast.sapMIBar-CTX.sapMFooter-CTX :not(.sapMBtnDisabled)>.sapMBtnActive{
+	background-color: #a5a5a538;
+	color: #fff;
+}
+
+
+.sapMIBar-CTX.sapMHeader-CTX :not(.sapMBtnDisabled)>.sapMBtnActive, 
+.sapMIBar-CTX.sapMFooter-CTX :not(.sapMBtnDisabled)>.sapMBtnActive{
+	background-color: #ebebeb;
+}
+
+.sapContrast.sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive):not(.sapMBtnDisabled):not(.sapMToggleBtnPressed), 
+.sapContrast .sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive):not(.sapMBtnDisabled):not(.sapMToggleBtnPressed) {
+    background-color: #b7bf10bf !important;
+    border-color: #b7bf10;
+    color: #fff;
+}
+
+.sapMBtnAccept.sapMBtnActive .sapUiIcon, .sapMBtn:hover .sapMBtnAccept.sapMBtnActive .sapUiIcon {
+    color: #ffffff !important;
+    background-color: #b7bf10 !important;
+}
+
+.sapContrast span.sapMBtnInner.sapMBtnAccept {
+    background-color: #b7bf10;
+}
+
+.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable.sapMBtnEmphasized:not(.sapMBtnActive) {
+    background-color: #d50032;
+    border-color: #d50032;
+    color: #fff;
+}
+.sapMBtn:hover>.sapMBtnHoverable, .sapMBtn:hover>.sapMBtnHoverable .sapMBtnIcon,
+.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive) {
+    background-color: #ebebeb !important;
+}
+
+.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive), .sapMSltArrow  {
+    color: #d50032;
+}
+*/
+
+
+.sapMCb {
+	padding: 0 0 0 2rem !important;
+}
+
+.LegendClassIcon{
+	border: 2px solid #b9acae;
+	line-height: 0.9 !important;
+}
+
+.sapMPage.noSidePadding > section {
+	padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/*TPM Cards*/
+.cpg_btnBlue .sapMBtnInner {
+    border: .0625rem solid #427cac !important;
+    color: #427cac !important;
+}
+.cpg_btnRed .sapMBtnInner {
+    border: .0625rem solid #ee0000 !important;
+    color: #ee0000 !important;
+}
+.cpg_btnYellow .sapMBtnInner {
+    border: .0625rem solid #f9a429 !important;
+    color: #f9a429 !important;
+}
+.cpg_btnBlue .sapMBtnInner span{
+    color: #427cac !important;
+}
+.cpg_btnRed .sapMBtnInner span{
+    color: #ee0000 !important;
+}
+.cpg_btnYellow .sapMBtnInner span{
+    color: #f9a429 !important;
+}
+
+.cpg_btnBlueAccept .sapMBtnInner{
+    background: #427cac !important;
+}
+.cpg_btnRedAccept .sapMBtnInner{
+    background: #ee0000 !important;
+}
+.cpg_btnYellowAccept .sapMBtnInner{
+    background: #f9a429 !important;
+}
+.cpg_btnBlueAccept .sapMBtnInner *{
+    background: #427cac !important;
+}
+.cpg_btnRedAccept .sapMBtnInner *{
+    background: #ee0000 !important;
+}
+.cpg_btnYellowAccept .sapMBtnInner *{
+    background: #f9a429 !important;
+}
+
+/*LGA - BIG CHECKBOX*/
+.bigCheckbox *{
+height: 3rem !important;
+font-size: 3rem !important;
+padding-top: 0.15rem !important;
+}
+
+.bigAloneCheckBox *{
+	height: 1.8rem !important;
+    font-size: 3rem !important;
+    width: 2.5rem !important;
+    padding-top: 0.3rem !important;
+}
+
+/*LGA - BIG LABEL*/
+.bigLabel{
+	font-size: 1.3rem !important;
+}
+
+.nearFormCheckbox {
+	left: 100%;
+}
+
+/* CARDS - MERY*/
+
+.cfg_card{
+	margin: 1rem 5% 1rem 5%;
+	background-color: white;
+	heigth: 10rem;
+}
+
+.cfg_card .cfg_ColoredSubtitle{
+	color: white;
+	font-size: large;
+    font-weight: bold;
+}
+
+.cfg_card .cfg_Subtitle{
+	font-size: large;
+    font-weight: bold;
+}
+
+.cfg_card .sapMFlexItemAlignAuto {
+	text-align: center;
+}
+
+.cfg_card .cfg_cardBigTitle.sapMTitle {
+	color: white;
+	font-size: large;
+    font-weight: bold;
+}
+
+.cfg_colorFraming{
+	width:100%;
+	padding: 10px 0px;
+    margin: 0;
+    justify-content: center;
+}
+
+.cfg_centeredFrame{
+	justify-content: center;
+}
+
+.cfg_cardTitle{
+	padding-top: 10px;
+	font-size: large;
+    font-weight: bold;
+}
+
+.cfg_bigFrame{
+	height: 3rem !important ;
+	align-self: center;	
+}
+
+.cfg_bigFrame .sapMFlexItemAlignAuto {
+	align-self: center;	
+}
+
+.cfg_cardNumberFrame label, .cfg_cardNumberFrame span, .cfg_cardNumberFrame .sapMInputBaseInner {
+	color: red;
+	font-weight: bold;
+}
+
+/*Segmented buttons Colored White leters*/
+.cfg_card .sapMSegBBtn .sapMSegBBtnInner {
+    height: 1.5rem;
+    /*line-height: 1.375rem;*/
+}
+
+.cfg_card .sapMSegB {
+    height: 3.6rem;
+    /*line-height: 2.375rem !important;*/
+}
+
+.sapMSegBBtnSel{
+	color: white;
+}
+
+/*Specific BLUE CARD*/
+.cfg_blueCard{
+	border: 4px solid #102570;
+}
+
+.cfg_blueCard .cfg_cardTitle{
+	color: #102570 !important;
+}
+
+.cfg_blueCard .cfg_ColoredSubtitle{
+	background-color: #102570;
+}
+
+.cfg_blueCard .cfg_colorFraming{
+	background-color: #102570;
+}
+
+.cfg_blueCard > .sapMFlexItemAlignAuto:first-child {
+	background-color: #102570;
+}
+
+.cfg_blueCard .cfg_topCardSection{
+	border-bottom: 15px solid #102570;
+}
+
+.cfg_blueCard .cfg_MiddleCardSection{
+	border-bottom: 15px solid #102570;
+}
+
+.cfg_blueCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel .sapMSegBBtnInner {
+    border-right: 1px solid #102570;
+}
+
+.cfg_blueCard .sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner {
+    background: #102570;
+    border-color: #102570;
+}
+
+.cfg_blueCard .sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+    color: #102570;
+}
+
+.cfg_blueCard .cfg_cardNumberFrame{
+ 	border-bottom: 2px solid #102570;
+    border-left: 2px solid #102570;
+}
+
+html.sap-desktop .cfg_blueCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel:hover .sapMSegBBtnInner, html.sap-desktop .sapMSegBBtnFocusable.sapMBtnActive:hover .sapMSegBBtnInner {
+    background: #102570;
+}
+
+/*Specific RED CARD*/
+.cfg_redCard{
+	border: 4px solid #f7360b;
+}
+
+.cfg_redCard .cfg_cardTitle{
+	color: #f7360b !important;
+}
+
+.cfg_redCard .cfg_ColoredSubtitle{
+	background-color: #f7360b;
+}
+
+.cfg_redCard .cfg_colorFraming{
+	background-color: #f7360b;
+}
+
+.cfg_redCard > .sapMFlexItemAlignAuto:first-child {
+	background-color: #f7360b;
+}
+
+.cfg_redCard .cfg_topCardSection{
+	border-bottom: 15px solid #f7360b;
+}
+
+.cfg_redCard .cfg_MiddleCardSection{
+	border-bottom: 15px solid #f7360b;
+}
+
+.cfg_redCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel .sapMSegBBtnInner {
+    border-right: 1px solid #f7360b;
+}
+
+.cfg_redCard .sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner {
+    background: #f7360b;
+    border-color: #f7360b;
+}
+
+.cfg_redCard .sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+    color: #f7360b;
+}
+
+.cfg_redCard .cfg_cardNumberFrame{
+ 	border-bottom: 2px solid #f7360b;
+    border-left: 2px solid #f7360b;
+}
+
+html.sap-desktop .cfg_redCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel:hover .sapMSegBBtnInner, html.sap-desktop .sapMSegBBtnFocusable.sapMBtnActive:hover .sapMSegBBtnInner {
+    background: #f7360b;
+}
+
+/*Specific YELLOW CARD*/
+.cfg_yellowCard{
+	border: 4px solid #facc00;
+}
+
+.cfg_yellowCard .cfg_cardTitle{
+	color: #facc00 !important;
+}
+
+.cfg_yellowCard .cfg_ColoredSubtitle{
+	background-color: #facc00;
+}
+
+.cfg_yellowCard .cfg_colorFraming{
+	background-color: #facc00;
+}
+
+.cfg_yellowCard > .sapMFlexItemAlignAuto:first-child {
+	background-color: #facc00;
+}
+
+.cfg_yellowCard .cfg_topCardSection{
+	border-bottom: 15px solid #facc00;
+}
+
+.cfg_yellowCard .cfg_MiddleCardSection{
+	border-bottom: 15px solid #facc00;
+}
+
+.cfg_yellowCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel .sapMSegBBtnInner {
+    border-right: 1px solid #facc00;
+}
+
+.cfg_yellowCard .sapMSegBBtn.sapMSegBBtnSel .sapMSegBBtnInner {
+    background: #facc00;
+    border-color: #facc00;
+}
+
+.cfg_yellowCard .sapMSegB .sapMSegBBtn .sapMSegBBtnInner {
+    color: #facc00;
+}
+
+.cfg_yellowCard .cfg_cardNumberFrame{
+ 	border-bottom: 2px solid #facc00;
+    border-left: 2px solid #facc00;
+}
+
+html.sap-desktop .cfg_yellowCard .sapMSegBBtn.sapMSegBBtnFocusable.sapMSegBBtnSel:hover .sapMSegBBtnInner, html.sap-desktop .sapMSegBBtnFocusable.sapMBtnActive:hover .sapMSegBBtnInner {
+    background: #facc00;
+}
+
+/*Validate State Segmented Button*/
+.cfg_segmentedButtonError{
+	border: 2px solid red;
+}
+
+.tile_RedCard{
+	background: #ff00002e !important;
+}
+
+.tile_BlueCard{
+	background: #0000ff38 !important;
+}
+
+.tile_YellowCard{
+	background: #facc00 !important;
+}
+
+
+.BigButton *{
+    font-size: 1.25rem !important;
+}
+
+.cfg_card .sapMInputBaseInner {
+	font-size:1rem
+}
+
+.cfg_card .sapMLabel {
+	font-size:1rem
+}
+
+.tpmCombo {
+	font-size: 1.7rem !important;
+}
+
+
+/*MERY START*/
+.cfg_CheckBox{
+	left: 700%;
+}
+
+.cfg_cardForm .sapUiRespGridMedia-Std-Desktop.sapUiRespGridHSpace0>.sapUiRespGridSpanL1 {
+    min-width: 11% !important;
+}
+
+.cfg_cardForm .sapMCbBg {
+    top: 0 !important;
+}
+
+
+
+
+@media (max-width: 1000px) {
+	.sapUiTable.cfg_tableAlert {
+		width: 80% !important;
+		margin: 0% 2% !important;
+	}
+	
+	.sapUiTable.cfg_bigTable {
+		width: 90% !important;
+		margin: 0% 2% !important;
+	}
+	
+	.sapUiTable.cfg_tableOrder {
+		width: 95% !important;
+		/*margin-bottom: 30% !important;
+		height: 200px !important;*/
+	}
+	
+	/*.sapUiTable.cfg_tableOrder .sapUiTableCnt {
+		height: 250px !important;
+	}*/
+	
+	.sapUiTable .sapMText.sapUiSelectable.sapMTextBreakWord.sapMTextMaxWidth{
+		white-space: nowrap !important;
+	}
+	
+	.sapMPage.cfg_pageOrder>.sapMPageHeader+section, .sapMPage>.sapMPageSubHeader+section, .sapMPage>.sapMPageHeader+.sapUiHiddenPlaceholder+section {
+		top: 1.5rem !important;
+	}
+	.cpg_btnHeader {
+		margin: 0 0.5rem 0 0.25rem !important;
+	}
+	
+	.cfg_SelectExtraHigh{
+		margin: 15px 0 !important;
+	}
+}
+
+
+@media (max-width: 1200px) {
+	
+	.cfg_SelectExtraHigh{
+		margin: 15px 0 !important;
+	}
+}

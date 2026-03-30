@@ -1,0 +1,140 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"  xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:table="sap.ui.table" core:require="{Util:'CFG/AssetsManagement/utils/Utils'}">
+	<Dialog id="SearchAddMaterialDialog" title="{i18n>titleSearchFilters}" class="cfg_searchMaterialDiallog">
+		<content>
+			<VBox id="idSearchMaterialButtons" class="cfg_searchMaterialButtons">
+				<Button text="{i18n>btnMaterialSearch}" icon="sap-icon://search" press="searchMaterial" class="cpg_btnPress"/>
+				<Button text="{i18n>btnMaterialCodeBar}" icon="sap-icon://bar-code" press="openReadBarCode" class="cpg_btnPress"/>
+			</VBox>
+			<Panel id="idFormSearchMaterial" headerText="{i18n>titleSearchFilters}" expandable="true" class="cfg_panelGraphFilters">
+				<form:Form editable="true" >
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="4" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement>
+									<form:fields>
+										<Label text="{i18n>lblWarehouse}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+											<layoutData>
+												<l:GridData span="L3 M3 S3" />
+											</layoutData>
+										</Label>
+										<MultiComboBox id="idWarehouse" items="{AL>/}" change="additionalInfoVerification" 
+											selectedKeys="{SearchMaterial>/LGORT/}">
+											<core:Item key="{AL>EXT_CODE}" text="{AL>EXT_CODE} - {AL>DESCRIPTION}"/>
+												<layoutData>
+													<l:GridData span="L5 M5 S5" />
+												</layoutData>
+										</MultiComboBox>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblSparePartCode}">
+									<form:fields>
+										<Input id="idSparePartCode" value="{SearchMaterial>/MATNR}" liveChange="Util.materialZeroCheck"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblSparePartDesc}">
+									<form:fields>
+										<Input id="idSparePartDesc" value="{SearchMaterial>/MAKTX}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>tblMaker}">
+									<form:fields>
+										<Input id="idMaker" value="{SearchMaterial>/ZMANUFACTURER}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>tblMakerRef}">
+									<form:fields>
+										<Input id="idMakerRef" value="{SearchMaterial>/ZMANUF_REF}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblMatLocation}">
+									<form:fields>
+										<Input id="idLocationMaterial" value="{SearchMaterial>/LGPBE}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement id="lblIdStock" label="{i18n>lblStock}">
+									<form:fields>
+										<CheckBox id="idStock" selected="{SearchMaterial>/STOCK}" enabled="true"/>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				<Toolbar class="toolbarWithoutBorderBottom">
+					<ToolbarSpacer/>
+					<Button id="idRemoveFilters" text="{i18n>btnRemoveFilters}" icon="sap-icon://clear-filter" press="clearAllDialogFilters" 
+						app:dialogName="SearchMaterialFilter" class="cpg_btnPress"/>
+					<Button id="idSearch" text="{i18n>btnSearch}" icon="sap-icon://search" press="searchMaterialHana" class="cpg_btnPress"/>
+				</Toolbar>
+			</Panel>
+			
+			<table:Table id="idSparePartsSearch" selectionMode="Multi" rows="{SparePartsSearch>/}"  visibleRowCount="10"  
+				rowSelectionChange="onSparePartsReplacement" ariaLabelledBy="title" enableColumnReordering="false" 
+				class="cfg_SelecTable" visible="false" enableSelectAll="false"> 
+				<table:columns>
+					<table:Column width="8%" sortProperty="materialcode" showSortMenuEntry="false">
+						<Label text="{i18n>tblColMaterial}" />
+						<table:template>
+							<Text text="{SparePartsSearch>MATNR}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="21%" sortProperty="description" showSortMenuEntry="false">
+						<Label text="{i18n>tblColDesc}" />
+						<table:template>
+							<Text text="{SparePartsSearch>MAKTX}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="8%" sortProperty="warehouse" showSortMenuEntry="false">
+						<Label text="{i18n>tblColWarehouse}" />
+						<table:template>
+							<Text text="{SparePartsSearch>LGORT}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="location" showSortMenuEntry="false">
+						<Label text="{i18n>lblMatLocation}" />
+						<table:template>
+							<ObjectIdentifier text="{SparePartsSearch>LGPBE}"  />
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="maker" showSortMenuEntry="false">
+						<Label text="{i18n>tblMaker}" />
+						<table:template>
+							<Label text="{ path: 'SpareParts>ZMANUFACTURER'}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="makerRef" showSortMenuEntry="false">
+						<Label text="{i18n>tblMakerRef}" />
+						<table:template>
+							<Label text="{ path: 'SparePartsSearch>ZMANUF_REF'} " />
+						</table:template>
+					</table:Column>
+					<table:Column width="8%" sortProperty="quantity" showSortMenuEntry="false">
+						<Label text="{i18n>tblColQuantityAvailable}" />
+						<table:template>
+							<ObjectIdentifier text="{parts:[{path:'SparePartsSearch>LABST'},{path:'SparePartsSearch>MEINS'}], formatter:'.formatter.formatCantValue'}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="5%" sortProperty="unit" showSortMenuEntry="false">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<ObjectIdentifier text="{SparePartsSearch>MEINS}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+			
+		</content>
+		<buttons>
+			<Button id="idAddMaterials" text="{i18n>btnAddMaterials}" icon="sap-icon://add-product" press="addMaterial" class="cpg_btnPress"/>
+			<!--Button id="idScanDialog" text="{i18n>btnMaterialCodeBar}" icon="sap-icon://bar-code" class="cpg_btnPress" press="openReadBarCode"
+				visible="{= RegExp('btnScanMaterial', 'g').test(${Mode>/modeReplacementButtons})}"/-->
+			<Button id="idCancel" text="{i18n>btnCancel}" icon="sap-icon://undo" press="closeSearchMaterialForm" visible="false" class="cpg_btnPress"/>
+			<Button id="idClose" text="{i18n>btnClose}" icon="sap-icon://decline" press="closeMaterialDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

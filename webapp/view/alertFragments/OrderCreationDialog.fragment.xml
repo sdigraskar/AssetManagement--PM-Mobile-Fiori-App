@@ -1,0 +1,65 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout">
+	<Dialog id="OrderCreationDialog" title="{i18n>titleOrderCreation}">
+		<content>
+			<form:Form editable="true">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>hdrTypeOrder}: " required="true" class = "sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L12 M12 S12" />
+										</layoutData>
+									</Label>
+									<Select id="idOrderClass" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true" items="{COA>/}" change="onChangeOrderClass">
+										<core:Item key="{COA>EXT_CODE}" text="{COA>EXT_CODE} - {COA>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>fJob}: " required="true" class = "sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L12 M12 S12" />
+										</layoutData>
+									</Label>
+									<ComboBox id="idWorkCenter" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true"  items="{Workcenter>/}">
+										<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>fPlanifGroup}: " required="true" class = "sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L12 M12 S12"/>
+										</layoutData>
+									</Label>
+									<Select id="idPlanGroup" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true" items="{GP>/}">
+										<core:Item key="{GP>EXT_CODE}" text="{GP>EXT_CODE} - {GP>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblActivityMant}">
+								<form:fields>
+									<Select id="idActClass" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true" items="{CAC>/}">
+										<core:Item key="{CAC>EXT_CODE}" text="{CAC>EXT_CODE} - {CAC>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnCreateOrder}" icon="sap-icon://accept" press="handleSubmit" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleCancel" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

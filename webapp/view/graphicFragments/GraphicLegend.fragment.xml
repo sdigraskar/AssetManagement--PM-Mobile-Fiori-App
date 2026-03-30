@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+	<ResponsivePopover title="{i18n>tltLegend}" placement="Bottom" showHeader="true">
+		<PlanningCalendarLegend
+				appointmentItems="{LegendItems>/}">
+			<appointmentItems>
+				<u:CalendarLegendItem text="{LegendItems>text}" color="{LegendItems>color}" tooltip="{LegendItems>text}"/>
+			</appointmentItems>
+		</PlanningCalendarLegend>
+	</ResponsivePopover>
+</core:FragmentDefinition>

@@ -1,0 +1,417 @@
+<mvc:View height="100%" controllerName="CFG.AssetsManagement.controller.AlertCreation" xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:table="sap.ui.table">
+	<NavContainer id="wizardNavContainer">
+		<pages>
+			<Page id="wizardContentPage" showHeader="true">
+				<customHeader>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+				</customHeader>
+				<content>
+					<Wizard id="CreateAlertWizard" class="sapUiResponsivePadding--header sapUiResponsivePadding--content" complete="wizardCompletedHandler" finishButtonText="{i18n>reviewEndWizardButton}">
+						<WizardStep id="AlertTypeStep" title="{i18n>ttlIdentification}" validated="false" activate="additionalInfoValidation">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formFunctionalLocation}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<ComboBox id="idLocation" selectionChange="changeLocation" items="{Location>/}" selectedKey="{NewAlert>/location}">
+														<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+														<layoutData>
+															<l:GridData span="L8 M8 S8"/>
+														</layoutData>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>formEquipment}">
+												<form:fields>
+													<ComboBox id="idEquipment" selectionChange="selectEquipmentsUT" items="{Equipment>/}" selectedKey="{NewAlert>/equipment}">
+														<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement >
+												<form:fields>
+													<Label text="{i18n>formNotificationType}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<ComboBox id="idNotifictionType" items="{TA>/}" change="additionalInfoValidation" selectedKey="{NewAlert>/alertType}">
+														<core:Item key="{TA>EXT_CODE}" text="{TA>EXT_CODE} - {TA>DESCRIPTION}" enabled="{TA>enabled}"/>
+														<layoutData>
+															<l:GridData span="L7 M7 S7"/>
+														</layoutData>
+													</ComboBox>
+													<core:Icon id="idFormStop" src="sap-icon://warning" color="#ea0e0e" class="cfg_bigIcon">
+														<core:layoutData>
+															<l:GridData span="L1 M1 S1"/>
+														</core:layoutData>
+													</core:Icon>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<VBox>
+								<Button text="{i18n>btnSearchUT}" id="btnSearchAlertUT" visible="false" press="searchSameAlertUT" class="cpg_btnPress sapUiLargeMarginBegin"/>
+								 <VBox id="tableDatePickerUTBox" visible="false">
+									 <FlexBox
+						                direction="Row"
+						                justifyContent="End"
+						                alignItems="Center"
+						                width="100%">
+									 	<VBox>
+										 	<Label text="{i18n>dateRange}:" />
+							                <DateRangeSelection id="idDateUTFilter" placeholder="{i18n>dateRange}" />
+						                </VBox>
+						            </FlexBox>
+									<table:Table id="tblAlertUT" rows="{SameUTModel>/}" visibleRowCount="5" visible="true"  selectionMode="None" class="sapUiLargeMarginTopBottom">
+									        <table:columns>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColCode}" />
+									                </table:label>
+									                <table:template>
+									                    <Text text="{SameUTModel>Qmnum}" />
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColDesc}" />
+									                </table:label>
+									                <table:template>
+									                    <Text text="{SameUTModel>Qmtxt}" />
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColUserStatus}" />
+									                </table:label>
+									                <table:template>
+									                    <Text text="{SameUTModel>StatUsTxt04}" />
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColCreationDate}" />
+									                </table:label>
+									                <table:template>
+									                	<!--<m:ObjectIdentifier title="{path:'SameUTModel>Qmdat', formatter:'.formatter.dateSAPtoString'}" text="{path:'SameUTModel>Mzeit', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold" />-->
+									                    <Text text="{path:'SameUTModel>Qmdat', formatter:'.formatter.dateSAPtoString'}" />
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColLocation}" />
+									                </table:label>
+									                <table:template>
+									                	<Text text="{= ${SameUTModel>Tplnr} + ' ' + ${SameUTModel>Pltxt} }"/>
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>tblColEquipment}" />
+									                </table:label>
+									                <table:template>
+									                   <Text text="{= ${SameUTModel>Equnr} + ' ' + ${SameUTModel>Eqktx} }"/>
+									                </table:template>
+									            </table:Column>
+									            <table:Column>
+									                <table:label>
+									                    <Label text="{i18n>loginUser}" />
+									                </table:label>
+									                <table:template>
+									                    <Text text="{SameUTModel>AdNamtext}" />
+									                </table:template>
+									            </table:Column>
+									        </table:columns>
+									    </table:Table>
+								  </VBox>  
+							    </VBox>
+						</WizardStep>
+						<WizardStep id="AlertInfoStep" validated="false" title="{i18n>ttlInformation}" activate="additionalInfoVerification">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formDescription}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="XL2 L2 M2 S2"></l:GridData>
+														</layoutData>
+													</Label>
+													<TextArea id="taDescription" liveChange="additionalInfoVerification" value="{NewAlert>/description}">
+														<layoutData>
+															<l:GridData span="XL9 L9 M9 S9"></l:GridData>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formPriority}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<Select id="slPriority" items="{PA>/}" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true"
+														change="additionalInfoVerification" selectedKey="{NewAlert>/priority}">
+														<core:Item key="{PA>EXT_CODE}" text="{PA>EXT_CODE} - {PA>DESCRIPTION}"/>
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement id="idSwitchStop" label="{i18n>formStop}">
+												<form:fields>
+													<Switch id="idComponentSwitch" state="true" class="cfg_redSwitch" enabled="false"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>lblFailureTypeGroup}: " required="true" wrapping="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<Select id="slFailureGruop" items="{GF>/}" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true"
+														change="additionalInfoVerification" selectedKey="{NewAlert>/failureGroup}" class="cfg_SelectExtraHigh">
+														<!-- MERY 09/03/2022 New class -->
+														<core:Item key="{GF>EXT_CODE}" text="{GF>EXT_CODE} - {GF>DESCRIPTION}"/>
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formFailureType}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<Select id="slFailureType" items="{TF>/}" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true"
+														change="additionalInfoVerification" selectedKey="{NewAlert>/failureType}">
+														<core:Item key="{TF>EXT_CODE}" text="{TF>EXT_CODE} - {TF>DESCRIPTION}"/>
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<form:Form id="formPhenomenon" editable="true" visible="{visbleModelPhen>/mode}">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>whatPurpose}: " textAlign="Right" required="true" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="whatPurpose" liveChange="additionalInfoVerification" placeholder="{i18n>whatPurposePlaceholder}">
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>howMethod}: " textAlign="Right" required="true" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="howMethod" liveChange="additionalInfoVerification" placeholder="{i18n>howMethodPlaceholder}">
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>whenEvent}: " required="true"  textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="whenEvent" liveChange="additionalInfoVerification" placeholder="{i18n>whenEventPlaceholder}">
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>wherePlace}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="wherePlace" liveChange="additionalInfoVerification" placeholder="{i18n>wherePlacePlaceholder}" >
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>whoPerson}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="whoPerson" liveChange="additionalInfoVerification" placeholder="{i18n>whoPersonPlaceholder}">
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>whichTrend}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4"/>
+														</layoutData>
+													</Label>
+													<TextArea id="whichTrend" liveChange="additionalInfoVerification" placeholder="{i18n>whichTrendPlaceholder}">
+														<layoutData>
+															<l:GridData span="L6 M6 S6"/>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<form:Form editable="true" id="formPhenomenonDescription" visible="{visbleModelPhen>/mode}">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<!--<Label text="{i18n>formDescriptionPhenomenon}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">-->
+													<!--	<layoutData>-->
+													<!--		<l:GridData span="XL2 L2 M2 S2"></l:GridData>-->
+													<!--	</layoutData>-->
+													<!--</Label>-->
+													<!--<TextArea id="taDescriptionPhenomenon" liveChange="additionalInfoVerification">-->
+													<!--	<layoutData>-->
+													<!--		<l:GridData span="XL9 L9 M9 S9"></l:GridData>-->
+													<!--	</layoutData>-->
+													<!--</TextArea>-->
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</WizardStep>
+						<WizardStep id="AlertAttachmentStep" validated="true" title="{i18n>ttlAttachments}" activate="additionalInfoVerification">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>formInsertImage}">
+												<form:fields>
+													<UploadCollection id="idUploadCreationAlert" maximumFilenameLength="55000" uploadComplete="addAlertAttachment" maximumFileSize="100000"
+														multiple="false" sameFilenameAllowed="false" instantUpload="false" noDataDescription="{i18n>uploadNoData}"
+														filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf"
+														typeMissmatch="onTypeMissmatch" class="cfg_uploader">
+														<toolbar>
+															<OverflowToolbar id="myId">
+																<Title id="attachmentTitle"/>
+																<ToolbarSpacer/>
+																<UploadCollectionToolbarPlaceholder/>
+															</OverflowToolbar>
+														</toolbar>
+													</UploadCollection>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</WizardStep>
+					</Wizard>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.AlertCreationReview" type="XML"/>
+				</dependents>
+				<footer>
+					<OverflowToolbar>
+						<ToolbarSpacer/>
+						<Button text="{i18n>btnCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</NavContainer>
+</mvc:View>

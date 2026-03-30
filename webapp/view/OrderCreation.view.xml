@@ -1,0 +1,289 @@
+<mvc:View height="100%" controllerName="CFG.AssetsManagement.controller.OrderCreation" xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<NavContainer id="wizardNavContainer">
+		<pages>
+			<Page id="wizardContentPage" showHeader="true">
+				<customHeader>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+				</customHeader>
+				<content>
+					<Wizard id="CreateOrderWizard" class="sapUiResponsivePadding--header sapUiResponsivePadding--content" complete="wizardCompletedHandler"  finishButtonText="{i18n>reviewEndWizardButton}">
+						<WizardStep id="OrderTypeStep" title="{i18n>ttlIdentification}" validated="false" activate="additionalInfoValidation">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="6" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formOrderClass}: " required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<Select id="idOrderClass" forceSelection="false" icon="sap-icon://filter" change="selectOrderClass" selectedKey="{NewOrder>/ordenClass}"
+														items="{CO0>/}">
+														<core:Item key="{CO0>EXT_CODE}" text="{CO0>EXT_CODE} - {CO0>DESCRIPTION}"/>
+														<layoutData>
+																<l:GridData span="L8 M8 S8" />
+															</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>btnAddMaterials}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+												<form:fields>
+													<Button id="btnBook" text="{i18n>btnAddMaterials}" class="cpg_btnPress" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showAddMaterialButton'}"
+														press="openSearchMaterial"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;) &amp;&amp; (${NewOrder>/ordenClass} !== &apos;&apos;) &amp;&amp; (${NewOrder>/ordenClass} !== undefined) &amp;&amp; (${NewOrder>/ordenClass} !== null)}">
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>location}: " visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}" required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<ComboBox id="idLocation" items="{Location>/}" selectionChange="additionalInfoValidation" selectedKey="{NewOrder>/location}">
+														<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+															<layoutData>
+																<l:GridData span="L8 M8 S8" />
+															</layoutData>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>equipment}" visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}">
+												<form:fields>
+													<ComboBox id="idEquipment" items="{Equipment>/}" selectionChange="selectEquipmentsUT" selectedKey="{NewOrder>/equipment}">
+														<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>lblSparePartCode}: " visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}" required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<Text id="idMaterial" text="{NewOrder>/Matnr} - {NewOrder>/Desc}">
+														<layoutData>
+																<l:GridData span="L8 M8 S8" />
+															</layoutData>
+													</Text>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>lblQuant}: " visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}" required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<Input id="idMaterialAmount" value="{NewOrder>/Gamng}"  change="additionalInfoValidation" enabled="false">
+															<layoutData>
+																<l:GridData span="L3 M3 S3" />
+															</layoutData>
+													</Input>
+													<Text text="{NewOrder>/Gmeins}"  >
+														<layoutData>
+																<l:GridData span="L3 M3 S3" />
+															</layoutData>
+													</Text>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</WizardStep>
+						<WizardStep id="OrderInfoStep" validated="false" title="{i18n>ttlInformation}" activate="additionalInfoVerification">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formDescription}: " required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="XL2 L2 M2 S2"></l:GridData>
+														</layoutData>
+														</Label>
+													<TextArea id="taDescription" liveChange="additionalInfoVerification" value="{NewOrder>/description}">
+														<layoutData>
+															<l:GridData span="XL9 L9 M9 S9"></l:GridData>
+														</layoutData>
+													</TextArea>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="2"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement>
+												<form:fields>
+													<!--job hardcode-->
+													<Label text="{i18n>lblJob}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<ComboBox id="slJobDefinition" change="additionalInfoVerification" selectedKey="{NewOrder>/job}" items="{Workcenter>/}">
+														<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+														<layoutData>
+																<l:GridData span="L7 M7 S7" />
+															</layoutData>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formPlaniGroup}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<Select id="idPlaniGroup" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true" change="additionalInfoVerification"
+														selectedKey="{NewOrder>/planiGroup}" items="{GP>/}">
+														<core:Item key="{GP>EXT_CODE}" text="{GP>EXT_CODE} - {GP>DESCRIPTION}"/>
+															<layoutData>
+																<l:GridData span="L7 M7 S7" />
+															</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement>
+												<form:fields>
+													<Label text="{i18n>formActivityClass}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+														<layoutData>
+															<l:GridData span="L4 M4 S4" />
+														</layoutData>
+													</Label>
+													<Select id="slActivityClass" forceSelection="false" icon="sap-icon://filter" autoAdjustWidth="true" change="additionalInfoVerification"
+														selectedKey="{NewOrder>/activityClass}" items="{CAC>/}">
+														<core:Item key="{CAC>EXT_CODE}" text="{CAC>EXT_CODE} - {CAC>DESCRIPTION}"/>
+															<layoutData>
+																<l:GridData span="L7 M7 S7" />
+															</layoutData>
+													</Select>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>startDate}">
+												<form:fields>
+													<DatePicker id="inputStartDate" required="true" displayFormat="dd/MM/yyyy" editable="false" dateValue="{NewOrder>/startDate}"/>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>tblColCreationHour}">
+												<form:fields>
+													<TimePicker id="inputStartHour" required="true" displayFormat="HH:mm" editable="false" dateValue="{NewOrder>/startHour}"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+										<form:formElements>
+											<form:FormElement label="{i18n>formFromCenter}" >
+												<form:fields>
+													<Text text="{NewOrder>/Werksfrom} - {NewOrder>/WerksfromDesc}"/>
+													<!--ComboBox items="{Workcenter>/}" selectedKey="{NewOrder>/Werksfrom}" enabled="false">
+														<core:Item key="{Workcenter>EXT_CODE}" text="{Workcenter>EXT_CODE} - {Workcenter>DESCRIPTION}"/>
+													</ComboBox-->
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>formToCenter}" >
+												<form:fields>
+													<Text text="{NewOrder>/Werksto} - {NewOrder>/WerksfromDesc}" />
+													<!--ComboBox items="{Workcenter>/}" selectedKey="{NewOrder>/Werksto}" enabled="false">
+														<core:Item key="{Workcenter>EXT_CODE}" text="{Workcenter>EXT_CODE} - {Workcenter>DESCRIPTION}"/>
+													</ComboBox-->
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+										<form:formElements>
+											<form:FormElement label="{i18n>formFromWarehouse}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+												<form:fields>
+													<ComboBox items="{AL>/}" selectedKey="{NewOrder>/Lgortfrom}" enabled="false">
+														<core:Item key="{AL>EXT_CODE}" text="{AL>EXT_CODE} - {AL>DESCRIPTION}"/>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>formToWarehouse}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}">
+												<form:fields>
+													<!--Input value="{NewOrder>/Lgortto}"  change="additionalInfoValidation" enabled="false"/-->
+													<ComboBox items="{AL>/}" selectedKey="{NewOrder>/Lgortto}" selectionChange="changeWareHouseName">
+														<core:Item key="{AL>EXT_CODE}" text="{AL>EXT_CODE} - {AL>DESCRIPTION}"/>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</WizardStep>
+						<WizardStep id="OrderAttachmentStep" validated="true" title="{i18n>ttlAttachments}" activate="additionalInfoVerification">
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>formInsertImage}">
+												<form:fields>
+													<UploadCollection id="idUploadCreationOrder" maximumFilenameLength="55000" maximumFileSize="100000" multiple="true" sameFilenameAllowed="true"
+														instantUpload="false" noDataDescription="{i18n>uploadNoData}" typeMissmatch="onTypeMissmatch">
+													</UploadCollection>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</WizardStep>
+					</Wizard>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.movementFragments.SearchAddMaterialDialog" type="XML"/>
+				</dependents>
+				<footer>
+					<OverflowToolbar>
+						<ToolbarSpacer/>
+						<Button text="{i18n>btnCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</NavContainer>
+</mvc:View>

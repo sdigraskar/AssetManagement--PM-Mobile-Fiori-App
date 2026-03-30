@@ -1,0 +1,28 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<Dialog id="OrderRequestFiltersDialog" title="{i18n>titleDateFilters}">
+		<content>
+			<form:Form editable="true">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="4" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>startDate}">
+								<form:fields>
+									<DateRangeSelection id="idDateFilter" delimiter="-" dateValue="{path:'/dateValueDRS1'}" displayFormat="dd/MM/yyyy"
+										secondDateValue="{path:'/secondDateValueDRS1'}" change="handleChange"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnSearch}" icon="sap-icon://search" press="searchNewDates" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="closeDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc">
+	<Bar>
+		<contentLeft>
+			<Button icon="sap-icon://nav-back" press="onNavBack" id="backButton" class="headerButton cpg_btnPress"></Button>
+			<Image src="images/LogoSigmaHeader.png" width="3rem" press="goToLaunchPad"></Image>
+		</contentLeft>
+		<contentMiddle>
+			<Title id="hdrTitle" text=""></Title>
+		</contentMiddle>
+		<contentRight>
+			<Label id="idUserHeader" design="Bold" text="{CurrentUser>/name}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+			<Label id="clockHeader" design="Bold" text="{Clock>/clock}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+			<Button id="languageIcon" icon="sap-icon://hello-world" press="onLanguageIcon" class="headerButton cpg_btnPress" enabled="false" visible="false"></Button>
+			<Button icon="sap-icon://log" press="onLogOut" class="headerButton cpg_btnPress"></Button>
+		</contentRight>
+	</Bar>
+</core:FragmentDefinition>

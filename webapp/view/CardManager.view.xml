@@ -1,0 +1,342 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.CardManager" xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" height="100%" xmlns:core="sap.ui.core"> 
+	<m:Page enableScrolling="true" class="sapUiContentPadding noSidePadding"  >
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<Table id="tbCards" selectionMode="None" rows="{Cards>/}"  visibleRowCountMode="Auto" class="cfg_bigTable"
+				ariaLabelledBy="title" enableColumnReordering="false" rowHeight="47"> <!--fixedColumnCount="4"-->
+				<extension>
+					<m:OverflowToolbar>
+						<m:Title id="titleCards"/>
+						<m:ToolbarSeparator/>
+						<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" value="{ui>/globalFilter}" search="filterGlobally" width="15rem"/>
+						<m:Button icon="sap-icon://credit-card" app:color="Blue" press="onFilterCards" tooltip="Blue cards" class="cpg_btnBlue cpg_btnHeader cpg_btnPress"/>
+						<m:Button icon="sap-icon://credit-card" app:color="Yellow" press="onFilterCards" tooltip="Yellow cards" class="cpg_btnYellow cpg_btnHeader cpg_btnPress"/>
+						<m:Button icon="sap-icon://credit-card" app:color="Red" press="onFilterCards" tooltip="Red cards" class="cpg_btnRed cpg_btnHeader cpg_btnPress"/>
+						<m:Button icon="sap-icon://drop-down-list" press="openFilter" tooltip="{i18n>btnFilters}" class="cpg_btnFilters cpg_btnHeader cpg_btnPress"/>
+						<m:CheckBox text="{i18n>cardsPendingAssignment}" visible="{YellowCardsConfig>/checkAssignVisible}" selected="{YellowCardsConfig>/checkAssignSelected}" select=".onChangeCheckBoxAssigned"/> <!-- nttData ACR - CFES00004094 - Checkbox para filtrar las tarjetas y SOLO ver las pendientes de asignar -->
+						<m:ToolbarSpacer/>
+						<!-- nttData ACR - CFES00004094 - INICIO: Añadir botones para editar y guardar los datos de las Yellow Cards -->
+						<m:Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="onEdit_YellowCard"  class="cpg_btnTable cpg_btnPress" visible="{= ${YellowCardsConfig>/checkAssignColumn} &amp;&amp; ${YellowCardsConfig>/checkYellowCardEditMode} === false &amp;&amp; ${CurrentUser>/TPMYellowCard}}"/>
+						<m:Button icon="sap-icon://save" tooltip="{i18n>globalSave}" press="onSave_YellowCard"  class="cpg_btnTable cpg_btnPress" visible="{= ${YellowCardsConfig>/checkAssignColumn} &amp;&amp; ${YellowCardsConfig>/checkYellowCardEditMode} === true &amp;&amp; ${CurrentUser>/TPMYellowCard}}"/>
+						<!-- nttData ACR - CFES00004094 - FIN -->
+						<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="onExportTable"  class="cpg_btnTable cpg_btnPress"/>
+						<m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/>
+						<m:ToolbarSeparator/>
+						<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+						<!--<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/>-->
+						<!--<m:Button press="handleOpenLegend" icon="sap-icon://legend" class="cpg_btnTable cpg_btnPress"/>-->
+					</m:OverflowToolbar>
+				</extension>
+				<rowSettingsTemplate>
+					<!--<RowSettings highlight="{ parts: [{path:'Cards>job'}, {path:'Cards>notified'}], formatter: '.formatter.formatCardstatusRow' }" />-->
+					<RowSettings highlight="{Cards>highlight}"/> <!--"{path:'Cards>/Colour',formatter: '.formatter.showCardColor'}" />-->
+				</rowSettingsTemplate>
+				<columns>
+					<Column id="clmStop" width="35px">
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="8rem" sortProperty="CardID" >
+						<m:Label text="{i18n>lblCardNumber}" />
+						<template>
+							<m:Link text="{Cards>Qmnum}" press="onNavToDetail" app:viewName="Card" app:color="{Cards>Colour}" ></m:Link>
+						</template>
+					</Column>
+					<Column width="4rem" sortProperty="Status" >
+						<m:Label text="{i18n>hdrStatus}" />
+						<template>
+							<m:Label text="{ path: 'Cards>StatUsTxt04'}" />
+						</template>
+					</Column>
+					<Column width="17rem" sortProperty="Equipment">
+						<m:Label text="{i18n>lblEquipment}" />
+						<template>
+							<m:ObjectIdentifier title="{Cards>Equnr}" text="{Cards>Eqktx}" class="cfg_notBold"/>
+						</template>
+					</Column>
+					<!-- nttData ACR - CFES00004094 - INICIO: Nueva columna de Asignación (Hacemos 2 columnas debido a que tenemos que meter un Select para la edición) -->
+					<Column width="17rem" sortProperty="Zzasignacion" visible="{= ${YellowCardsConfig>/checkAssignColumn} &amp;&amp; ${YellowCardsConfig>/checkYellowCardEditMode} === false &amp;&amp; ${CurrentUser>/TPMYellowCard}}">
+						<m:Label text="{i18n>lblAssignation}" />
+						<template>
+							<m:Label text="{path: 'Cards>Zzasignacion', formatter: '.formatter.formatAssignationLbl'}"/>
+						</template>
+					</Column>
+					<Column width="17rem" sortProperty="Zzasignacion" visible="{= ${YellowCardsConfig>/checkAssignColumn} &amp;&amp; ${YellowCardsConfig>/checkYellowCardEditMode} === true &amp;&amp; ${CurrentUser>/TPMYellowCard}}">
+						<m:Label text="{i18n>lblAssignation}" />
+						<template>
+							<m:Select selectedKey="{Cards>Zzasignacion}" items="{ASGN>/}" change=".onChangeSelect_YellowCard">
+								<core:Item key="{ASGN>EXT_CODE}" text="{ASGN>DESCRIPTION}"/>
+							</m:Select>
+						</template>
+					</Column>
+					<!-- nttData ACR - CFES00004094 - FIN -->
+					<Column width="17rem" sortProperty="Section">
+						<m:Label text="{i18n>lblLine}" />
+						<template>
+							<m:ObjectIdentifier title="{Cards>Tplnr}" text="{Cards>Pltxt}" class="cfg_notBold"/>
+							<!--<m:Label text="{ path: 'Cards>Pltxt'}" /> -->
+						</template>
+					</Column> 
+					<!--<Column width="5rem">
+						<m:Label text="{i18n>lblMachine}" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="5rem">
+						<m:Label text="{i18n>lblWeek}" />
+						<template>
+							<m:Label text="" />
+						</template>
+					</Column> -->
+					<Column width="6rem" sortProperty="Date">
+						<m:Label text="{i18n>tblColCreationDate}" />
+						<template>
+							<m:ObjectIdentifier title="{path:'Cards>Qmdat', formatter:'.formatter.dateSAPtoString'}" text="{path:'Cards>Mzeit', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold" />
+							<!--<m:Label text="{ path: 'Cards>nCompleteDate'}" /> -->
+						</template>
+					</Column>
+					<Column width="4rem">
+						<m:Label text="{i18n>lblStage}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Verfv'}" />
+						</template>
+					</Column>
+					
+					<Column width="5rem">
+						<m:Label text="{i18n>lblFoundBy}" />
+						<template>
+							<m:Label text="{path: 'Cards>FoundBy'}" />
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>lblDescript}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Qmtxt'}" />
+						</template>
+					</Column>
+					<Column width="12rem">
+						<m:Label text="{i18n>lblAnomType}" />
+						<template>
+							<m:Label text="{ path: 'Cards>QtxtCode'}" />
+						</template>
+					</Column>
+					<Column width="2rem">
+						<m:Label text="{i18n>txtQ}" />
+						<template>
+							<m:Label text="{path: 'Cards>Fetxt'}" />
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>ttlAttachments}" />
+						<template>
+						<m:Link
+						    text="{path: 'Cards>ListaAvisoDatosAnexo/results/0/Objdes'}"
+						    href=""
+						    target="_blank"
+						    press="onSelectionDocument" />	
+						</template>
+					</Column>
+					
+					<!--<Column width="10rem" sortProperty="DateEnd">
+						<m:Label text="{i18n>lblResolutionDate}" />
+						<template>
+							<m:Label text="{ path: 'Cards>DateEnd'}" />
+						</template>
+					</Column>
+					<Column width="8rem">
+						<m:Label text="{i18n>lblGotWay}" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>lblObservation}" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column> -->
+					
+					<Column width="5rem">
+						<m:Label text="{i18n>lblCause}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Urcod'}" />
+						</template>
+					</Column>
+					
+					<Column width="5rem">
+						<m:Label text="{i18n>lblSubsystem}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Fecod'}" />
+						</template>
+					</Column>
+					
+					
+					<Column width="5rem" sortProperty="Priok">
+						<m:Label text="{i18n>txtPriority}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Priok'}" />
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>lblTranfer}" />
+						<template>
+							<m:Label text="{path: 'Cards>Qmartant'} " />
+						</template>
+					</Column>
+					
+					<Column width="10rem">
+						<m:Label text="{i18n>lblResolutionDate}" />
+						<template>
+							<m:Label text="{path: 'Cards>ResolutionDate'} " />
+							<m:ObjectIdentifier title="{path:'Cards>ResolutionDate'}" text="{path:'Cards>ResolutionHour'}" class="cfg_notBold" />
+							
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>lblResolutionAction} / {i18n>itmNotRes}" />
+						<template>
+							<m:Label text="{path: 'Cards>ResolutionAction'} " />
+						</template>
+					</Column>
+					<!--<Column width="10rem">
+						<m:Label text="{i18n>lblComments}" />
+						<template>
+							<m:Label text="{path: 'Cards>ResolutionComment'} " />
+						</template>
+					</Column>-->
+					<!--<Column width="8rem">
+						<m:Label text="{i18n>lblSubsystem}" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column> -->
+					
+					<!--
+					<Column width="6%">
+						<m:Label text="Quien hace la Tarjeta" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					
+					
+					<Column width="6%">
+						<m:Label text="Q" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="6%">
+						<m:Label text="Transferida" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="20%">
+						<m:Label text="Descripción de Anomalía" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					
+					<Column width="15%">
+						<m:Label text="Observaciones" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					
+					<Column width="13%" sortProperty="ResolutionAction">
+						<m:Label text="{i18n>lblResolutionAction}" />
+						<template>
+							<m:Label text="{ path: 'Cards>ResolutionAction'}" />
+						</template>
+					</Column>
+					<Column width="6%">
+						<m:Label text="Clasificacion de Anomalía" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+					<Column width="6%">
+						<m:Label text="Causa de la Anomalia" />
+						<template>
+							<m:Label text=" " />
+						</template>
+					</Column>
+				
+					
+					
+					<Column sortProperty="Date">
+						<m:Label text="{i18n>tblColDesc}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Description'}" />
+						</template>
+					</Column>-->
+					
+					<!--<Column width="6%" sortProperty="Stage">
+						<m:Label text="{i18n>txtStages}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Stage'}" />
+						</template>
+					</Column>
+					<Column width="8%" sortProperty="Section">
+						<m:Label text="{i18n>lblSection}" />
+						<template>
+							<m:ObjectIdentifier title="{Cards>Tplnr}" text="{Cards>Pltxt}" class="cfg_notBold"/>
+							<m:Label text="{ path: 'Cards>Pltxt'}" />
+						</template>
+					</Column> 
+					
+					<Column width="6%" sortProperty="Quality">
+						<m:Label text="{i18n>Quality}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Quality'}" />
+						</template>
+					</Column>
+					<Column width="6%" sortProperty="Forced">
+						<m:Label text="{i18n>lblForced}" />
+						<template>
+							<m:Text text="{Cards>Forced}" wrapping="false" />
+						</template>
+					</Column>
+					
+					<Column width="8%" sortProperty="Order">
+						<m:Label text="{i18n>tblColOrder}" />
+						<template>
+							<m:Label text="{ path: 'Cards>Order'}" />
+						</template>
+					</Column>
+					-->
+					
+				</columns>
+			</Table>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:Button text="{i18n>titleBlueCardCreation}" type="Accept" class="cpg_btnPress cpg_btnBlueAccept" 
+					press="goToCard" app:viewName="Card" app:color="Blue" app:mode="Creation"/>
+				<m:Button text="{i18n>titleRedCardCreation}" type="Accept" class="cpg_btnPress cpg_btnRedAccept" 
+					press="goToCard" app:viewName="Card" app:color="Red" app:mode="Creation"/>
+				<m:Button text="{i18n>titleYellowCardCreation}" type="Accept" class="cpg_btnPress cpg_btnYellowAccept" 
+					press="goToCard" app:viewName="Card" app:color="Yellow" app:mode="Creation"/>
+				
+				<m:ToolbarSpacer/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchList" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchName" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.CardFilterDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.CurrentOrderNotif" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderLegend" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

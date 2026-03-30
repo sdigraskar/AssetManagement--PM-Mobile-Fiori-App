@@ -1,0 +1,224 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="CFG.AssetsManagement.controller.UserManagement"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:semantic="sap.m.semantic" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form">
+	<App>
+		<pages>
+			<Page>
+				<customHeader>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+				</customHeader>
+				<content>
+					<SplitContainer id="splitUser">
+						<masterPages>
+							<semantic:MasterPage title="{i18n>userList}" id="detailUser">
+								<semantic:subHeader>
+									<Bar id="headerBar">
+										<contentMiddle>
+											<SearchField id="searchField" showRefreshButton="true" placeholder="{i18n>lblFilterSearch}" tooltip="{i18n>userSearchTooltip}" width="100%" search="onSearch"></SearchField>
+										</contentMiddle>
+									</Bar>
+								</semantic:subHeader>
+								<semantic:content>
+									<List id="userList" items="{ path: 'Users>/', sorter: { path: 'userID' } }" growing="true" growingScrollToLoad="true"
+										selectionChange="onSelectionChange">
+										<items>
+											<ObjectListItem type="Active" press="onSelectionChange" title="{Users>FIRSTNAME} {Users>LASTNAME} ({Users>UID})">
+												<ObjectAttribute text="{i18n>userJobFunction}: {Users>JOB_FUNCTION}"/>
+											</ObjectListItem>
+										</items>
+									</List>
+								</semantic:content>
+								<!--<semantic:addAction>-->
+									<!--<semantic:AddAction press="onAddButtonPress" text="{i18n>createUser}" visible="{= ${EditModel>/enableField} ? false : true}"/>-->
+								<!--</semantic:addAction>-->
+								<semantic:customFooterContent>
+									<Button icon="sap-icon://add" press="onAddButtonPress" text="{i18n>lbCreateUser}" visible="{= ${EditModel>/enableField} ? false : true}" class="cpg_btnPress"/>
+								</semantic:customFooterContent>
+							</semantic:MasterPage>
+						</masterPages>
+						<detailPages>
+							<semantic:DetailPage id="detailPage" title="{i18n>userDetails}">
+								<semantic:content id="detailContent">
+									<VBox class="sapUiSmallMargin" id="formUserEdit" visible="true">
+										<f:Form editable="true">
+											<f:title>
+												<core:Title text="{i18n>userInfo}"/>
+											</f:title>
+											<f:layout>
+												<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+													emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+											</f:layout>
+											<f:formContainers>
+												<f:FormContainer >
+													<f:formElements>
+														<f:FormElement label="{i18n>userNick}">
+															<f:fields>
+																<Input value="{UserDetail>/user}" id="inputUser" valueStateText="{i18n>emptyValueState}" liveChange="ValueStateChange"
+																	editable="{EditModel>/enableField}" required="{EditModel>/enableField}"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userFirstName}">
+															<f:fields>
+																<Input required="{EditModel>/enableField}" value="{UserDetail>/firstname}" id="inputFirstName" valueStateText="{i18n>emptyValueState}"
+																	liveChange="ValueStateChange" editable="{EditModel>/enableField}"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userLastName}">
+															<f:fields>
+																<Input required="{EditModel>/enableField}" value="{UserDetail>/lastname}" id="inputLastName" valueStateText="{i18n>emptyValueState}"
+																	liveChange="ValueStateChange" editable="{EditModel>/enableField}"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userEmail}">
+															<f:fields>
+																<Input value="{UserDetail>/email}" id="inputEmail" valueStateText="{i18n>emptyValueState}" liveChange="ValueStateChange"
+																	editable="{EditModel>/enableField}"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userLanguage}">
+															<f:fields>
+																<Select id="inputLanguage" valueStateText="{i18n>emptyValueState}" change="ValueStateChange" editable="{EditModel>/enableField}"
+																	selectedKey="{UserDetail>/language}" required="{EditModel>/enableField}" forceSelection="false">
+																	<core:Item key="" text=""/>
+																	<core:Item key="ES" text="{i18n>LanguageSpanish}" enabled="{= ${UserDetail>/plant} === 'FB16' || ${UserDetail>/plant} === 'FB02' || ${UserDetail>/plant} === 'FB07' || ${UserDetail>/plant} === 'FB11' || ${UserDetail>/plant} === 'FB06' || ${UserDetail>/plant} === 'FB09' || ${UserDetail>/plant} === 'FB15' || ${UserDetail>/plant} === 'FB12' || ${UserDetail>/plant} === 'FB04' || ${UserDetail>/plant} === 'FB03'}"/>
+																	<core:Item key="EN" text="{i18n>LanguageEnglish}"/>
+																	<core:Item key="PT" text="{i18n>LanguagePortuguese}" enabled="{= ${UserDetail>/plant} === 'FD01' }"/>
+																	<core:Item key="NL" text="{i18n>LanguageDutch}" enabled="{= ${UserDetail>/plant} === 'FC03' || ${UserDetail>/plant} === 'FC04'}"/>
+																	<core:Item key="FR" text="{i18n>LanguageFrench}" enabled="{= ${UserDetail>/plant} === 'FA05' || ${UserDetail>/plant} === 'FA09' || ${UserDetail>/plant} === 'FA07' || ${UserDetail>/plant} === 'FC05' || ${UserDetail>/plant} === 'FA01' || ${UserDetail>/plant} === 'FA15'}"/>
+																</Select>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userJobDefinition}">
+															<f:fields>
+																<ComboBox id="inputJobDefinition" change="onJobFunctionChange" valueStateText="{i18n>emptyValueState}" editable="{EditModel>/enableField}"
+																	items="{Workcenter>/}" forceSelection="false">
+																	<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+																</ComboBox>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userJobFunction}">
+															<f:fields> <!--job hardcode-->
+																<ComboBox id="inputJobFunction" valueStateText="{i18n>emptyValueState}" editable="{EditModel>/enableField}"
+																	selectedKey="{UserDetail>/jobfunction}" required="{EditModel>/enableField}" items="{ROL>/}" >
+																	<core:Item key="{ROL>EXT_CODE}" text="{ROL>EXT_CODE} -- {ROL>DESCRIPTION}" forceSelection="false"/>
+																</ComboBox>
+																<!--Select id="inputJobFunction" valueStateText="{i18n>emptyValueState}" editable="{EditModel>/enableField}"
+																	selectedKey="{UserDetail>/jobfunction}" required="{EditModel>/enableField}">
+																	<core:Item key="" text=""/>
+																	<core:Item key="SP" text="{i18n>textProdSup}"/>
+																	<core:Item key="TP" text="{i18n>textProdTec}"/>
+																	<core:Item key="SM" text="{i18n>textMaintSup}"/>
+																	<core:Item key="TM" text="{i18n>textMainTec}"/>
+																	<core:Item key="RA" text="{i18n>textResp}"/>
+																</Select-->
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userPhone}">
+															<f:fields>
+																<Input value="{UserDetail>/phone}" id="inputPhone" editable="{EditModel>/enableField}"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userPassword}">
+															<f:fields required="{EditModel>/enableField}">
+																<!--<FlexBox>-->
+																<Input required="{EditModel>/enableField}" value="{UserDetail>/password}" type="Password" id="inputPassword"
+																	valueStateText="{i18n>emptyValueState}" liveChange="ValueStateChange" editable="{EditModel>/enableField}">
+																	<layoutData>
+																		<l:GridData span="XL3 L3 M3 S3"/>
+																	</layoutData>
+																</Input>
+																<Input required="{EditModel>/enableField}" value="{UserDetail>/passwordConfirm}" type="Password" id="inputPassword2"
+																	valueStateText="{i18n>emptyValueState}" liveChange="ValueStateChange" editable="{EditModel>/enableField}">
+																	<layoutData>
+																		<l:GridData span="XL3 L3 M3 S3"/>
+																	</layoutData>
+																</Input>
+																<Button press="showPassword" icon="sap-icon://show" class="cpg_btnPress">
+																	<layoutData>
+																		<l:GridData span="XL2 L2 M2 S2"/>
+																	</layoutData>
+																</Button>
+																<!--</FlexBox>-->
+															</f:fields>
+														</f:FormElement>
+													</f:formElements>
+												</f:FormContainer>
+												<f:FormContainer >
+													<f:formElements>
+														<f:FormElement label="{i18n>userPlant}">
+															<f:fields>
+																<Input required="true" value="{UserDetail>/plant} -- {UserDetail>/plantname}" id="inputPlant" valueStateText="{i18n>emptyValueState}"
+																	editable="false"/>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>locationName}" id="formLocation">
+															<f:fields>
+																<MultiComboBox id="inputLocation" editable="{EditModel>/enableField}" selectionChange="onChangeLoc" items="{AllLocation>/}"
+																	selectedKeys="{UserDetail>/location/}">
+																	<core:Item key="{AllLocation>TPLNR}" text="{AllLocation>TPLNR} -- {AllLocation>PLTXT}"/>
+																</MultiComboBox>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>printerName}" id="formPrinter">
+															<f:fields>
+																<MultiComboBox id="inputPrinter" editable="{EditModel>/enableField}" selectedKeys="{UserDetail>/printer/}" selectionChange="onChangePrint"
+																	items="{PR>/}">
+																	<core:Item key="{PR>EXT_CODE}" text="{PR>EXT_CODE} -- {PR>DESCRIPTION}"/>
+																</MultiComboBox>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>articleGroup}" id="formArticle">
+															<f:fields>
+																<ComboBox id="inputArticle" change="onArticleChange" editable="{EditModel>/enableField}" items="{GAR>/}">
+																	<core:Item key="{GAR>EXT_CODE}" text="{GAR>EXT_CODE} -- {GAR>DESCRIPTION}"/>
+																</ComboBox>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>userGroup}" visible="true">
+															<f:fields>
+																<MultiComboBox id="inputGroup" editable="{EditModel>/enableField}" selectionChange="onGroupChange"
+																	items="{GCOM>/}">
+																	<core:Item key="{GCOM>EXT_CODE}" text="{GCOM>EXT_CODE} -- {GCOM>DESCRIPTION}"/>
+																</MultiComboBox>
+															</f:fields>
+														</f:FormElement>
+														<f:FormElement label="{i18n>shiftWork}"
+															visible="{= ${UserDetail>/jobfunction} === 'TM' ? true : false || ${UserDetail>/jobfunction} === 'SM' ? true : false}">
+															<f:fields>
+																<ComboBox id="inputWorkShift" change="onWorkShiftChange" editable="false" selectedKey="{UserDetail>/workshift}" items="{TU>/}">
+																	<core:Item key="{TU>EXT_CODE}" text="{TU>EXT_CODE} -- {TU>DESCRIPTION}"/>
+																</ComboBox>
+															</f:fields>
+														</f:FormElement>
+													</f:formElements>
+												</f:FormContainer>
+											</f:formContainers>
+										</f:Form>
+									</VBox>
+								</semantic:content>
+								<semantic:customFooterContent>
+									<Button id="btnEdit" text="{i18n>globalEdit}" visible="{= ${EditModel>/enableField} ? false : true}" press="handleEditPress"
+										icon="sap-icon://edit" class="cpg_btnPress"/>
+									<Button id="btnDelete" text="{i18n>globalDelete}" visible="{EditModel>/enableDelete}" type="Reject" press="handleDeletePress"
+										icon="sap-icon://delete" class="cpg_btnPress"/>
+									<Button id="btnSave" text="{i18n>globalSave}" type="Accept" visible="{EditModel>/enableField}" press="handleSavePress"
+										icon="sap-icon://save" class="cpg_btnPress"/>
+									<Button id="btnCancel" text="{i18n>globalCancel}" visible="{EditModel>/enableField}" press="handleCancelPress" icon="sap-icon://reset"
+										class="cpg_btnPress"/>
+								</semantic:customFooterContent>
+							</semantic:DetailPage>
+							<Page id="detailsBlank" title="{i18n>userInfo}" enableScrolling="true" class="ssff_SplitUpPage">
+								<content>
+									<MessagePage text="{i18n>noUserSelected}" description="{i18n>noUserSelectedDescription}" showHeader="false" icon="sap-icon://cursor-arrow"/>
+								</content>
+							</Page>
+						</detailPages>
+					</SplitContainer>
+				</content>
+				<dependents>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

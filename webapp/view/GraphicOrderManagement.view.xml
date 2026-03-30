@@ -1,0 +1,154 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="CFG.AssetsManagement.controller.GraphicOrderManagement" xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:semantic="sap.m.semantic" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:unified="sap.ui.unified"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<App>
+		<pages>
+			<Page>
+				<customHeader>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+				</customHeader>
+				<content>
+					<VBox class="sapUiSmallMargin">
+						<Panel expanded="false" expandable="true" visible="true" class="cfg_panelGraphFilters">
+							<headerToolbar>
+								<OverflowToolbar >
+									<Title text="{i18n>tltFilters}"/>
+								</OverflowToolbar>
+							</headerToolbar>
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>location}">
+												<form:fields>
+													<MultiComboBox id="idLocationFilter"  items="{Location>/}" selectionChange="filterGlobally">
+														<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} - {Location>PLTXT}"/>
+													</MultiComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>equipment}">
+												<form:fields>
+													<MultiComboBox id="idEquipmentFilter" items="{Equipment>/}" selectionChange="filterGlobally">
+														<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} - {Equipment>SHTXT}"/>
+													</MultiComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>lblJob}">
+												<form:fields>  <!--job hardcode-->
+													<MultiComboBox id="idJobFilter" width="500px" selectionChange="filterGlobally" items="{JobFunction>/}">
+														<core:Item key="{JobFunction>EXT_CODE}" text="{JobFunction>EXT_CODE} - {JobFunction>DESCRIPTION}" />
+														<!--core:Item key="IBMANT01" text="IBMANT01 - MANTENIMIENTO" />
+														<core:Item key="IB04269" text="IB04269 – ALBERTO LOPEZ SORDO" />
+														<core:Item key="IB04306" text="IB04306 – JUAN MANUEL VICARIO ANTON" /-->
+													</MultiComboBox>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>formOrderClass}">
+												<form:fields>
+													<MultiComboBox id="idOrderTypeFilter" selectionChange="filterGlobally" items="{CO>/}">
+														<core:Item key="{CO>EXT_CODE}" text="{CO>EXT_CODE} - {CO>DESCRIPTION}"/>
+													</MultiComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>shiftWork}">
+												<form:fields>
+													<ComboBox id="idShiftWorkFilter" selectionChange="filterGlobally"  items="{TU>/}">
+														<core:Item key="{TU>EXT_CODE}" text="{TU>EXT_CODE} - {TU>DESCRIPTION}"/>
+													</ComboBox>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>lblStop}">
+												<form:fields>
+													<Switch id="idStop" change="filterGlobally" state="false" customTextOn="{i18n>lblYes}" customTextOff=" " class="cfg_redSwitch">
+														<layoutData>
+															<FlexItemData growFactor="1" />
+														</layoutData>
+													</Switch>
+													<!--Button icon="sap-icon://warning" press="filterByStop" tooltip="Filtro por parada" class="cpg_btnStop cpg_btnHeader cpg_btnPress"/-->
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+							<Toolbar class="toolbarWithoutBorderBottom">
+								<ToolbarSpacer/>
+								<!--Button icon="sap-icon://warning" press="filterByStop" tooltip="Filtro por parada" class="cpg_btnStop"/-->
+								<Button press="clearFilters" text="{i18n>globalClearFilters}" class="cpg_btnPress"/>
+							</Toolbar>
+						</Panel>
+						<PlanningCalendar id="idPlannCal" startDate="{path: '/startDate'}" rows="{path: '/people'}" appointmentsVisualization="Filled"
+							appointmentSelect="handleAppointmentSelect" showEmptyIntervalHeaders="false" showIntervalHeaders="true" 
+							showWeekNumbers="true" viewKey="A" stickyHeader="true" class="cfg_calendar">
+							<toolbarContent>
+								<Title text="{i18n>titleAppGraphic}" titleStyle="H4"/>
+								<Button press="handleEdition" icon="sap-icon://edit" class="cpg_btnTable cpg_btnPress"
+									visible="{=!${CalendarMode>/drag}}"/>
+								<Button press="saveGlobalEdition" icon="sap-icon://save" class="cpg_btnTable cpg_btnPress"
+									visible="{=${CalendarMode>/drag} }"/>
+								<Button press="cancelGlobalEdition" icon="sap-icon://decline" class="cpg_btnTable cpg_btnPress"
+									visible="{=${CalendarMode>/drag} }"/>
+								<Button press="handleOpenLegend" icon="sap-icon://legend" class="cpg_btnTable cpg_btnPress"/>
+							</toolbarContent>
+							<views>
+								<PlanningCalendarView key="A" intervalType="Hour" description="{i18n>hoursView}"
+									intervalsS="4" intervalsM="8" intervalsL="8" showSubIntervals="true"/>
+								<PlanningCalendarView key="D" intervalType="Day" description="{i18n>daysView}"
+									intervalsS="1" intervalsM="3" intervalsL="7" showSubIntervals="false"/>
+								<PlanningCalendarView key="M" intervalType="Month" description="{i18n>monthView}"
+									intervalsS="1" intervalsM="2" intervalsL="3" showSubIntervals="false"/>
+							</views>
+							<rows>
+								<PlanningCalendarRow id="idPlanningCalendarRow" icon="{pic}" title="{Arbid} - {CrKtextOp}" text="{parts:[{path:'workshift'}],formatter: '.formatter.showShiftDescription'}" 
+									appointments="{path : 'PuestoToOrden/results', templateShareable: true}"
+									intervalHeaders="{path: 'headers', templateShareable: true}" enableAppointmentsCreate="false" enableAppointmentsResize="false"
+									enableAppointmentsDragAndDrop="{CalendarMode>/drag}" appointmentDrop="handleAppointmentDrop" appointmentDragEnter="handleAppointmentDragEnter"
+									nonWorkingHours="{ parts: [{path:'workshift'}], formatter: '.formatter.workerShift' }" >
+									<customData>
+										<core:CustomData key="shift" value="{workshift}" writeToDom="true"></core:CustomData>
+									</customData>
+									<appointments>
+										<unified:CalendarAppointment startDate="{parts:[{path:'Gstrp'},{path:'Gsuzp'}],formatter: '.formatter.giveObjectDate'}" 
+											endDate="{parts:[{path:'Gltrp'},{path:'Gluzp'}, {path:'Gstrp'},{path:'Gsuzp'}],formatter: '.formatter.giveObjectEndDate'}" 
+											title="{Aufnr} - {Ktext}" text="{Tplnr} - {Auart}" 
+											type="{ parts: [{path:'Auart'},{path:'OpenOrder'}], formatter: '.formatter.typeOrder' }" 
+											icon="{ parts: [{path:'Auart'}], formatter: '.formatter.showStopIcon' }" class="cfg_appointment" > <!--Msaus-->
+										</unified:CalendarAppointment>
+									</appointments>
+									<intervalHeaders>
+										<unified:CalendarAppointment startDate="{parts:[{path:'Gstrp'},{path:'Gsuzp'}],formatter: '.formatter.giveObjectDate'}" 
+											endDate="{parts:[{path:'Gltrp'},{path:'Gluzp'}, {path:'Gstrp'},{path:'Gsuzp'}],formatter: '.formatter.giveObjectEndDate'}" 
+											icon="{ parts: [{path:'Auart'}], formatter: '.formatter.showStopIcon' }" title="{Aufnr} - {Ktext}" type="{Auart}">
+										</unified:CalendarAppointment>
+									</intervalHeaders>
+								</PlanningCalendarRow>
+							</rows>
+						</PlanningCalendar>
+					</VBox>
+				</content>
+				<footer>
+					<OverflowToolbar>
+						<Button text="{i18n>showUserNotif}" type="Accept" press="showUserNotif" class="cpg_btnPress"/>
+						<ToolbarSpacer/>
+					</OverflowToolbar>
+				</footer>
+				<dependents>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.graphicFragments.GraphicLegend" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.graphicFragments.DetailsGraphicOrder" type="XML"/>
+					<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.CurrentOrderNotif" type="XML"/>
+				</dependents>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

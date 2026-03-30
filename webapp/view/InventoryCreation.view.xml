@@ -1,0 +1,239 @@
+<mvc:View height="100%" controllerName="CFG.AssetsManagement.controller.InventoryCreation" xmlns:form="sap.ui.layout.form"
+		xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout"
+		xmlns:table="sap.ui.table" core:require="{Util:'CFG/AssetsManagement/utils/Utils'}">
+		<NavContainer id="wizardNavContainer">
+			<pages>
+				<Page id="wizardContentPage" showHeader="true">
+					<customHeader>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+					</customHeader>
+					<content>
+						<Wizard id="CreateInventoryWizard" class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+								complete="wizardCompletedHandler">
+							<WizardStep id="InventoryTypeStep" title="{i18n>ttlIdentification}" validated="false" activate="additionalInfoValidation">
+								<form:Form editable="true">
+									<form:layout>
+										<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+											emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+									</form:layout>
+									<form:formContainers>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement label="{i18n>tblColCreationDate}">
+													<form:fields>
+														<DatePicker id="idCreationDate" value="{NewInventory>/creationDate}"
+															change="additionalInfoValidation" valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy"/>
+													</form:fields>
+												</form:FormElement>
+												<form:FormElement label="{i18n>tblCenter}">
+													<form:fields>
+														<Select id="idCenters" items="{Plants>/}" selectionChange="setCenterDescription"
+															selectedKey="{NewInventory>/WERKS}" forceSelection="true" enabled="false">
+															<core:Item key="{Plants>EXT_CODE}" text="{Plants>EXT_CODE} -- {Plants>DESCRIPTION}"/>
+														</Select>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement>
+													<form:fields>
+														<Label text="{i18n>tblWarehouse}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+															<layoutData>
+																<l:GridData span="L4 M4 S4" />
+															</layoutData>
+														</Label>
+														<ComboBox id="idWarehouses" items="{AL>/}" selectionChange="setWarehouseDescription"
+															selectedKey="{NewInventory>/LGORT}">
+															<core:Item key="{AL>EXT_CODE}" text="{AL>EXT_CODE} -- {AL>DESCRIPTION}"/>
+															<layoutData>
+																<l:GridData span="L6 M6 S6" />
+															</layoutData>
+														</ComboBox>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+									</form:formContainers>
+								</form:Form>
+							</WizardStep>
+							<WizardStep id="InventoryInfoStep" validated="false" title="{i18n>ttlInformation}" activate="additionalInfoVerification">
+								<HBox>
+									<HBox width="40%">
+										<form:Form editable="true">
+										<form:layout>
+											<form:ResponsiveGridLayout labelSpanXL="6" labelSpanL="6" labelSpanM="6" labelSpanS="10" adjustLabelSpan="false" emptySpanXL="1"
+												emptySpanL="1" emptySpanM="0" emptySpanS="0"  singleContainerFullSize="true"/>
+										</form:layout>
+										<form:formContainers>
+											<form:FormContainer>
+												<form:formElements>
+													<form:FormElement label="{i18n>txtWholeWarehouse}">
+														<form:fields>
+															<CheckBox id="idWholeWarehouse" selected="{NewInventory>/wholeWarehouse}" select="additionalInfoVerification"/>
+														</form:fields>
+													</form:FormElement>
+													<form:FormElement label="{i18n>txtWholeLocation}">
+														<form:fields>
+															<CheckBox id="idWholeLoc" selected="{NewInventory>/wholeLocation}" select="additionalInfoVerification"/>
+														</form:fields>
+													</form:FormElement>
+													<form:FormElement label="{i18n>txtSelection}">
+														<form:fields>
+															<CheckBox id="idSelection" selected="{NewInventory>/selectMat}" select="additionalInfoVerification"/>
+														</form:fields>
+													</form:FormElement>
+													<form:FormElement label="{i18n>txtSelectionMulp}">
+														<form:fields>
+															<CheckBox id="idSelectionMulp" selected="{NewInventory>/selectMatMulp}" select="additionalInfoVerification"/>
+														</form:fields>
+													</form:FormElement>
+													<form:FormElement label="{i18n>txtSelectionExcel}">
+														<form:fields>
+															<CheckBox id="idSelectionExcel" selected="{NewInventory>/selectMatExcel}" select="additionalInfoVerification"/>
+														</form:fields>
+													</form:FormElement>
+												</form:formElements>
+											</form:FormContainer>
+											<form:FormContainer>
+												<form:formElements>
+													<form:FormElement visible="false">
+														<form:fields>
+															<MultiComboBox id="idLocationMaterial" items="{Locations>/}" selectionFinish="onChangeLoc">
+																<core:ListItem key="{Locations>LGPBE}" text="{Locations>LGPBE}"/>
+															</MultiComboBox>
+														</form:fields>
+													</form:FormElement>
+												</form:formElements>
+											</form:FormContainer>
+										</form:formContainers>
+									</form:Form>
+									</HBox>
+									<HBox width="50%" id="idWholeLocCombobox" justifyContent="SpaceAround">
+										<HBox width="50%">
+											<table:Table id="tblMaterialLocation" selectionMode="None" rows="{Locations>/}"  visibleRowCount="12"
+												ariaLabelledBy="title" enableColumnReordering="false"> 
+												<table:extension>
+														<OverflowToolbar id="idToolbarTabMatLocation">
+															<SearchField id="idSearchFieldMatLocation" placeholder="{i18n>lblFilterSearch}" search="filterMaterialLocation" width="15rem"/>
+															<Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFiltersLocation"  class="cpg_btnTable cpg_btnPress"/>
+														</OverflowToolbar>
+												</table:extension>
+												<table:columns>
+													<table:Column width="20%" id="selectColumnLocation" sortProperty="SELECTED">
+														<CheckBox select="MarkRowSLocation" id="checkboxColumnLocation" class="sapUiSizeCompact smallCheckbox" />
+														<table:template>
+															<CheckBox selected="{Locations>SELECTED}" select="MarkRowTableLocation" class="sapUiSizeCompact smallCheckbox"/>
+														</table:template>
+													</table:Column>
+													<table:Column sortProperty="LGPBE">
+														<Label text="{i18n>lblMatLocation}" />
+														<table:template>
+															<Text text="{Locations>LGPBE}"/>
+														</table:template>
+													</table:Column>
+												</table:columns>
+											</table:Table>
+										</HBox>
+										<!--<HBox width="40%">-->
+											<table:Table id="tblMaterialLocationSelection" selectionMode="None" rows="{Selections>/}"  visibleRowCount="12"
+												ariaLabelledBy="title" enableColumnReordering="false" class="sapUiLargeMarginTop" visible="false"> 
+												<table:columns>
+													<table:Column sortProperty="LGPBE">
+														<Label text="{i18n>tblColQuantitySelected}" />
+														<table:template>
+															<Text text="{Selections>LGPBE}"/>
+														</table:template>
+													</table:Column>
+												</table:columns>
+											</table:Table>
+										<!--</HBox>-->
+									</HBox>
+									<HBox width="50%" id="idBoxExcelUpload" >
+										<u:FileUploader id="fileUploader"  fileType="csv" change="uploadInventory" placeholder="{i18n>selectExcel}" class="sapUiSmallMarginBeginEnd"/>
+										<!--change="onFileUpload"-->
+								        <!--<Button text="Subir y Leer Excel" press="uploadInventory" />	-->
+									</HBox>
+								</HBox>
+							</WizardStep>
+							<WizardStep id="InventoryAttachmentStep" validated="true" title="{i18n>ttlMaterials}" activate="onStep3Activation">
+								<table:Table id="tblNotFoundMaterial" rows="{NoFoundMaterial>/}" visibleRowCount="5" visible="false"  selectionMode="None" class="sapUiLargeMarginTopBottom">
+							        <table:columns>
+							            <table:Column>
+							                <table:label>
+							                    <Label text="Material" />
+							                </table:label>
+							                <table:template>
+							                    <Text text="{NoFoundMaterial>material}" />
+							                </table:template>
+							            </table:Column>
+							            <table:Column>
+							                <table:label>
+							                    <Label text="{i18n>reason}" />
+							                </table:label>
+							                <table:template>
+							                    <Text text="{i18n>NotFound}" />
+							                </table:template>
+							            </table:Column>
+							        </table:columns>
+							    </table:Table>
+								<table:Table id="tblMaterial" selectionMode="None" rows="{MaterialInv>/}"  visibleRowCount="5"
+									ariaLabelledBy="title" enableColumnReordering="false"> 
+									<table:extension>
+											<OverflowToolbar id="idToolbarTabMat">
+												<SearchField id="idSearchFieldMat" placeholder="{i18n>lblFilterSearch}" search="filterMaterial" width="15rem" liveChange="Util.materialZeroCheck"/>
+												<Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/>
+											</OverflowToolbar>
+									</table:extension>
+									<table:columns>
+										<table:Column width="4%" id="selectColumn" sortProperty="SELECTED" >
+											<CheckBox select="MarkRowS" id="checkboxColumn" class="sapUiSizeCompact" />
+											<table:template>
+												<CheckBox selected="{MaterialInv>SELECTED}" select="MarkRowTable" class="sapUiSizeCompact"/>
+											</table:template>
+										</table:Column>
+										<table:Column width="20%" sortProperty="MATNR">
+											<Label text="{i18n>tblColMaterial}" />
+											<table:template>
+												<Text text="{MaterialInv>MATNR}"/>
+											</table:template>
+										</table:Column>
+										<table:Column width="25%" sortProperty="MAKTX">
+											<Label text="{i18n>tblColMatDesc}" />
+											<table:template>
+												<Text text="{MaterialInv>MAKTX}" wrapping="false" />
+											</table:template>
+										</table:Column>
+										<table:Column width="10%" sortProperty="LGORT">
+											<Label text="{i18n>tblWarehouse}" />
+											<table:template>
+												<Text text="{MaterialInv>LGORT}" wrapping="false" />
+											</table:template>
+										</table:Column>
+										<table:Column width="13%" sortProperty="LGPBE">
+											<Label text="{i18n>lblLocInWarehouse}" />
+											<table:template>
+												<Text text="{MaterialInv>LGPBE}" wrapping="false" />
+											</table:template>
+										</table:Column>
+									</table:columns>
+								</table:Table>
+							</WizardStep>
+						</Wizard>
+					</content>
+					<dependents>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					</dependents>
+					<footer>
+						<OverflowToolbar>
+							<ToolbarSpacer/>
+							<Button id="barcodeButton" text="{i18n>btnMaterialCodeBar}" visible="false" icon="sap-icon://bar-code" press="onScan" class="cpg_btnPress"/>
+							<Button text="{i18n>btnCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+						</OverflowToolbar>
+					</footer>
+				</Page>
+			</pages>
+		</NavContainer>
+</mvc:View>

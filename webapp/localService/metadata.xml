@@ -1,0 +1,135 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:sap="http://www.sap.com/Protocols/SAPData"
+	xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer" Version="1.0">
+	<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="1.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZPM_EAM_OD001_EVE_SRV" sap:schema-version="1" xml:lang="es">
+			<EntityType Name="ListaAviso" sap:content-version="1">
+				<Key><PropertyRef Name="Qmnum"/></Key><Property Name="PFechaDe" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="De fecha"/><Property Name="Spras" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Idioma"/><Property Name="Msaus" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Parada"/><Property Name="PFechaHasta" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="A fecha"/><Property Name="Qmnum" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Aviso"/><Property Name="TAvisos" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clase de aviso"/><Property Name="Qmgrp" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="TUbicacion" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Ubic.técn."/><Property Name="Qktextgr" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Texto breve"/><Property Name="TEquipo" Type="Edm.String" Nullable="false" MaxLength="18" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Equipo"/><Property Name="PGrupo" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="Qmart" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clase de aviso"/><Property Name="Qmartx" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clase de aviso"/><Property Name="TCodigo" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Codificación"/><Property Name="PPlanta" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Ce.emplazam."/><Property Name="StatSistTxt04" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="PAutor" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Autor del aviso"/><Property Name="StatSistTxt30" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="PRol" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="CTxt02"/><Property Name="StatUsTxt04" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="PLangu" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Idioma"/><Property Name="StatUsTxt30" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="TEstado" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Status"/><Property Name="Tplnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Ubic.técn."/><Property Name="Pltxt" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="PParam" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="CTxt02"/><Property Name="Equnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Equipo"/><Property Name="Eqktx" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Qmtxt" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Descripción"/><Property Name="Qmdat" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Fecha de aviso"/><Property Name="Mzeit" Type="Edm.String" Nullable="false" MaxLength="6" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Hora del aviso"/><Property Name="Priok" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Prioridad"/><Property Name="Priokx" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Prioridad"/><Property Name="Qmcod" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Codificación"/><Property Name="QtxtCode" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="TxtBreveCódigo"/><Property Name="Qmnam" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Autor del aviso"/><Property Name="AdNamtext" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Arbpl" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="PtoTbjo"/><Property Name="Ktext" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Aufnr" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Orden"/></EntityType>
+			<EntityType Name="Aviso" sap:content-version="1">
+				<Key><PropertyRef Name="PAviso"/></Key><Property Name="PAviso" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Aviso"/><Property Name="Qmdat" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Fecha OData"/><Property Name="PLangu" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Idioma"/><Property Name="Qmnum" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Aviso"/><Property Name="Qmart" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clase de aviso"/><Property Name="Qmartx" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clase de aviso"/><Property Name="Qmtxt" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Descripción"/><Property Name="StatCodSist" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="StatSistTxt04" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="StatSistTxt30" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="StatCodUs" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="StatUsTxt04" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="StatUsTxt30" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="Tplnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Ubic.técn."/><Property Name="Pltxt" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Equnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Equipo"/><Property Name="Eqktx" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Qmnam" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Autor del aviso"/><Property Name="NameText" Type="Edm.String" Nullable="false" MaxLength="80" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Nombre completo"/><Property Name="Mzeit" Type="Edm.String" Nullable="false" MaxLength="6" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Hora OData"/><Property Name="Gewrk" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Pto.tbjo.resp."/><Property Name="CrKtext" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Denominación"/><Property Name="Priok" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Prioridad"/><Property Name="Priokx" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Prioridad"/><Property Name="Qmgrp" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="KurztextGrp" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Texto breve"/><Property Name="Qmcod" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Codificación"/><Property Name="KurztextCod" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="TxtBreveCódigo"/><Property Name="TxtAmpl" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cadena car."/><Property Name="Msaus" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Parada"/><Property Name="Ausvn" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Fecha OData"/><Property Name="Auztv" Type="Edm.String" Nullable="false" MaxLength="6" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Hora OData"/><Property Name="Ausbs" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Fecha OData"/><Property Name="Auztb" Type="Edm.String" Nullable="false" MaxLength="6" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Hora OData"/><Property Name="Eauszt" Type="Edm.Decimal" Nullable="false" Precision="11" Scale="2" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Duración parada"/><Property Name="Aufnr" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Orden"/><NavigationProperty Name="AvisosToPosicion" Relationship="ZPM_EAM_OD001_EVE_SRV.AvisosToPosicion" FromRole="FromRole_AvisosToPosicion"
+					ToRole="ToRole_AvisosToPosicion"/><NavigationProperty Name="AvisosToTextoAmpliado" Relationship="ZPM_EAM_OD001_EVE_SRV.AvisosToTextoAmpliado"
+					FromRole="FromRole_AvisosToTextoAmpliado" ToRole="ToRole_AvisosToTextoAmpliado"/></EntityType>
+			<EntityType Name="PosicionAviso" sap:content-version="1">
+				<Key><PropertyRef Name="NumAviso"/><PropertyRef Name="Fenum"/></Key><Property Name="NumAviso" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Aviso"/><Property Name="Fenum" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Posición"/><Property Name="Otgrp" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="QktextgrObj" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Texto breve"/><Property Name="Oteil" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Cód.parte obj."/><Property Name="QtxtCodeObj" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="TxtBreveCódigo"/><Property Name="Fegrp" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="QktextgrPrb" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Texto breve"/><Property Name="Fecod" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Código averia"/><Property Name="QtxtCodePrb" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="TxtBreveCódigo"/><Property Name="Fetxt" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Texto"/><Property Name="Urgrp" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Grupo códigos"/><Property Name="QktextgrCau" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Texto breve"/><Property Name="Urcod" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Causas avería"/><Property Name="QtxtCodeCau" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="TxtBreveCódigo"/><Property Name="Urstx" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Texto causa"/></EntityType>
+			<EntityType Name="TextoAmpliado" sap:content-version="1">
+				<Key><PropertyRef Name="Objectid"/><PropertyRef Name="Linekey"/></Key><Property Name="Objectid" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Orden"/><Property Name="Linekey" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:unicode="false" sap:label="Clave"/><Property Name="TextLine" Type="Edm.String" Nullable="false" MaxLength="132" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:unicode="false" sap:label="Línea de texto"/></EntityType>
+			<Association Name="AvisosToPosicion" sap:content-version="1"><End Type="ZPM_EAM_OD001_EVE_SRV.Aviso" Multiplicity="1" Role="FromRole_AvisosToPosicion"/><End Type="ZPM_EAM_OD001_EVE_SRV.PosicionAviso" Multiplicity="*" Role="ToRole_AvisosToPosicion"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AvisosToPosicion"><PropertyRef Name="PAviso"/></Principal>
+					<Dependent Role="ToRole_AvisosToPosicion"><PropertyRef Name="NumAviso"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="AvisosToTextoAmpliado" sap:content-version="1"><End Type="ZPM_EAM_OD001_EVE_SRV.Aviso" Multiplicity="0..1" Role="FromRole_AvisosToTextoAmpliado"/><End Type="ZPM_EAM_OD001_EVE_SRV.TextoAmpliado" Multiplicity="*" Role="ToRole_AvisosToTextoAmpliado"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AvisosToTextoAmpliado"><PropertyRef Name="PAviso"/></Principal>
+					<Dependent Role="ToRole_AvisosToTextoAmpliado"><PropertyRef Name="Objectid"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZPM_EAM_OD001_EVE_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ListaAvisoSet" EntityType="ZPM_EAM_OD001_EVE_SRV.ListaAviso" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="AvisoSet" EntityType="ZPM_EAM_OD001_EVE_SRV.Aviso" sap:content-version="1" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="PosicionAvisoSet" EntityType="ZPM_EAM_OD001_EVE_SRV.PosicionAviso" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="TextoAmpliadoSet" EntityType="ZPM_EAM_OD001_EVE_SRV.TextoAmpliado" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/>
+				<AssociationSet Name="AvisosToPosicionSet" Association="ZPM_EAM_OD001_EVE_SRV.AvisosToPosicion" deletable="false" creatable="false"
+					updatable="false"><End EntitySet="AvisoSet" Role="FromRole_AvisosToPosicion"/><End EntitySet="PosicionAvisoSet" Role="ToRole_AvisosToPosicion"/></AssociationSet>
+				<AssociationSet Name="AvisosToTextoAmpliadoSet" Association="ZPM_EAM_OD001_EVE_SRV.AvisosToTextoAmpliado" deletable="false"
+					creatable="false" updatable="false"><End EntitySet="AvisoSet" Role="FromRole_AvisosToTextoAmpliado"/><End EntitySet="TextoAmpliadoSet" Role="ToRole_AvisosToTextoAmpliado"/></AssociationSet>
+			</EntityContainer><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://gwaas-a0bca9cdd.hana.ondemand.com:443/odata/SAP/ZPM_EAM_OD001_EVE_SRV/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://gwaas-a0bca9cdd.hana.ondemand.com:443/odata/SAP/ZPM_EAM_OD001_EVE_SRV/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

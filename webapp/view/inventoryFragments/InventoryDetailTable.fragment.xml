@@ -1,0 +1,83 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form" core:require="{Util:'CFG/AssetsManagement/utils/Utils'}">
+	<Table id="tbMaterials" selectionMode="None" rows="{InventoryDetail>/POSITIONS/}" visibleRowCount="10" rowHeight="40"
+		rowSelectionChange="onMaterialselectionChange" ariaLabelledBy="title" enableColumnReordering="false" class="cfg_OperationTable">
+		<extension>
+			<m:OverflowToolbar>
+				<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" value="{serchPostion>/globalFilter}" search="filterGlobally" width="15rem" liveChange="Util.materialZeroCheck"/>
+				<m:CheckBox id="idSearchZero" text="{i18n>tblCountZeroCheck}" selected="{serchPostion>/globalFilter}" select="filterZeroCheck" visible="false"/>
+				<m:ToolbarSpacer/>
+				<m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress" visible="false"/>
+			</m:OverflowToolbar>
+		</extension>
+		<rowSettingsTemplate>
+			<RowSettings highlight="{InventoryDetail>STATUS}"/>
+		</rowSettingsTemplate>
+		<columns>
+			<Column width="15%" sortProperty="ZEILE">
+				<m:Label text="{i18n>i18n>tblColLineCode}"/>
+				<template>
+					<m:ObjectIdentifier title="{InventoryDetail>ZEILE}" class="cfg_notBold cfg_opCode"/>
+				</template>
+			</Column>
+			<Column width="25%" sortProperty="MATNR">
+				<m:Label text="{i18n>tblColMatCode}"/>
+				<template>
+					<m:ObjectIdentifier text="{InventoryDetail>MATNR}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="35%" sortProperty="MAKTX">
+				<m:Label text="{i18n>tblColMatDesc}"/>
+				<template>
+					<m:ObjectIdentifier text="{InventoryDetail>MAKTX}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="MENGE" visible="{CurrentUser>/WarehouseQuantityVisible}">
+				<!--{= RegExp('RA|SM|SP', 'g').test(${CurrentUser>/jobfunction}) || ${CurrentUser>/WarehouseQuantityVisible}}-->
+				<m:Label text="{i18n>tblColWarehouseQuantity}"/>
+				<template>
+					<m:Label text="{InventoryDetail>MENGE}"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="MEINS" visible="{CurrentUser>/WarehouseQuantityVisible}">
+				<m:Label text="{i18n>tblColUnit}"/>
+				<template>
+					<m:Label text="{InventoryDetail>MEINS}"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="ERFMG">
+				<m:Label text="{i18n>tblColCountQuantity}"/>
+				<template>
+					<m:Input value="{InventoryDetail>ERFMG}" type="Number" enabled="{= (${Mode>/mode} !== &apos;display&apos; &amp;&amp; ${InventoryDetail>COUNT} !== 'X')}" liveChange="onChangeCant" submit="onFinishChangeCant" class="sapUiSizeCompact smallCheckbox"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="ERFME">
+				<m:Label text="{i18n>tblColUnit}"/>
+				<template>
+					<m:Text text="{InventoryDetail>ERFME}"/>
+				</template>
+			</Column>
+			<Column width="15%" sortProperty="XNULL">
+				<m:Label text="{i18n>tblColCountZero}"/>
+				<template>
+					<m:CheckBox selected="{path:'InventoryDetail>XNULL', formatter:'.formatter.setValueCountZero'}"
+						enabled="{= ${Mode>/mode} !== &apos;display&apos;}" select="onSelectCountZero" class="sapUiSizeCompact smallCheckbox"/>
+				</template>
+			</Column>
+			<Column width="15%" sortProperty="COUNT">
+				<m:Label text="{i18n>lblCounted}"/>
+				<template>
+					<m:CheckBox selected="{path:'InventoryDetail>COUNT', formatter:'.formatter.setValueCountZero'}"
+						enabled="false" select="onSelectCountZero" class="sapUiSizeCompact smallCheckbox"/>
+				</template>
+			</Column>
+			
+			<Column width="10%" sortProperty="LGPBE" >
+				<m:Label text="{i18n>lblLocInWarehouse}" />
+				<template>
+					<m:Text text="{InventoryDetail>LGPBE}" wrapping="false" />
+				</template>
+			</Column>
+		</columns>
+	</Table>
+</core:FragmentDefinition>

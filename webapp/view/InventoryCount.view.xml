@@ -1,0 +1,84 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.InventoryCount" xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" height="100%" xmlns:core="sap.ui.core">
+	<m:Page enableScrolling="false" class="sapUiContentPadding"  >
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<m:FlexBox fitContainer="true" height="100%">
+				<Table id="tblInventory" selectionMode="None" rows="{Inventory>/}"  visibleRowCountMode="Auto" rowSelectionChange="selectionChange"
+					ariaLabelledBy="title" enableColumnReordering="false" rowHeight="40"> 
+					<extension>
+						<m:OverflowToolbar>
+							<m:Title id="titleInventory" />
+							<m:ToolbarSeparator/>
+							<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" value="{ui>/globalFilter}" search="filterGlobally" width="15rem"/>
+							<m:ToolbarSpacer/>
+							<!--m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/-->
+							<m:ToolbarSeparator/>
+							<m:Button id="btnEdit" icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="selectInventory"  class="cpg_btnTable cpg_btnPress"/>
+							<m:Button id="btnCancel" icon="sap-icon://edit" type="Reject" tooltip="{i18n>globalCancel}" press="cancelSelectInventory" visible="cancel"  class="cpg_btnPress"/>
+							<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+							<!--m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/-->
+						</m:OverflowToolbar>
+					</extension>
+					<columns>
+						<Column width="15%" sortProperty="IBLNR">
+							<m:Label text="{i18n>tblDocumentNum}" />
+							<template>
+								<m:Link text="{Inventory>IBLNR}" press="onNavToDetail"/>
+							</template>
+						</Column>
+						<Column width="25%" sortProperty="WERKS" >
+							<m:Label text="{i18n>tblCenter}" />
+							<template>
+								<m:Text text="{Inventory>WERKS} - {Inventory>WERKS_NAME}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="15%" sortProperty="LGORT">
+							<m:Label text="{i18n>tblWarehouse}" />
+							<template>
+								<m:Text text="{Inventory>LGORT} - {Inventory>LGORT_NAME}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="15%" sortProperty="CREA_DATE">
+							<m:Label text="{i18n>tblColCreationDate}" />
+							<template>
+								<m:Text text="{path:'Inventory>CREA_DATE', formatter:'.formatter.dateToText'}" wrapping="false"/>
+							</template>
+						</Column>
+						<Column width="15%" sortProperty="STATUS_DESC" >
+							<m:Label text="{i18n>tblColUserStatus}" />
+							<template>
+								<m:Text text="{Inventory>STATUS_DESC}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="20%" sortProperty="CREA_USER" >
+							<m:Label text="{i18n>tblColCreationUser}" />
+							<template>
+								<m:ObjectIdentifier title="{Inventory>CREA_USER}" text="{Inventory>CREA_USER_TEXT}" class="cfg_notBold"/>
+							</template>
+						</Column>
+						<Column width="20%" sortProperty="MOD_USER" >
+							<m:Label text="{i18n>tblColModifyUser}" />
+							<template>
+								<m:ObjectIdentifier title="{Inventory>MOD_USER}" text="{Inventory>MOD_USER_TEXT}" class="cfg_notBold"/>
+							</template>
+						</Column>
+					</columns>
+				</Table>
+			</m:FlexBox>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:Button text="{i18n>btnCreateInventory}" type="Accept" press="goTo" app:viewName="InventoryCreation" class="cpg_btnPress"/>
+				<m:ToolbarSpacer/>
+				<m:Button id="btnDelete" text="{i18n>btnAnnul}" visible="false" type="Reject" press="deleteInventoryList" class="cpg_btnPress"/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

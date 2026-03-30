@@ -1,0 +1,72 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.Card" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns:uxap="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Page enableScrolling="true" class="detailPage">
+		<customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</customHeader>
+		<content>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.Card" type="XML" />
+			<!--core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.BlueCard" type="XML" />
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.RedCard" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.YellowCard" type="XML"/-->
+		</content>
+		<footer>
+			<OverflowToolbar visible="{= ${Card>/FlagEdit} === true}">
+				<content>
+					<Button class="BigButton" id="btnTransformRed" text="{i18n>btnTransformRed}" type="Accept" press="confirmChangeColor"
+						visible="{= (${Color>/selectedColor} === 'Blue' &amp;&amp; ${CardMode>/selectedMode} === 'Display')}"
+						enabled="{path: 'Card>/cardStatSistCod', formatter: '.formatStatus'}" />
+						
+					<Button class="BigButton" id="btnTransformBlue" text="{i18n>btnTransformBlue}" type="Accept" press="confirmChangeColor"
+						visible="{= (${Color>/selectedColor} === 'Red' &amp;&amp; ${CardMode>/selectedMode} === 'Display' &amp;&amp; (${CurrentUser>/jobfunction} !== &apos;OP&apos;) )}"
+						enabled="{path: 'Card>/cardStatSistCod', formatter: '.formatStatus'}" />
+						
+					<Button class="BigButton" id="btnEdit" text="{i18n>btnEditCard}" type="Accept" press="editCard"
+						visible="{= (${CardMode>/selectedMode} === 'Display')}" />
+						
+					<Button class="BigButton" id="btnSave" text="{i18n>btnSaveCard}" type="Accept" press="sendNewCard"
+						visible="{= (${CardMode>/selectedMode} === 'Creation'  || ${CardMode>/selectedMode} === 'Edition')}" />
+					
+					<!--Añadidos botones de creación de tarjetas-->
+					
+					<!--Borrado el boton de anular
+					<Button class="BigButton" text="Anular" type="Accept" 
+						visible="{= (${CardMode>/selectedMode} === 'Creation')}" /> -->
+						
+					<!--<Button class="BigButton"  text="{i18n>btnColorChange}" type="Accept" press="changeBetweenCardsByColor"
+						visible="{= (${CardMode>/selectedMode} === 'Creation' &amp;&amp; ${Color>/selectedColor} !== 'Yellow' )}" />
+						-->
+					<Button class="BigButton" id="btnClose" text="{i18n>btnCloseCard}" type="Reject" press="confirmCloseDialog"
+						visible="{= ${CardMode>/selectedMode} === 'Display' &amp;&amp; ((${CurrentUser>/jobfunction} !== &apos;OP&apos;) || (${Card>/cardFoundBy} === ${CurrentUser>/user})
+							|| ( (${CurrentUser>/jobfunction} === &apos;OP&apos;) &amp;&amp; (${Color>/selectedColor} === 'Blue')))
+							&amp;&amp; (${Card>/cardStatusCod} !== 'E0015') &amp;&amp; (${Card>/cardStatusCod} !== 'E0016')
+							&amp;&amp; (${Color>/selectedColor} === 'Blue' || ${Color>/selectedColor} === 'Yellow' || ${CurrentUser>/jobfunction} !== &apos;SP&apos; )}"  />
+						
+						<Button class="BigButton" id="btnCancelEdition" text="{i18n>globalCancel}" type="Reject" press="cancelEdition"
+						visible="{= ${CardMode>/selectedMode} === 'Edition' }"  />
+							
+					<Button class="BigButton" id="btnStart" text="{i18n>btnStartCard}" press="confirmStartDialog"
+						visible="{= ${CardMode>/selectedMode} === 'Display'  
+							&amp;&amp; (${Card>/cardStatusCod} === 'E0013')}"  />
+							
+					<Button class="BigButton" id="btnCreateOrder" text="{i18n>btnCreateOrder}" press="confirmCreateOrderDialog"
+						visible="{= ${CardMode>/selectedMode} === 'Display'  
+							&amp;&amp; (${Card>/cardStatusCod} === 'E0014')
+							&amp;&amp; (${Color>/selectedColor} !== 'Blue')}"
+						enabled = "{= ${Card>/cardStatusCod} !== 'I0071'}"/>
+						
+					<!--<Button id="btnCancel" text="{i18n>btnCancelCard}" type="Reject" class="BigButton cpg_btnPress" press="disableDialog"
+						visible="{= (${CardMode>/selectedMode} === 'Display'  || ${CardMode>/selectedMode} === 'Edition')
+							&amp;&amp; (${Card>/cardStatusCod} === 'I0472')}" /> -->
+				</content>
+			</OverflowToolbar>
+		</footer>
+		<dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.CloseDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.OrderCreationDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.CardFilterDialog" type="XML"/>
+		</dependents>
+	</Page>
+</mvc:View>

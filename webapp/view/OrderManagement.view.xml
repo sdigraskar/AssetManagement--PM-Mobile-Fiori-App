@@ -1,0 +1,128 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.OrderManagement" xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" height="100%" xmlns:core="sap.ui.core">
+	<m:Page enableScrolling="true" class="sapUiContentPadding cfg_pageOrder"  >
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<!--m:Panel height="auto" width="auto" class="sapUiResponsiveMargin" accessibleRole="Region">
+				<m:content-->
+					<Table id="tbOrder" selectionMode="None" rows="{Orders>/}"   minAutoRowCount="3" rowHeight="40"
+						ariaLabelledBy="title" enableColumnReordering="false" class="cfg_SelecTable cfg_tableOrder"
+						> <!--fixedColumnCount="4" visibleRowCount="3" rowHeight="40" visibleRowCountMode="Auto" -->
+						<extension>
+							<m:OverflowToolbar>
+								<m:Title id="titleOrders"/>
+								<m:ToolbarSeparator/>
+								<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" value="{ui>/globalFilter}" search="filterGlobally" width="15rem"/>
+								<m:Button icon="sap-icon://warning" press="filterByStop" tooltip="{i18n>btnStopFilter}" class="cpg_btnStop cpg_btnHeader cpg_btnPress"/>
+								<m:Button icon="sap-icon://customer" press="filterByUser" tooltip="{i18n>btnUserFilter}" class="cpg_btnUser cpg_btnHeader cpg_btnPress"/>
+								<m:Button icon="sap-icon://drop-down-list" press="openFilter" tooltip="{i18n>btnFilters}" class="cpg_btnFilters cpg_btnHeader cpg_btnPress"/>
+								<m:ToolbarSpacer/>
+								<m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/>
+								<m:ToolbarSeparator/>
+								<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+								<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/>
+								<m:Button press="handleOpenLegend" icon="sap-icon://legend" class="cpg_btnTable cpg_btnPress"/>
+							</m:OverflowToolbar>
+						</extension>
+						<rowSettingsTemplate>
+							<!--<RowSettings highlight="{ parts: [{path:'Orders>job'}, {path:'Orders>notified'}], formatter: '.formatter.formatOrderStatusRow' }" />-->
+							<RowSettings highlight="{Orders>Status}" />
+						</rowSettingsTemplate>
+						<columns>
+							<Column id="clmStop" width="1%" sortProperty="Msaus" >
+								<template>
+									<core:Icon src="sap-icon://warning" color="#ea0e0e" class="iconStop"
+										visible="{ parts: [{path:'Orders>Msaus'},{path:'Orders>Auart'}], formatter: '.formatter.setMsaus' }"/>
+								</template>
+							</Column>
+							<Column width="8%" sortProperty="Aufnr">
+								<m:Label text="{i18n>tblColOrderCode}" />
+								<template>
+									<m:Link text="{Orders>Aufnr}" press="onNavToDetail">
+										<!--m:customData-->
+											<!--<core:CustomData key="typeOrder" value="{ parts: [{path:'Orders>job'}, {path:'Orders>notified'}], formatter: '.formatter.formatOrderStatusRow' }" writeToDom="true"></core:CustomData>-->
+											<!--core:CustomData value="{Orders>Status}" writeToDom="true"></core:CustomData>
+										</m:customData-->
+									</m:Link>
+								</template>
+							</Column>
+							<Column width="7%" sortProperty="Auart" >
+								<m:Label text="{i18n>tblColTypeAlert}" />
+								<template>
+									<m:Text text="{Orders>Auart}"/>
+								</template>
+							</Column>
+							<Column width="15%" sortProperty="Tplnr" >
+								<m:Label text="{i18n>tblColLocation}" />
+								<template>
+									<m:ObjectIdentifier title="{Orders>Tplnr}" text="{Orders>Pltxt}" class="cfg_notBold"/>
+								</template>
+							</Column>
+							<Column width="12%" sortProperty="Equnr">
+								<m:Label text="{i18n>tblColEquipment}" />
+								<template>
+									<m:ObjectIdentifier title="{Orders>Equnr}" text="{Orders>Eqktx}" class="cfg_notBold"/>
+								</template>
+							</Column>
+							<Column width="21%" sortProperty="Ktext">
+								<m:Label text="{i18n>tblColDesc}" />
+								<template>
+									<m:Label text="{ path: 'Orders>Ktext'}" />
+								</template>
+							</Column>
+							<Column width="15%" sortProperty="Vaplz">
+								<m:Label text="{i18n>tblColUserJob}" />
+								<template>
+									<m:ObjectIdentifier title="{Orders>Vaplz}" text="{Orders>CrKtextCab}" class="cfg_notBold"/>
+								</template>
+							</Column>
+							<Column width="10%" sortProperty="nCompleteDate">
+								<m:Label text="{i18n>tblColStart}" />
+								<template>
+									<m:ObjectIdentifier title="{path:'Orders>Gstrp', formatter:'.formatter.dateSAPtoString'}" text="{path:'Orders>Gsuzp', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold"/>
+								</template>
+							</Column>
+							<Column width="10%" sortProperty="KurztextCod">
+								<m:Label text="{i18n>tblColFailureType}" />
+								<template>
+									<m:Text text="{Orders>KurztextCod}" wrapping="false" />
+								</template>
+							</Column>
+							<Column width="8%" sortProperty="StatSistTxt04">
+								<m:Label text="{i18n>tblColUserStatus}" />
+								<template>
+									<m:ObjectStatus text="{Orders>StatSistTxt04}" />
+								</template>
+							</Column>
+							<Column width="8%" sortProperty="completeForm" visible="{visbleModelPhen>/mode}">
+								<m:Label text="{i18n>completeForm}" />
+								<template>
+									<!--<m:ObjectStatus text="{Orders>completeForm}" />-->
+									<m:Link text="{Orders>completeForm}" press="getOrderBreakdownFile" />
+								</template>
+							</Column>
+						</columns>
+					</Table>
+				<!--/m:content>
+			</m:Panel-->
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:Button text="{i18n>btnCreateOrder}" type="Accept" press="goTo" app:viewName="OrderCreation" class="cpg_btnPress"/>
+				<m:Button text="{i18n>showUserNotif}" type="Accept" press="showUserNotif" class="cpg_btnPress"/>
+				<m:ToolbarSpacer/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchList" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchName" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderFiltersDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.CurrentOrderNotif" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderFragments.OrderLegend" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

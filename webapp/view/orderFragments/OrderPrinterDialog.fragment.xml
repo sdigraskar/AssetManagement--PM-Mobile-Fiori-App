@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>printerName}" class="cfg_selectDialog" id="OrderPrinterDialog">
+		<content>
+			<f:Form editable="true">
+				<f:layout>
+					<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+						emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer >
+						<f:formElements>
+							<f:FormElement label="{i18n>lblSelectPrinter}">
+								<f:fields>
+									<ComboBox id="inputOrderPrinter" items="{UserPrinter>/}" selectedKey="{OrderDetail>/PImpr}">
+										<core:Item key="{UserPrinter>key}" text="{UserPrinter>key} -- {UserPrinter>text}"/>
+									</ComboBox>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</content>
+		<beginButton>
+			<Button text="{i18n>btnPrint}" press="handlePrintConfirm" class="cpg_btnPress"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>btnCancel}" press="handlePrintCancel" class="cpg_btnPress"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,135 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core">
+	<Table id="tbPositions" selectionMode="Single" selectionBehavior="RowOnly" rows="{Positions>/}"  visibleRowCountMode="Auto" fixedColumnCount="5"
+		ariaLabelledBy="title" enableColumnReordering="false" class="cfg_OperationTable" rowSelectionChange="onOperationSelectionChange"
+		rowHeight="50"> 
+		<columns>
+			<Column width="5rem" sortProperty="Bnfpo">
+				<m:Label text="{i18n>tblPosition}"/>
+				<template>
+					<m:Label text="{Positions>Bnfpo}"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Matnr">
+				<m:Label text="{i18n>tblColMaterial}"/>
+				<template>
+					<m:ObjectIdentifier text="{Positions>Matnr}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10rem" sortProperty="Txz01">
+				<m:Label text="{i18n>lblRequestDesc}"/>
+				<template>
+					<m:ObjectIdentifier text="{Positions>Txz01}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Menge">
+				<m:Label text="{i18n>lblQuant}"/>
+				<template>
+					<m:Input value="{Positions>Menge}" type="Number" editable="{Mode>/Editable}"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Meins">
+				<m:Label text="{i18n>tblColUnit}"/>
+				<template>
+					<m:Label text="{Positions>Meins}"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Preis">
+				<m:Label text="{i18n>lblUnitPrice}"/>
+				<template>
+					<m:HBox alignContent="Center" alignItems="Center">
+						<m:Input value="{Positions>Preis}" type="Number" editable="{Mode>/Editable}" submit="preisValueChange" change="preisValueChange"/>
+						<m:Label text="€"/>
+					</m:HBox>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Gswrt">
+				<m:Label text="{i18n>tblTotalValue}"/>
+				<template>
+					<m:Label text="{Positions>Gswrt} €"/>
+					<!--<m:HBox alignContent="Center" alignItems="Center">
+						<m:Input value="{Positions>Gswrt}" type="Number" editable="{Mode>/Editable}"/>
+						<m:Label text="€"/>
+					</m:HBox>-->
+				</template>
+			</Column>
+			<Column width="10rem" sortProperty="Ekorg">
+				<m:Label text="{i18n>tblPuschaseOrg}"/>
+				<template>
+					<m:Label text="{Positions>Ekorg} - {Positions>Ekotx}"/>
+				</template>
+			</Column>
+			<Column width="7rem" sortProperty="Badat">
+				<m:Label text="{i18n>tblRequirementsDate}"/>
+				<template>
+					<m:Label text="{path:'Positions>Badat', formatter:'.formatter.dateSAPtoString'}"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Ekgrp">
+				<m:Label text="{i18n>userGroup}"/>
+				<template>
+					<m:Label text="{Positions>Ekgrp} - {Positions>Eknam}"/>
+				</template>
+			</Column>
+			<Column width="10rem" sortProperty="Lgort">
+				<m:Label text="{i18n>tblWarehouse}"/>
+				<template>
+					<m:Label text="{Positions>Lgort} - {Positions>Lgobe}"/>
+				</template>
+			</Column>
+			<Column width="10rem" sortProperty="Werks">
+				<m:Label text="{i18n>tblCenter}"/>
+				<template>
+					<m:Label text="{Positions>Werks}"/>
+				</template>
+			</Column>
+			<Column width="6rem" sortProperty="Afnam">
+				<m:Label text="{i18n>tblApplicant}"/>
+				<template>
+					<m:Label text="{Positions>Afnam}"/>
+				</template>
+			</Column>
+			<Column width="7rem" sortProperty="PrioUrg">
+				<m:Label text="{i18n>tblUrgency}"/>
+				<template>
+					<m:Select selectedKey="{Positions>PrioUrg}" items="{US>/}" forceSelection="false" enabled="{Mode>/Editable}">
+						<core:Item key="{US>EXT_CODE}" text="{US>EXT_CODE} - {US>DESCRIPTION}"/>
+					</m:Select>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Ebeln">
+				<m:Label text="{i18n>tblRequest2}"/>
+				<template>
+					<m:Label text="{Positions>Ebeln}"/>
+				</template>
+			</Column>
+			<Column width="5rem" sortProperty="Ebelp">
+				<m:Label text="{i18n>tblRequestPosition}"/>
+				<template>
+					<m:Text text="{Positions>Ebelp}"/>
+				</template>
+			</Column>
+			<Column width="7rem" sortProperty="Lfdat">
+				<m:Label text="{i18n>tblDelivDateSoli}"/>
+				<template>
+					<m:Label text="{path: 'Positions>Lfdat', formatter:'.formatter.dateSAPtoString'}"/>
+				</template>
+			</Column>
+			<!--MERY 06/04/2022 Añadimos columan nueva por BRL-->
+			<Column width="7rem" sortProperty="Aufnr">
+				<m:Label text="{i18n>tblColOrder}"/>
+				<template>
+					<m:Label text="{Positions>Aufnr}"/>
+				</template>
+			</Column>
+			<!--MERY 25/03/2022 No se añade columna en esta pantalla de Aufnr porque creemos que no tiene sentido ya que
+			está en la cabecera ese mismo dato-->
+			<!--Column width="7rem" sortProperty="Banfn">
+				<m:Label text="{i18n>lblWorkOrder}"/>
+				<template>
+					<m:Label text="{Positions>Banfn}"/>
+				</template>
+			</Column-->
+		</columns>
+	</Table>
+</core:FragmentDefinition>

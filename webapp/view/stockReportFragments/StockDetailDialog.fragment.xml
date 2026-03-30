@@ -1,0 +1,147 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:table="sap.ui.table"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" >
+	<Dialog id="StockDetailDialog" title="{i18n>titleStockDetail}"  class="cfg_searchMaterialDiallog"> 
+		<content>
+			<form:Form editable="false" class="cfg_dialogStockDetail">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="2"
+						emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblBarecode}">
+								<form:fields>
+									<Image id="codeBarImage" width="150px"/><!--src="images/barecode.png" -->
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>tblColMatDesc}">
+								<form:fields>
+									<Text  text="{StockDetail>/MAKTX}"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblDetStock}">
+								<form:fields>
+									<Text text="{StockDetail>/LABST}"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:formElements>
+							<!--<form:FormElement label="{i18n>lblStockSC}">
+								<form:fields>
+									<Text text="{StockDetail>/ZMANUFACTURER}"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblStpointCode}">
+								<form:fields>
+									<Text text="{StockDetail>/ZMANUFACTURER}"/>
+								</form:fields>
+							</form:FormElement>-->
+							<form:FormElement label="{i18n>lblStpointLocationSOLITAR}">
+								<form:fields>
+									<Text text="{StockDetail>/LGPBE}"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblStMaxStock}">
+								<form:fields>
+									<Text text="{StockDetail>/MABST}"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblStOrderPoint}">
+								<form:fields>
+									<Text text="{StockDetail>/MINBE}"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			<UploadCollection id="idUploadStock" uploadButtonInvisible="true" uploadEnabled="false"  
+				maximumFilenameLength="55000" maximumFileSize="1000" multiple="false" sameFilenameAllowed="true" instantUpload="false"
+				noDataDescription="{i18n>uploadNoData}" mode="SingleSelect" selectionChange="onSelectionDocumentMaterial" class="cfg_uploader cfg_dialogStockDetail"
+				fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv" items="{path:'StockDetail>/Attachments/', templateShareable: true}">
+				<toolbar> 
+					<OverflowToolbar id="myId">
+						<Title id="attachmentTitle" />
+						<ToolbarSpacer />
+						<Button id="downloadButton" text="{i18n>btnDownload}" press="downloadAttachmentFer" enabled="false" type="Transparent" />
+						<UploadCollectionToolbarPlaceholder/>
+					</OverflowToolbar>
+				</toolbar>
+				<items>
+					<!--UploadCollectionItem documentId="{StockDetail>Objno}" fileName="{StockDetail>Objdes}.{StockDetail>FileExt}"
+						mimeType="{StockDetail>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+						<attributes>
+							<ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'StockDetail>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+							<ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'StockDetail>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+						</attributes>
+					</UploadCollectionItem-->
+					<UploadCollectionItem documentId="{StockDetail>Objno}" fileName="{StockDetail>Objdes}.{StockDetail>FileExt}"
+						mimeType="{StockDetail>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+						<attributes>
+							<ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'StockDetail>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+							<ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'StockDetail>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+						</attributes>
+					</UploadCollectionItem>
+				</items>
+			</UploadCollection>
+			
+			<Label id="urlLabel" visible="false" text="{i18n>filesByLink}" class="bigLabel sapUiSmallMarginTop sapUiSmallMarginBottom sapUiMediumMarginBegin"></Label>
+			<VBox id="urlBox" class="sapUiLargeMarginBegin sapUiSmallMarginBottom">
+				
+			</VBox>
+			<table:Table id="tblMaterialOtherCenters" selectionMode="None" rows="{MaterialOtherCenters>/}"  visibleRowCountMode="Auto"
+				ariaLabelledBy="title" enableColumnReordering="false" visible="false" class="cfg_dialogStockDetail"> 
+				<table:extension>
+					<OverflowToolbar>
+						<Title id="tblStockReportOtherCenters" />
+					</OverflowToolbar>
+				</table:extension>
+				<table:columns>
+					<table:Column sortProperty="SWERK" >
+						<Label text="{i18n>tblCenter}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>SWERK}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="MATNR">
+						<Label text="{i18n>tblColMaterial}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>MATNR}" wrapping="false"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="MAKTX">
+						<Label text="{i18n>tblColMatDesc}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>MAKTX}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="LGORT">
+						<Label text="{i18n>tblWarehouse}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>LGORT}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="LABST" >
+						<Label text="{i18n>tblColFreeLoc}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>LABST}" wrapping="false" />
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="MEINS" >
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<Text text="{MaterialOtherCenters>MEINS}" wrapping="false" />
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnOtherCenters}" icon="sap-icon://search" press="onSearchOtherCenters" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="onCloseDetail" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,30 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.Login" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m">
+	<Shell id="shell" >
+		<App id="app" >
+			<pages>
+				<Page showHeader="false">
+					<content>
+						<FlexBox id="loginForm" visible="true" height="80%" alignItems="Center" direction="Column" justifyContent="Center"
+							class="sapUiSmallMarginEnd">
+							<HBox alignItems="Center">
+								<Image src="images/LogoSigma.png" width="15rem" class="cfg_loginIcon"></Image>
+								<Label text="{i18n>title}" textAlign="Center" class="loginTitle" design="Bold"></Label>
+							</HBox>
+							<VBox alignItems="Center" class="loginBox">
+								<HBox alignItems="Center">
+									<Label text="{i18n>loginUser}" width="10rem" class="loginLabel"></Label>
+									<Input value="" id="inputUser" placeholder="" width="14rem" class="loginLabel"></Input>
+								</HBox><!--IB01678-->
+								<HBox alignItems="Center" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+									<Label text="{i18n>loginPassword}" width="10rem" class="loginLabel"></Label>
+									<Input value="" id="inputPassword" type="Password" placeholder="" width="14rem" submit="onLogin" class="loginLabel"></Input>
+								</HBox><!--Everis20+-->
+								<Button icon="sap-icon://key" text="{i18n>loginButton}" press="onLogin" width="10rem" visible="true" id="loginButton" class="loginLabel cfg_LoginBtn cpg_btnPress" ></Button>
+							</VBox>
+						</FlexBox>
+					</content>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

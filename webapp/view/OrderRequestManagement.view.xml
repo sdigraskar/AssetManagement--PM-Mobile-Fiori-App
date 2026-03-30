@@ -1,0 +1,129 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.OrderRequestManagement" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:m="sap.m"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:core="sap.ui.core"  xmlns="sap.ui.table">
+	<m:Page enableScrolling="true" class="sapUiContentPadding"  >
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<m:FlexBox fitContainer="true" height="100%">
+				<Table id="tblOrders" selectionMode="None" rows="{OrderRequest>/}"  visibleRowCountMode="Auto"
+					ariaLabelledBy="title" enableColumnReordering="false" class="cfg_bigTable"> 
+					<extension>
+						<m:OverflowToolbar>
+							<m:Title id="titleOrderRequest" />
+							<m:ToolbarSeparator/>
+							<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" value="{ui>/globalFilter}" search="filterGlobally" width="15rem"/>
+							<m:Button id="idDate" text="{i18n>lblDateSearch}" tooltip="{i18n>lblDateSearch}"  press="openDateDialog" class=" cpg_btnPress"/>
+							<m:ToolbarSpacer/>
+							<m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/>
+							<m:ToolbarSeparator/>
+							<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+							<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/>
+						</m:OverflowToolbar>
+					</extension>
+					<columns>
+						<Column width="12%" sortProperty="Afnam" >
+							<m:Label text="{i18n>tblApplicant}" />
+							<template>
+								<m:Text text="{OrderRequest>Afnam}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="12%" sortProperty="Badat">
+							<m:Label text="{i18n>tblRequestDate}" />
+							<template>
+								<m:Text text="{path:'OrderRequest>Badat', formatter:'.formatter.dateSAPtoString'}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="12%" sortProperty="Banfn">
+							<m:Label text="{i18n>tblRequest}" />
+							<template>
+								<m:Link text="{OrderRequest>Banfn}" press="onNavToDetail"/>
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Bnfpo">
+							<m:Label text="{i18n>tblPosition}" />
+							<template>
+								<m:Text text="{OrderRequest>Bnfpo}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="12%" sortProperty="PrioUrg" >
+							<m:Label text="{i18n>tblUrgency}" />
+							<template>
+								<m:Text text="{OrderRequest>PrioUrg} - {OrderRequest>PrioUrgtx}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Matnr" >
+							<m:Label text="{i18n>tblColMaterial}" />
+							<template>
+								<m:Text text="{OrderRequest>Matnr}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="24%" sortProperty="Txz01" >
+							<m:Label text="{i18n>lblRequestDesc}" />
+							<template>
+								<m:Text text="{OrderRequest>Txz01}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Menge" >
+							<m:Label text="{i18n>lblQuant}" />
+							<template>
+								<m:Text text="{OrderRequest>Menge}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Meins" >
+							<m:Label text="{i18n>tblColUnit}" />
+							<template>
+								<m:Text text="{OrderRequest>Meins}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Statu" >
+							<m:Label text="{i18n>tblColStatus}" />
+							<template>
+								<m:Text text="{OrderRequest>Statu} - {OrderRequest>Ddtext}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="Lfdat" >
+							<m:Label text="{i18n>tblDelivDateReal}" />
+							<template>
+								<m:Text text="{path:'OrderRequest>Lfdat', formatter:'.formatter.dateSAPtoString'}" wrapping="false" />
+							</template>
+						</Column>
+						<!--MERY 25/03/2022 Añadimos columna por petición en BRL-->
+						<Column width="7rem" sortProperty="Aufnr">
+							<m:Label text="{i18n>lblWorkOrder}"/>
+							<template>
+								<m:Label text="{OrderRequest>Aufnr}"/>
+							</template>
+						</Column>
+						<!--Column width="10%" sortProperty="order" >
+							<m:Label text="{i18n>txtOrder}" />
+							<template>
+								<m:Text text="{OrderRequest>order}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="ceco" >
+							<m:Label text="{i18n>lblCeCo}" />
+							<template>
+								<m:Text text="{OrderRequest>ceco}" wrapping="false" />
+							</template>
+						</Column-->
+					</columns>
+				</Table>
+			</m:FlexBox>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:Button text="{i18n>btnCreateOrderRequest}" type="Accept" press="onOpenCreation" class="cpg_btnPress" visible="{= RegExp('CO', 'g').test(${CurrentUser>/whpermits})}"/>
+				<m:ToolbarSpacer/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<!--<core:Fragment fragmentName="CFG.AssetsManagement.view.sparePartsFragments.SparePartsConsumeDialog" type="XML"/>-->
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderRequestFragments.OrderRequestFiltersDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderRequestFragments.OrderRequestCreationDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.stockReportFragments.StockDetailDialog" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

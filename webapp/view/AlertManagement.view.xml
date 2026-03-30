@@ -1,0 +1,131 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.AlertManagement" xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" height="100%" xmlns:core="sap.ui.core">
+	<m:Page enableScrolling="false" class="sapUiContentPadding "  ><!--noSidePadding-->
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<m:FlexBox fitContainer="true" height="100%" > <!--class="sapUiContentPadding"-->
+				<Table id="tbAlert" selectionMode="None" rows="{Alerts>/}"   visibleRowCountMode="Auto" minAutoRowCount="3"
+					ariaLabelledBy="title" enableColumnReordering="false" width="90%" class="cfg_tableAlert" rowHeight="40"
+					> <!--visibleRowCountMode="Auto" visibleRowCount="5"-->
+					<extension>
+						<m:OverflowToolbar>
+							<m:Title id="titleAlerts" />
+							<m:ToolbarSeparator/>
+							<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" search="filterGlobally" width="15rem"/>
+							<m:Button icon="sap-icon://warning" press="filterByStop" tooltip="{i18n>btnStopFilter}" class="cpg_btnStop cpg_btnHeader cpg_btnPress"/>
+							<m:Button icon="sap-icon://customer" press="filterByUser" tooltip="{i18n>btnUserFilter}" class="cpg_btnUser cpg_btnHeader cpg_btnPress"/>
+							<m:Button icon="sap-icon://drop-down-list" press="openFilter" tooltip="{i18n>btnFilters}" class="cpg_btnFilters cpg_btnHeader cpg_btnPress"/>
+							<m:ToolbarSpacer/>
+							<m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/>
+							<m:ToolbarSeparator/>
+							<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+							<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/>
+							<m:Button press="handleOpenLegend" icon="sap-icon://legend" class="cpg_btnTable cpg_btnPress"/>
+						</m:OverflowToolbar>
+					</extension>
+					<rowSettingsTemplate>
+						<RowSettings highlight="{ parts: [{path:'Alerts>Arbpl'},{path:'Alerts>Qmnam'}], formatter: '.formatter.formatAlertStatusRow' }" />
+					</rowSettingsTemplate>
+					<columns>
+						<Column id="clmStop" width="2%" sortProperty="Msaus" >
+							<template>
+								<!--<core:Icon src="sap-icon://warning" color="#ea0e0e" class="iconStop" visible="{Alerts>}" /> antes estaba así--> 
+								<!--<core:Icon src="sap-icon://warning" color="#ea0e0e" class="iconStop" visible="true"  />-->
+								<core:Icon src="{ parts: [{path:'Alerts>Qmart'},{path:'Alerts>StatUsCod'}], formatter: '.formatter.iconTablaAvisos' }" color="#ea0e0e" class="iconStop" visible="{ parts: [{path:'Alerts>Qmart'}, {path:'Alerts>Msaus'}], formatter: '.formatter.visibleTablaAvisos' }"  />
+								<!-- visible="{ parts: [{path:'Alerts>Qmart'}, {path:'Alerts>Msaus'},{path:'Alerts>StatUsCod'}], formatter: '.formatter.visibleTablaAvisos' }" /> -->
+								<!--text="{parts:[{path:'Imtos'},{path:'Impco'}], formatter:'.formatter.formatNumeroSeparadorMilesNoceroMulti'}" />-->
+							</template>
+						</Column>
+						<Column width="8%" sortProperty="Qmnum">
+							<m:Label text="{i18n>tblColCode}" />
+							<template>
+								<m:Link text="{Alerts>Qmnum}" press="onNavToDetail">
+									<m:customData>
+										<core:CustomData key="typeAlert" value="{ parts: [{path:'Alerts>Arbpl'},{path:'Alerts>Qmnam'}], formatter: '.formatter.formatAlertStatusRow' }" writeToDom="true"></core:CustomData>
+									</m:customData>
+								</m:Link>
+							</template>
+						</Column>
+						<Column width="4%" sortProperty="Qmart">
+							<m:Label text="{i18n>tblColTypeAlert}" />
+							<template>
+								<m:Text text="{Alerts>Qmart}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="4%" sortProperty="StatUsTxt04">
+							<m:Label text="{i18n>tblColUserStatus}" />
+							<template>
+								<m:ObjectStatus text="{Alerts>StatUsTxt04}" /> 
+							</template>
+						</Column>
+						<Column width="15%" sortProperty="Tplnr" >
+							<m:Label text="{i18n>tblColLocation}" />
+							<template>
+								<m:ObjectIdentifier title="{Alerts>Tplnr}" text="{Alerts>Pltxt}" class="cfg_notBold"/>
+							</template>
+						</Column>
+						<Column width="12%" sortProperty="Equnr">
+							<m:Label text="{i18n>tblColEquipment}" />
+							<template>
+								<m:ObjectIdentifier title="{Alerts>Equnr}" text="{Alerts>Eqktx}" class="cfg_notBold"/>
+							</template>
+						</Column>
+						<Column width="20%" sortProperty="Qmtxt">
+							<m:Label text="{i18n>tblColDesc}" />
+							<template>
+								<m:Label text="{ path: 'Alerts>Qmtxt'}" />
+							</template>
+						</Column>
+						<Column width="10%" sortProperty="nCompleteDate">
+							<m:Label text="{i18n>tblColCreationDate}" />
+							<template>
+								<m:ObjectIdentifier title="{path:'Alerts>Qmdat', formatter:'.formatter.dateSAPtoString'}" text="{path:'Alerts>Mzeit', formatter:'.formatter.timeSAPtoString'}" class="cfg_notBold" />
+							</template>
+						</Column>
+						<Column width="5%" sortProperty="Priokx">
+							<m:Label text="{i18n>tblColPriority}" />
+							<template>
+								<m:Text text="{Alerts>Priokx}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="5%" sortProperty="QtxtCode">
+							<m:Label text="{i18n>tblColFailureType}" />
+							<template>
+								<m:Text text="{Alerts>QtxtCode}" wrapping="false" />
+							</template>
+						</Column>
+						<Column width="7%" sortProperty="Arbpl">
+							<m:Label text="{i18n>tblColAssignedTec}" />
+							<template>
+								<m:ObjectIdentifier title="{path:'Alerts>Arbpl', formatter:'.formatter.assignedTec'}" text="{Alerts>Ktext}" class="cfg_notBold"/>
+							</template>
+						</Column>
+						<Column width="8%" sortProperty="Aufnr">
+							<m:Label text="{i18n>tblColOrder}" />
+							<template>
+								<!--<m:Link text="{Alerts>Aufnr}" press="navToOrderDetail" />-->
+								<m:Link text="{Alerts>Aufnr}" press="navToOrderDetail"  enabled="{= ${CurrentUser>/jobfunction} === &apos;SM&apos; || ${CurrentUser>/jobfunction} === &apos;TM&apos; || ${CurrentUser>/jobfunction} === &apos;RA&apos;}"/>
+							</template>
+						</Column>
+					</columns>
+				</Table>
+			</m:FlexBox>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:Button text="{i18n>btnCreateNotification}" type="Accept" press="goTo" app:viewName="AlertCreation" class="cpg_btnPress"/>
+				<m:ToolbarSpacer/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchList" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.FavoriteSearchName" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.AlertFiltersDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.AlertLegend" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

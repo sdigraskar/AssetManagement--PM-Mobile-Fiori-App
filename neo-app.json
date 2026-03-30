@@ -1,0 +1,49 @@
+{
+  "welcomeFile": "/webapp/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "path": "/resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/resources"
+      },
+      "description": "SAPUI5 Resources"
+    },
+    {
+      "path": "/test-resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/test-resources"
+      },
+      "description": "SAPUI5 Resources"
+    },
+    { 
+      "path": "/odata",
+      "target": {
+        "type": "http",
+        "url": "http://localhost:4004"
+      }
+    },  
+
+    {
+      "path": "/HANA_Assets_Management",
+      "target": {
+        "type": "destination",
+        "name": "HANA_Assets_Management"
+      },
+      "description": "Assets Management HANA destination"
+    },
+    {
+      "path": "/ZPMASM_ODP_GWAAS",
+      "target": {
+        "type": "destination",
+        "name": "ZPMASM_ODP_GWAAS"
+      },
+      "description": "Internal Quality OData Provisioning"
+    }
+  ],
+  "sendWelcomeFileRedirect": true
+}

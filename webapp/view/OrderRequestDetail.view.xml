@@ -1,0 +1,91 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.OrderRequestDetail" xmlns:m="sap.m" xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" height="100%" xmlns="sap.uxap" xmlns:form="sap.ui.layout.form"
+	xmlns:layout="sap.ui.layout" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<m:Page enableScrolling="true" class="detailPage">
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<ObjectPageLayout id="idDetailPage" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true"
+				preserveHeaderStateOnScroll="true">
+				<headerTitle>
+					<ObjectPageDynamicHeaderTitle>
+						<expandedHeading>
+							<m:Title text="{i18n>ttlOrderRequest}: {OrderRequestDetail>/PSolPed}" wrapping="true"/>
+						</expandedHeading>
+						<expandedContent>
+							<form:Form editable="true">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>lblHeaderNote}">
+												<form:fields>
+													<m:TextArea id="idExpandedText" editable="{Mode>/Editable}"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</expandedContent>
+						<actions>
+							<m:Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="editPage" class="cpg_btn cpg_btnPress" visible="{=!${Mode>/Editable}}"/>
+							<m:Button icon="sap-icon://save" tooltip="{i18n>btnSave}" press="savePage" class="cpg_btn cpg_btnPress" visible="{Mode>/Editable}"/>
+							<m:Button icon="sap-icon://decline" tooltip="{i18n>btnDiscard}" press="cancelEdition" class="cpg_btn cpg_btnPress"
+								visible="{Mode>/Editable}"/>
+						</actions>
+					</ObjectPageDynamicHeaderTitle>
+				</headerTitle>
+				<sections>
+					<ObjectPageSection id="idOrderRequestData" title="{i18n>tabOrderRequestDetail}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<m:VBox>
+										<core:Fragment fragmentName="CFG.AssetsManagement.view.orderRequestFragments.OrderRequestTableDetail" type="XML"/>
+										<m:UploadCollection id="idUploadRequestMod" uploadButtonInvisible="{=!${Mode>/Editable}}"
+											uploadEnabled="{Mode>/Editable}" maximumFilenameLength="55000" maximumFileSize="1000" multiple="true"
+											sameFilenameAllowed="true" instantUpload="false" noDataDescription="{i18n>uploadNoData}" mode="SingleSelect"
+											selectionChange="onSelectionDocument" class="cfg_uploader" fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv"
+											items="{path:'OrderRequestDetail>/SolPedToDatosAnexo/results/', templateShareable: true}">
+											<m:items>
+												<m:UploadCollectionItem documentId="{OrderDetail>Objno}" fileName="{OrderRequestDetail>Objdes}.{OrderRequestDetail>FileExt}"
+													mimeType="{OrderRequestDetail>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+													<m:attributes>
+														<m:ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'OrderRequestDetail>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+														<m:ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'OrderRequestDetail>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+													</m:attributes>
+												</m:UploadCollectionItem>
+											</m:items>
+										</m:UploadCollection>
+									</m:VBox>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+				</sections>
+			</ObjectPageLayout>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:content>
+					<m:ToolbarSpacer/>
+					<m:Button id="btnAddMaterial" text="{i18n>btnAddMaterial}" class="cpg_btnPress" press="onAddMaterial" visible="{Mode>/Editable}"/>
+					<m:Button id="btnCancelReq" text="{i18n>btnAnnul}" type="Reject" class="cpg_btnPress" press="cancelMaterial" 
+						visible="{= RegExp('btnAnnul', 'g').test(${Mode>/modeFooterButtons}) }"/>
+					<m:Button id="btnDeleteMaterial" text="{i18n>btnDeleteMaterial}" class="cpg_btnPress" press="onDeleteMaterial"
+						visible="{= RegExp('btnDeleteMaterial', 'g').test(${Mode>/modeFooterButtons}) }"/>
+				</m:content>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.orderRequestFragments.OrderRequestCreationDialog" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

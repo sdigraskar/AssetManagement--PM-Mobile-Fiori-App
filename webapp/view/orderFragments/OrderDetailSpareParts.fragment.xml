@@ -1,0 +1,75 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core">
+	<Table id="tbSpareParts" selectionMode="Multi" rows="{OrderDetail>/OrdenToMaterial/results/}"  visibleRowCount="15"  rowSelectionChange="onSparePartsSelectionChange"
+		ariaLabelledBy="title" enableColumnReordering="false" class="cfg_SelecTable"> 
+		<columns>
+			<Column width="8%" sortProperty="materialcode">
+				<m:Label text="{i18n>tblColMaterial}" />
+				<template>
+					<m:Text text="{OrderDetail>Matnr}" >
+					</m:Text>
+				</template>
+			</Column>
+			<Column width="21%" sortProperty="description">
+				<m:Label text="{i18n>tblColDesc}" />
+				<template>
+					<m:Text text="{OrderDetail>Potx1}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="warehouse">
+				<m:Label text="{i18n>tblColWarehouse}" />
+				<template>
+					<m:Text text="{OrderDetail>Lgort}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="8%" sortProperty="quantity">
+				<m:Label text="{i18n>tblColQuantity}" />
+				<template>
+					<m:ObjectIdentifier text="{parts:[{path:'OrderDetail>Bdmng'},{path:'OrderDetail>Meins'}], formatter:'.formatter.formatCantValue'}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="consumption">
+				<m:Label text="{i18n>tblColConsumption}" />
+				<template>
+					<m:ObjectIdentifier text="{parts:[{path:'OrderDetail>Enmng'},{path:'OrderDetail>Meins'}], formatter:'.formatter.formatCantValue'}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="5%" sortProperty="unit">
+				<m:Label text="{i18n>tblColUnit}" />
+				<template>
+					<m:ObjectIdentifier text="{OrderDetail>Meins}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="status" >
+				<m:Label text="{i18n>tblColStatus}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Estado}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="Banfn" >
+				<m:Label text="{i18n>ttlOrderRequest}" />
+				<template>
+					<m:ObjectIdentifier title="{parts:[{path:'OrderDetail>Banfn'},{path:'OrderDetail>Enmng'},{path:'OrderDetail>Postp'}], formatter:'.formatter.formatSolPed'}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="location">
+				<m:Label text="{i18n>lblMatLocation}" />
+				<template>
+					<m:ObjectIdentifier text="{OrderDetail>Lgpbe}" />
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="maker">
+				<m:Label text="{i18n>tblMaker}" />
+				<template>
+					<m:Label text="{OrderDetail>Zmanufacturer}" />
+				</template>
+			</Column>
+			<Column width="10%" sortProperty="makerRef">
+				<m:Label text="{i18n>tblMakerRef}" />
+				<template>
+					<m:Label text="{OrderDetail>ZmanufRef}" />
+				</template>
+			</Column>
+		</columns>
+	</Table>
+</core:FragmentDefinition>

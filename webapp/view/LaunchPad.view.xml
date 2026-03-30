@@ -1,0 +1,85 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.LaunchPad" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:core="sap.ui.core">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>title}">
+					<customHeader>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+					</customHeader>
+					<content>
+						<GenericTile id="idUserManagement" class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppUser}" subheader="" press="goTo"
+							app:viewName="UserManagement" visible="{= ${CurrentUser>/groupfunction} === &apos;Local_Admin_Maintenance&apos; &amp;&amp; ${CurrentUser>/jobfunction} !== &apos;SH&apos;}">
+							<TileContent>
+								<ImageContent src="sap-icon://customer"/>
+								<!--NumericContent id="ncNumberUsers"  value="" withMargin="false" /-->
+							</TileContent>
+						</GenericTile>
+						<GenericTile id="idTileAppAlert" class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppAlert}" subheader=""
+							press="goTo" app:viewName="AlertManagement" visible="{= ${CurrentUser>/jobfunction} !== &apos;RA&apos; &amp;&amp; ${CurrentUser>/jobfunction} !== &apos;SH&apos;}">
+							<TileContent>
+								<!-- unit="EUR" footer="Current Quarter"-->
+								<NumericContent id="ncNumberAlerts" icon="sap-icon://alert" withMargin="false"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile id="idTileAppOrder" class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppOrder}" subheader="" press="goTo"
+							app:viewName="OrderManagement" visible="{= (${CurrentUser>/jobfunction} === &apos;SM&apos;) || (${CurrentUser>/jobfunction} === &apos;TM&apos;)}">
+							<TileContent>
+								<NumericContent id="ncNumberOrders" icon="sap-icon://technical-object" withMargin="false"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppGraphic}" subheader="" press="goTo"
+							app:viewName="GraphicOrderManagement" visible="{= (${CurrentUser>/jobfunction} === &apos;SM&apos;) || (${CurrentUser>/jobfunction} === &apos;TM&apos;)}">
+							<TileContent>
+								<ImageContent src="sap-icon://appointment-2"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleAppWarehouse}"
+							subheader="" press="goTo"  app:viewName="WarehouseMenu" visible="{= RegExp('MG|SR|IC|OR', 'g').test(${CurrentUser>/whpermits}) &amp;&amp; ${CurrentUser>/jobfunction} !== &apos;SH&apos;}" >
+							<TileContent> 
+								<ImageContent src="sap-icon://customer-and-supplier" />
+							</TileContent>
+						</GenericTile>
+						
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile" header="{i18n>titleTPMCardManagement}"
+							subheader="" press="goTo"  app:viewName="CardManager" visible ="{= RegExp('SP|SM|OP|TP|TM|SH|MN', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; ${CurrentUser>/TPMVisible}}"> <!--visible="{CurrentUser>/TPMVisible}" > -->
+							<TileContent>
+								<NumericContent id="ncNumberCards" value="?" icon="sap-icon://credit-card" withMargin="false"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile tile_BlueCard" header="{i18n>titleBlueCard}" subheader="" press="goToCard"
+							app:viewName="Card" app:color="Blue" app:mode="Creation" 
+							visible ="{= RegExp('SP|SM|OP|TP|TM|SH|MN', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; ${CurrentUser>/TPMVisible}}">
+							<TileContent>
+								<ImageContent src="sap-icon://credit-card"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile tile_RedCard" header="{i18n>titleRedCard}"
+							subheader="" press="goToCard"  app:viewName="Card" app:color="Red" app:mode="Creation" 
+							visible ="{= RegExp('SP|SM|OP|TP|TM|SH|MN', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; ${CurrentUser>/TPMVisible}}">
+							<TileContent> 
+								<ImageContent src="sap-icon://credit-card"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile tile_YellowCard" header="{i18n>titleYellowCard}"
+							subheader="" press="goToCard"  app:viewName="Card" app:color="Yellow" app:mode="Creation" visible ="{= RegExp('SP|SM|OP|TP|TM|SH|MN', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; ${CurrentUser>/TPMVisible}}">
+							<TileContent>
+								<ImageContent src="sap-icon://credit-card"/>
+							</TileContent>
+						</GenericTile>
+						<GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop cfg_tile " header="Display"
+							subheader="" press="goToCard"  app:viewName="Card" app:color="Blue" app:mode="Display" visible="false" >
+							<TileContent>
+								<ImageContent src="sap-icon://display"/>
+							</TileContent>
+						</GenericTile>
+					</content>
+					<dependents>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					</dependents>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

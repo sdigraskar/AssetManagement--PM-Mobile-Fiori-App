@@ -1,0 +1,136 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout" >
+	<Dialog id="OperationFinishDialog" > 
+		<content>
+			<form:Form id="idEndForm" editable="true" width="500px" heigth="75%">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>lblNotificationTxt}: " required="true" textAlign="Left">
+									</Label>
+									<!--<Input id="idNotificationTxt" value="{NotifOper>/Ltxa1}" maxLength="40"/>-->
+									<TextArea id="idNotificationTxt" value="{NotifOper>/Ltxa1}" />
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement 	visible="{=${CurrentUser>/ManualDate}}" id="idStartDateForm" label="{i18n>startDateOpe}">
+								<form:fields>
+									<DateTimePicker id="idStartDatePicker"
+										placeholder="Enter Start Date"
+										displayFormat = "dd/MM/yyyy HH:mm:ss"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement 	visible="{=${CurrentUser>/ManualDate}}" id="idEndDateForm" label="{i18n>endDateOpe}">
+								<form:fields>
+									<DateTimePicker id="idEndDatePicker"
+										placeholder="Enter End Date"
+										displayFormat = "dd/MM/yyyy HH:mm:ss"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="TPMaction" visible="false">
+								<form:fields>
+									<Label text="{i18n>lblResolutionAction}: " required="true" textAlign="Left">
+									</Label>
+									<ComboBox id="idResolutionAction" items="{RCA>/}" selectedKey="{Card>/cardResolutionAction}">
+										<core:Item key="{RCA>INT_CODE}" text="{RCA>DESCRIPTION}"/>
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idStopDate" visible="false">
+								<form:fields>
+									<Label text="{i18n>lblStopDate}: " required="true" class="sapUiSmallMarginTop"></Label>
+									<DatePicker id="idEndOpeDate" displayFormat="dd/MM/yyyy" dateValue="{AvisoOrden>/Ausbs}"/>
+									<TimePicker id="idEndOpeHour" displayFormat="HH:mm" dateValue="{AvisoOrden>/Auztb}"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			<form:Form id="idPosition" editable="true" width="500px" title="{i18n>tltFailureData}" visible="false">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>lblActivityGroup}" id="idActivityGroupForm">
+								<form:fields>
+									<Select id="idActivityGroup" items="{GA>/}" forceSelection="false" selectedKey="{AvisoOrden>/Otgrp}" change="onChangeActivityGroup"> 
+										<core:Item key="{GA>EXT_CODE}" text="{GA>EXT_CODE} - {GA>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblActivityCode}" id="idActivityCodeForm">
+								<form:fields>
+									<Select id="idActivityCode" items="{CA>/}" forceSelection="false" selectedKey="{AvisoOrden>/Oteil}" enabled="false">
+										<core:Item key="{CA>EXT_CODE}" text="{CA>EXT_CODE} - {CA>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idSintGroupForm">
+								<form:fields>
+									<Label text="{i18n>lblSintGroup}: " required="true" class="sapUiSmallMarginTop"></Label>
+									<Select id="idSintGroup" items="{GS>/}" forceSelection="false" selectedKey="{AvisoOrden>/Fegrp}" change="onChangeSistGroup">
+										<core:Item key="{GS>EXT_CODE}" text="{GS>EXT_CODE} - {GS>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idSintCodeForm">
+								<form:fields>
+									<Label text="{i18n>lblSintCode}: " required="true" class="sapUiSmallMarginTop"></Label>
+									<Select id="idSintCode" items="{CS>/}" forceSelection="false" selectedKey="{AvisoOrden>/Fecod}" enabled="false">
+										<core:Item key="{CS>EXT_CODE}" text="{CS>EXT_CODE} - {CS>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblText}">
+								<form:fields>
+									<Input value="{AvisoOrden>/Fetxt}" maxLength="40"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idCauseGroupForm">
+								<form:fields>
+									<Label text="{i18n>lblCauseGroup}: " required="true" class="sapUiSmallMarginTop"></Label>
+									<Select id="idCauseGroup" items="{GCA>/}" forceSelection="false" selectedKey="{AvisoOrden>/Urgrp}" change="onChangeCauseGroup">
+										<core:Item key="{GCA>EXT_CODE}" text="{GCA>EXT_CODE} - {GCA>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idCauseCodeForm">
+								<form:fields>
+									<Label text="{i18n>lblCauseCode}: " required="true" class="sapUiSmallMarginTop"></Label>
+									<Select id="idCauseCode" items="{CCA>/}" forceSelection="false" selectedKey="{AvisoOrden>/Urcod}" enabled="false">
+										<core:Item key="{CCA>EXT_CODE}" text="{CCA>EXT_CODE} - {CCA>DESCRIPTION}"/>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="idCauseTextForm">
+								<form:fields>
+									<Label text="{i18n>lblCauseText}: " required="true" class="sapUiSmallMarginTop">
+									
+									</Label>
+									<Input id="idCauseTxt" value="{AvisoOrden>/Urstx}" maxLength="40">
+									
+									</Input>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			<VBox width="500px">
+				<Text id="idEndMessage" visible="false" class="cfg_resumeTxt"></Text>
+			</VBox>
+		</content>
+		<buttons>
+			<Button id="idBtnAcceptFin" text="{i18n>btnAccept}" icon="sap-icon://accept" press="handleEndSubmit" app:creation="{i18n>txtOperation}" class="cpg_btnPress"/>
+			<Button id="idBtnFinishFin" text="{i18n>btnFinishOperation}" icon="sap-icon://accept" press="handleEndSubmit" app:creation="{i18n>txtOperation}" visible="false" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleEndCancel" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,373 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.AlertDetail" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<m:Page enableScrolling="true" class="detailPage">
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<ObjectPageLayout id="idDetailPage" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true"
+				preserveHeaderStateOnScroll="true">
+				<headerTitle>
+					<ObjectPageDynamicHeaderTitle>
+						<expandedHeading>
+							<m:Title text="{i18n>titAlert}: {AlertDetail>/Qmnum}" wrapping="true"/>
+						</expandedHeading>
+						<expandedContent>
+							<layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+								<m:ObjectStatus title="{i18n>hdrType}" text="{AlertDetail>/Qmart} - {AlertDetail>/Qmartx}"/>
+								<m:ObjectStatus title="{i18n>hdrStatus}" text="{AlertDetail>/StatUsTxt04} - {AlertDetail>/StatUsTxt30}"/>
+							</layout:VerticalLayout>
+						</expandedContent>
+						<actions>
+							<!--<m:Link text="{AlertDetail>/Aufnr}" target="_blank" press="onNavToOrderDetail"/>-->
+							<m:Link text="{i18n>tblColOrder} : {AlertDetail>/Aufnr}" press="onNavToOrderDetail" enabled="{= ${CurrentUser>/jobfunction} === &apos;SM&apos; || ${CurrentUser>/jobfunction} === &apos;TM&apos; || ${CurrentUser>/jobfunction} === &apos;RA&apos;}"
+								visible="{path:'AlertDetail>/Aufnr',formatter: '.formatter.showOrderDetailNavToAlert'}"/>
+							<m:Button icon="sap-icon://print" tooltip="{i18n>btnPrint}" press="printAlert" class="cpg_btn cpg_btnPress" visible="false"/>
+						</actions>
+					</ObjectPageDynamicHeaderTitle>
+				</headerTitle>
+				<sections>
+					<ObjectPageSection id="AlertDetail" title="{i18n>tabAlertDetail}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<m:VBox>
+										<m:OverflowToolbar class="cfg_detailToolbar">
+											<m:ToolbarSpacer/>
+											<m:Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="editPage" app:editAlertData="modeAlertData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeAlertData',formatter: '.formatter.showEditButton'}" enabled = "{Mode>/modeEdit}"/>
+											<m:Button icon="sap-icon://save" tooltip="{i18n>btnSave}" press="savePage" app:editAlertData="modeAlertData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeAlertData',formatter: '.formatter.editionMode'}"/>
+											<m:Button icon="sap-icon://decline" tooltip="{i18n>btnDiscard}" press="cancelEdition" app:editAlertData="modeAlertData" class="cpg_btn cpg_btnPress"
+												visible="{path:'Mode>/modeAlertData',formatter: '.formatter.editionMode'}"/>
+										</m:OverflowToolbar>
+										<m:Text text="{i18n>lblDescription}"/>
+										<m:TextArea id="idPrevLongText" growing="true" growingMaxLines="7" width="100%" editable="false"/>
+										<m:Text text="{i18n>lblNewDescription}" visible="{path:'Mode>/modeAlertData',formatter: '.formatter.editionMode'}"/>
+										<m:TextArea id="idLongText" growing="true" growingMaxLines="7" width="100%"
+											visible="{path:'Mode>/modeAlertData',formatter: '.formatter.editionMode'}"/>
+										<form:Form id="formBiographicalInfo" editable="true">
+											<form:layout>
+												<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+													emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+											</form:layout>
+											<form:formContainers>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>lblLocation}">
+															<form:fields>
+																<m:ComboBox id="idLocationFilter" selectedKey="{AlertDetail>/Tplnr}"
+																	editable="{= ${Mode>/modeEquipUT} === true}" items="{Location>/}" selectionChange="onChangeLoc" 
+																	tooltip="{AlertDetail>/Tplnr}">
+																	<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblEquipment}">
+															<form:fields>
+																<m:ComboBox id="idEquipmentFilter" selectedKey="{AlertDetail>/Equnr}"
+																	editable="{= ${Mode>/modeEquipUT} === true}" items="{Equipment>/}">
+																	<!--editable="{= (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeEditData} === true)}"-->
+																	<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>tblColAuthor}">
+															<form:fields>
+																<m:Input value="{ parts: ['AlertDetail>/Qmnam','AlertDetail>/NameText'], formatter: '.setUserHanna'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>startDate}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Qmdat', formatter:'.formatter.dateSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblCreationHour}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Mzeit', formatter:'.formatter.timeSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement>
+															<form:fields>
+																<m:Label text="{i18n>lblFailureTypeGroup}: " required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+																	<m:layoutData>
+																		<layout:GridData span="XL4 L4 M4 S4"></layout:GridData>
+																	</m:layoutData>
+																</m:Label>
+																<m:Select id="idFailureTypeFilter" forceSelection="false" editable="{= (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeEditData} === true)}"
+																     selectedKey="{AlertDetail>/Qmgrp}" items="{GF>/}" change="onChangeFailGroup">
+																	<core:Item key="{GF>EXT_CODE}" text="{GF>EXT_CODE} -- {GF>DESCRIPTION}"/>
+																	<m:layoutData>
+																		<layout:GridData span="XL6 L6 M6 S6"></layout:GridData>
+																	</m:layoutData>
+																</m:Select>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement>
+															<form:fields>
+																<m:Label text="{i18n>lblFailureType}: " required="true" textAlign = "Right" class = "sapUiSmallMarginTop">
+																	<m:layoutData>
+																		<layout:GridData span="XL4 L4 M4 S4"></layout:GridData>
+																	</m:layoutData>
+																</m:Label>
+																<m:Select id="idFailureType"  forceSelection="false" editable="{= (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeEditData} === true)}" icon="sap-icon://filter"
+																	autoAdjustWidth="true" selectedKey="{AlertDetail>/Qmcod}" items="{TF>/}">
+																	<core:Item key="{TF>EXT_CODE}" text="{TF>EXT_CODE} -- {TF>DESCRIPTION}"/>
+																	<m:layoutData>
+																		<layout:GridData span="XL6 L6 M6 S6"></layout:GridData>
+																	</m:layoutData>
+																</m:Select>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblJob}">
+															<form:fields>
+																<m:ComboBox id="idPickListJob" selectedKey="{AlertDetail>/Gewrk}" 
+																	editable="{= (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeWorkspace} === true)}" 
+																	items="{Workcenter>/}" forceSelection="false">
+																	<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+																</m:ComboBox>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblPriority}">
+															<form:fields>
+																<!--<m:Input value="{AlertDetail>/Priokx}" editable="{= RegExp('SP|SM', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeWorkspace} === true)}"/>-->
+																<m:Select id="slPriority"  forceSelection="false" editable="{= RegExp('SP|TP', 'g').test(${CurrentUser>/jobfunction}) &amp;&amp; (${Mode>/modeAlertData} !== &apos;display&apos;) &amp;&amp; (${Mode>/modeEditData} === true) }"
+																	autoAdjustWidth="true" selectedKey="{AlertDetail>/Priok}" items="{PA>/}">
+																	<core:Item key="{PA>EXT_CODE}" text="{PA>EXT_CODE} - {PA>DESCRIPTION}"/>
+																	<m:layoutData>
+																		<layout:GridData span="XL6 L6 M6 S6"></layout:GridData>
+																	</m:layoutData>
+																</m:Select>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblStop}">
+															<form:fields>
+																<m:Switch id="idSwitchStop" state="{AlertDetail>/Msaus}" class="cfg_redSwitch" enabled="false"/>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+											</form:formContainers>
+										</form:Form>
+										<form:Form editable="true">
+											<form:layout>
+												<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="2" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+													emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+											</form:layout>
+										</form:Form>
+										<m:UploadCollection id="idUploadCreationAlert" uploadButtonInvisible="{= (${Mode>/modeAlertData} === &apos;display&apos;)}"
+											uploadEnabled="{=${Mode>/modeAlertData} === &apos;display&apos;}" 
+											maximumFilenameLength="55000" maximumFileSize="1000" multiple="false" sameFilenameAllowed="true" instantUpload="false"
+											noDataDescription="{i18n>uploadNoData}" mode="SingleSelect" selectionChange="onSelectionDocument" class="cfg_uploader"
+											fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv" items="{path:'AlertDetail>/AvisosToDatosAnexo/results/', templateShareable: true}">
+											<m:items>
+												<m:UploadCollectionItem documentId="{AlertDetail>Objno}" fileName="{AlertDetail>Objdes}.{AlertDetail>FileExt}"
+													mimeType="{AlertDetail>FileExt}" visibleDelete="false" visibleEdit="false" deletePress="deleteAttachment">
+													<m:attributes>
+														<m:ObjectAttribute title="{i18n>lblAtachCreaDate}" text="{path:'AlertDetail>Crdat', formatter:'.formatter.dateSAPtoString'}" active="true"/>
+														<m:ObjectAttribute title="{i18n>lblAtachCreaTime}" text="{path:'AlertDetail>Crtim', formatter:'.formatter.timeSAPtoString'}" active="true"/>
+													</m:attributes>
+												</m:UploadCollectionItem>
+											</m:items>
+										</m:UploadCollection>
+									</m:VBox>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idFailureData" title="{i18n>tabFailureDetail}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<m:VBox id="idStopVBox"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idStopTimes" title="{i18n>tabStopTime}" visible="{= ${AlertDetail>/Qmart} === 'R1' ? true : false}">
+						<subSections>
+							<ObjectPageSubSection id="idStopTimes1">
+								<blocks>
+									<m:VBox>
+										<form:Form editable="true">
+											<form:layout>
+												<form:ResponsiveGridLayout labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3"
+													emptySpanL="3" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+											</form:layout>
+											<form:formContainers>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>lblStartDate}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Ausvn', formatter:'.formatter.dateSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblEndDate}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Ausbs', formatter:'.formatter.dateSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblDuration}">
+															<form:fields>
+																<m:Input value="{AlertDetail>/Eauszt}" editable="false" />
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+												<form:FormContainer>
+													<form:formElements>
+														<form:FormElement label="{i18n>lblStartHour}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Auztv', formatter:'.formatter.timeSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>lblEndHour}">
+															<form:fields>
+																<m:Input value="{path:'AlertDetail>/Auztb', formatter:'.formatter.timeSAPtoString'}" editable="false" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+														<form:FormElement label="{i18n>tblColDurationUnit}">
+															<form:fields>
+																<m:Input value="H" editable="false"
+																	liveChange="validateField" maxLength="40"/>
+															</form:fields>
+														</form:FormElement>
+													</form:formElements>
+												</form:FormContainer>
+											</form:formContainers>
+										</form:Form>
+									</m:VBox>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection id="idBreakdown" title="{i18n>completeForm}" visible="{visbleModelPhen>/mode}">
+						<subSections>
+							<ObjectPageSubSection id="idBreakdown1">
+								<blocks>
+									<m:VBox>
+										
+										<form:Form editable="true">
+												<form:layout>
+													<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+													emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+												</form:layout>
+												<form:formContainers>
+													<form:FormContainer>
+														<form:formElements>
+															<form:FormElement label="{i18n>newStandarsBreakdownMA}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/IMPLEMENTS_MA_CILA} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>newStandarsBreakdownPM}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/IMPLEMENTS_PM} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>visualAidsBreakdown}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/IMPLEMENTS_VISUAL_AIDS} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>whatPurpose}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/PHENOM_WHAT}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>howMethod}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/PHENOM_WHO}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>whenEvent}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/PHENOM_WHEN}" editable="false" />
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>whichTrend}">
+																<form:fields>
+																		<m:Input value="{breakdownModel>/PHENOM_WHICH}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+														</form:formElements>
+													</form:FormContainer>
+													<form:FormContainer>
+														<form:formElements>
+															<form:FormElement label="{i18n>visualPokaYokeBreakdown}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/IMPLEMENTS_POKA_YOKE} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>OPLsBreakdown}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/OPLS_TRAINING} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>otherBreakdown}">
+																<form:fields>
+																		<m:CheckBox editable="false" class="" selected="{= ${breakdownModel>/OTHER} === 'X' ? true : false}"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>wherePlace}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/PHENOM_WHERE}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>whoPerson}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/PHENOM_WHO}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>responsibleBreakdown}">
+																<form:fields>
+																	<m:Input value="{breakdownModel>/RESPONSIBLE}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+															<form:FormElement label="{i18n>lblDate}">
+																<form:fields>
+																		<m:Input value="{path:'breakdownModel>/PLANNED_DATE', formatter:'.formatter.dateSAPtoString'}" editable="false" maxLength="40"/>
+																</form:fields>
+															</form:FormElement>
+														</form:formElements>
+													</form:FormContainer>
+												</form:formContainers>
+											</form:Form>
+											<!--<m:Text text="{i18n>lblDescription}:" class="sapUiLargeMarginBegin"/>-->
+											<!--<m:TextArea value="{breakdownModel>/PHENOM_DESCRIP}" class="sapUiLargeMarginBegin" growing="true" growingMaxLines="7" width="90%" editable="false"/>-->
+											<m:Text text="{i18n>lblComments}:" class="sapUiLargeMarginBegin"/>
+											<m:TextArea value="{breakdownModel>/COMMENT}" class="sapUiLargeMarginBegin" growing="true" growingMaxLines="7" width="90%" editable="false"/>
+										</m:VBox>	
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+				</sections>
+			</ObjectPageLayout>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:content>
+					<m:Button id="btnCreateOrder" text="{i18n>btnCreateOrder}" press="createOrder" type="Accept" visible="{Mode>/modeCreateOrder}" class="cpg_btnPress"/>
+					<m:ToolbarSpacer/>
+					<m:Button id="btnNotifOK" text="{i18n>btnNotifOK}" press="notifyOK" visible="{Mode>/modeNotifOK}" class="cpg_btnPress"/>
+					<m:Button id="btnNotifEnd" text="{i18n>btnNotifEnd}" press="notifyStop"  visible="{Mode>/modeNotifStop}" class="cpg_btnPress"/>
+					<m:Button id="btnApprove" text="{i18n>btnApprove}" type="Accept" press="approveAlert" visible="{Mode>/modeApprove}" class="cpg_btnPress"/>
+					<m:Button id="btnReject" text="{i18n>btnReject}" type="Reject" press="rejectAlert" visible="{Mode>/modeCancel}" class="cpg_btnPress"/>
+				</m:content>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.OrderCreationDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.alertFragments.NotifStop" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.colorCards.CancelTPMDialog" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

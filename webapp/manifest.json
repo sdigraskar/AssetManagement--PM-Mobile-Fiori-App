@@ -1,0 +1,450 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "CFG.AssetsManagement",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "servicecatalog.connectivityComponentForManifest",
+            "version": "0.0.0",
+            "toolsId": "3a01a51a-4d15-4c4b-85d2-f42923c5e2d8"
+        },
+        "dataSources": {
+            "HANA_Assets_Management": {
+            "uri": "odata/v2/CatalogService",
+            "type": "OData",
+            "settings": {
+                "odataVersion": "2.0",
+                "localUri": "localService/metadata.xml",
+                "annotations": []
+                }
+            },
+            "ZPM_EAM_OD001_EVE_SRV": {
+                "uri": "/sap/opu/odata/sap/ZPM_EAM_OD001_EVE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "rootView": {
+            "viewName": "CFG.AssetsManagement.view.Login",
+            "type": "XML",
+            "async": true,
+            "id": "Login"
+        },
+        "dependencies": {
+            "minUI5Version": "1.65.6",
+            "libs": {
+                "sap.ui.layout": {},
+                "sap.ui.core": {},
+                "sap.m": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "CFG.AssetsManagement.i18n.i18n"
+                }
+            },
+            "SAP_Assets_Management": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "TwoWay",
+                    "defaultCountMode": "RequestManagement"
+                },
+                "dataSource": "ZPM_EAM_OD001_EVE_SRV",
+                "preload": true
+            },
+            "Offline": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {
+                    "defaultBindingMode": "TwoWay"
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ],
+            "js": [
+                {
+                    "uri": "utils/quagga.js"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "CFG.AssetsManagement.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "Login",
+                    "pattern": "Login",
+                    "target": [
+                        "login"
+                    ]
+                },
+                {
+                    "name": "LaunchPad",
+                    "pattern": "LaunchPad",
+                    "target": [
+                        "launchpad"
+                    ]
+                },
+                {
+                    "name": "UserManagement",
+                    "pattern": "UserManagement",
+                    "target": [
+                        "usermanagement"
+                    ]
+                },
+                {
+                    "name": "GraphicOrderManagement",
+                    "pattern": "GraphicOrderManagement",
+                    "target": [
+                        "graphicordermanagement"
+                    ]
+                },
+                {
+                    "name": "AlertManagement",
+                    "pattern": "AlertManagement",
+                    "target": [
+                        "alertmanagement"
+                    ]
+                },
+                {
+                    "name": "AlertDetail",
+                    "pattern": "AlertDetail/{ALERTID}",
+                    "target": [
+                        "alertdetail"
+                    ]
+                },
+                {
+                    "name": "AlertCreation",
+                    "pattern": "AlertCreation/{DOCMEASURE}",
+                    "target": [
+                        "alertcreation"
+                    ]
+                },
+                {
+                    "name": "OrderManagement",
+                    "pattern": "OrderManagement",
+                    "target": [
+                        "ordermanagement"
+                    ]
+                },
+                {
+                    "name": "OrderDetail",
+                    "pattern": "OrderDetail/{ORDERID}",
+                    "target": [
+                        "orderdetail"
+                    ]
+                },
+                {
+                    "name": "OrderCreation",
+                    "pattern": "OrderCreation",
+                    "target": [
+                        "ordercreation"
+                    ]
+                },
+                {
+                    "name": "Camera",
+                    "pattern": "Camera",
+                    "target": [
+                        "camera"
+                    ]
+                },
+                {
+                    "name": "WarehouseMenu",
+                    "pattern": "WarehouseMenu",
+                    "target": [
+                        "warehouseMenu"
+                    ]
+                },
+                {
+                    "name": "OrderRequestManagement",
+                    "pattern": "OrderRequestManagement",
+                    "target": [
+                        "orderRequestManagement"
+                    ]
+                },
+                {
+                    "name": "OrderRequestDetail",
+                    "pattern": "OrderRequestDetail/{ORDERREQUESTID}",
+                    "target": [
+                        "orderRequestDetail"
+                    ]
+                },
+                {
+                    "name": "WarehouseCount",
+                    "pattern": "WarehouseCount",
+                    "target": [
+                        "warehouseCount"
+                    ]
+                },
+                {
+                    "name": "MovementGoods",
+                    "pattern": "MovementGoods",
+                    "target": [
+                        "movementGoods"
+                    ]
+                },
+                {
+                    "name": "InventoryCount",
+                    "pattern": "InventoryCount",
+                    "target": [
+                        "inventoryCount"
+                    ]
+                },
+                {
+                    "name": "InventoryCreation",
+                    "pattern": "InventoryCreation",
+                    "target": [
+                        "inventoryCreation"
+                    ]
+                },
+                {
+                    "name": "InventoryDetail",
+                    "pattern": "InventoryDetail/{INVENTORYID}",
+                    "target": [
+                        "inventoryDetail"
+                    ]
+                },
+                {
+                    "name": "StockReport",
+                    "pattern": "StockReport",
+                    "target": [
+                        "stockReport"
+                    ]
+                },
+                {
+                    "name": "CardManager",
+                    "pattern": "CardManager",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "CardManager"
+                    ]
+                },
+                {
+                    "name": "Card",
+                    "pattern": "Card/{COLOR}/{MODE}/{ID}",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "Card"
+                    ]
+                },
+                {
+                    "name": "OfflineLog",
+                    "pattern": "OfflineLog",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "OfflineLog"
+                    ]
+                }
+            ],
+            "targets": {
+                "login": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewName": "Login"
+                },
+                "launchpad": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "launchpad",
+                    "viewName": "LaunchPad"
+                },
+                "usermanagement": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "usermanagement",
+                    "viewName": "UserManagement"
+                },
+                "graphicordermanagement": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "graphicordermanagement",
+                    "viewName": "GraphicOrderManagement"
+                },
+                "alertmanagement": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "alertmanagement",
+                    "viewName": "AlertManagement"
+                },
+                "alertdetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "alertdetail",
+                    "viewName": "AlertDetail"
+                },
+                "alertcreation": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "alertcreation",
+                    "viewName": "AlertCreation"
+                },
+                "ordermanagement": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "ordermanagement",
+                    "viewName": "OrderManagement"
+                },
+                "orderdetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "orderdetail",
+                    "viewName": "OrderDetail"
+                },
+                "ordercreation": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "ordercreation",
+                    "viewName": "OrderCreation"
+                },
+                "camera": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "camera",
+                    "viewName": "Camera"
+                },
+                "warehouseMenu": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "warehouseMenu",
+                    "viewName": "WarehouseMenu"
+                },
+                "orderRequestManagement": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "orderRequestManagement",
+                    "viewName": "OrderRequestManagement"
+                },
+                "orderRequestDetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "orderRequestDetail",
+                    "viewName": "OrderRequestDetail"
+                },
+                "warehouseCount": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "warehouseCount",
+                    "viewName": "WarehouseCount"
+                },
+                "movementGoods": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "movementGoods",
+                    "viewName": "MovementGoods"
+                },
+                "inventoryCount": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "inventoryCount",
+                    "viewName": "InventoryCount"
+                },
+                "inventoryCreation": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "inventoryCreation",
+                    "viewName": "InventoryCreation"
+                },
+                "inventoryDetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "inventoryDetail",
+                    "viewName": "InventoryDetail"
+                },
+                "stockReport": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "stockReport",
+                    "viewName": "StockReport"
+                },
+                "Card": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewName": "Card"
+                },
+                "CardManager": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewName": "CardManager"
+                },
+                "OfflineLog": {
+                    "viewType": "XML",
+                    "viewName": "OfflineLog"
+                }
+            }
+        }
+    },
+    "sap.platform.hcp": {
+        "uri": "webapp",
+        "_version": "1.1.0"
+    }
+}

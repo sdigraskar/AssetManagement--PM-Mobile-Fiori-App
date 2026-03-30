@@ -1,0 +1,246 @@
+<core:FragmentDefinition height="100%" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns="sap.m"  xmlns:table="sap.ui.table"
+ xmlns:u="sap.ui.unified" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Page id="wizardReviewPage" >
+		<customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</customHeader>
+		<content>
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout" class="cfg_reviewPage"
+				labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+				columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlMovIdentification}" />
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editOrderStep="0" class="cpg_btnTable cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>lblTypeAction}"/>
+					<Text  text="{NewMovement>/typeActionDesc}"/>
+					<Label text="{i18n>lblMoveClass}"/>
+					<Text  text="{NewMovement>/moveClassDesc}"/>
+					<Label id="idHeaderOrderDocelementLabelR" text="{i18n>lblNumOrder}" visible="false"/>
+					<Text  id="idHeaderOrderDocelementTextR" text="{NewMovement>/numOrder}"  visible="false"/>
+					<Label id="idHeaderLblDocMatLabelR" text="{i18n>lblDocMat}"/>
+					<Text  id="idHeaderLblDocMatTextR" text="{NewMovement>/docMat}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblDocMat'}"/>
+					<Label text="{i18n>lblCeCo}"/>
+					<Text  text="{NewMovement>/ceco}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showCeCoMovement'}"/>
+					<Label id="idHeaderWorkOrderDocelementLabelR" text="{i18n>lblWorkOrder}"  visible="false"/>
+					<Text  id="idHeaderWorkOrderDocelementTextR" text="{CheckedData>/Mblnr}" visible="false"/>
+					
+				</form:content>
+			</form:SimpleForm>
+
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout" class="cfg_reviewPage"
+				labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" emptySpanL="2" emptySpanM="2" emptySpanS="2"
+				columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlMoveInformation}" />
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editOrderStep="1" class="cpg_btnTable cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>lblReasonForCancellation}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showComboReasonForCancel'}"/>
+					<Text text="{NewMovement>/reasonForCancellationDesc}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showComboReasonForCancel'}"/>
+					<Label text="{i18n>lblNumOrder}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblRequestNum'}"/>
+					<Text text="{NewMovement>/numOrder}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblRequestNum'}"/>
+					<Label text="{i18n>lblDocMat}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblDocMat'}"/>
+					<Text text="{NewMovement>/docMat}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblDocMat'}"/>
+					<Label text="{i18n>lblSupplier}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblSupplier'}"/>
+					<Text text= "{= ${NewMovement>/PClMov} === '101' ? ${CheckedData>/Lifnr} + '-' + ${CheckedData>/Name1} : ${CheckedData>/DocMaterialToPosicion/results/0/Lifnr} + '-' + ${CheckedData>/DocMaterialToPosicion/results/0/Name1P}}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblSupplier'}"/>
+					<!-- visible="{= ${AlertDetail>/Qmart} === 'R1' ? true : false}" --> 
+					<Label text="{i18n>lblDeliveryNote}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblNoteCard'}"/>
+					<Text  text="{NewMovement>/Lfsnr}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblNoteCard'}"/>
+					<Label text="{i18n>lblWaybill}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblNoteCard'}"/>
+					<Text text="{NewMovement>/Frbnr}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblNoteCard'}"/>
+					<Label text="{i18n>lblMaterialVoucher}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblMaterialVoucher'}"/>
+					<Text text="{NewMovement>/Xblnr}" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showLblMaterialVoucher'}"/>
+					<Label text="{i18n>formDescription}"/>
+					<Text text="{NewMovement>/Bktxt}"/>
+				</form:content>
+			</form:SimpleForm>
+			
+			<table:Table id="tbMovement" selectionMode="None" rows="{SelectedMovements>/}"  visibleRowCount="8" 
+				ariaLabelledBy="title" enableColumnReordering="false" class="cfg_reviewPage"> 
+				<table:columns>
+					<!--Fran columnas nuevas para numero de pedido-->
+					<table:Column id="mblnrRow2" width="30%" sortProperty="Mblnr" visible="false">
+						<Label text="{i18n>lblDocMat}" />
+						<table:template>
+							<Text text="{SelectedMovements>Mblnr}" class="cfg_opCode"/>
+						</table:template>
+					</table:Column>
+					
+					<!--Fran columnas nuevas para numero de pedido FIN-->
+					
+					
+					<table:Column width="10%" sortProperty="LineId" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLine'}"><!--visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLine'}"-->
+						<Label text="{i18n>tblLine}" />
+						<table:template>
+							<Text text="{SelectedMovements>LineId}" class="cfg_opCode"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Ebelp" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLineRequest'}"><!--visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLine'}"-->
+						<Label text="{i18n>tblLine}" />
+						<table:template>
+							<Text text="{SelectedMovements>Ebelp}" class="cfg_opCode"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Rspos" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLineOrder'}"><!--visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColLine'}"-->
+						<Label text="{i18n>tblLine}" />
+						<table:template>
+							<Text text="{SelectedMovements>Rspos}" class="cfg_opCode"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Matnr" >
+						<Label text="{i18n>tblColMaterial}" />
+						<table:template>
+							<ObjectIdentifier text="{SelectedMovements>Matnr}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="30%" sortProperty="Potx1">
+						<Label text="{i18n>lblRequestDesc}" />
+						<table:template>
+							<ObjectIdentifier text="{SelectedMovements>Potx1}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Matkl" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColArticleGroup'}">
+						<Label text="{i18n>articleGroup}" />
+						<table:template>
+							<Label text="{SelectedMovements>Matkl} - {SelectedMovements>Wgbez}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Idnlf" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColMakerMatNum'}">
+						<Label text="{i18n>lblMakerMatNum}" /><!--duda-->
+						<table:template>
+							<Label text="{SelectedMovements>Idnlf}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Menge" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColQuantityUnitMaterial'}">
+						<Label text="{i18n>tbtMaterialQuantity}" />
+						<table:template>
+							<Label text="{SelectedMovements>Menge}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Meins" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColQuantityUnitMaterial'}">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<Label text="{SelectedMovements>Meins}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Bdmng" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColRequestedAmountUnit'}">
+						<Label text="{i18n>tbtRequestedAmount}" />
+						<table:template>
+							<Label text="{SelectedMovements>Bdmng}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Meins" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColRequestedAmountUnit'}">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<Label text="{SelectedMovements>Meins}" />
+						</table:template>
+					</table:Column>
+					<table:Column id="lifnrRow2" width="40%" sortProperty="Lifnr"  visible="false">
+						<Label text="{i18n>lblSupplier}" />
+						<table:template>
+							<Text text="{CheckedData>/Lifnr}{SelectedMovements>Lifnr} - {CheckedData>/Name1P}{SelectedMovements>Name1P}" class="cfg_opCode"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Erfmg" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColEntryQuantityUnit'}">
+						<Label text="{= ${NewMovement>/PClMov} === '122' ? ${i18n>tblReturnDeliveryQuantity} : ${i18n>tbtEntryQuantity}} " />
+						<table:template>
+							<Input value="{SelectedMovements>Erfmg}" change="additionalInfoVerification" valueState="{SelectedMovements>entryState}" type="Number"
+								enabled="{path:'NewMovement>/PClMov', formatter:'.formatter.enabledColEntryQuantityUnit'}" valueStateText="{SelectedMovements>entryStateText}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Meins" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColEntryQuantityUnit'}">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<Label text="{SelectedMovements>Meins}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Erfmg" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColExitQuantityUnit'}">
+						<Label text="{i18n>tbtExitQuantity}" />
+						<table:template>
+							<Input value="{SelectedMovements>Erfmg}" change="additionalInfoVerification" valueState="{SelectedMovements>entryState}" type="Number"
+								valueStateText="{SelectedMovements>entryStateText}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="10%" sortProperty="Meins" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColExitQuantityUnit'}">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<Label text="{SelectedMovements>Meins}" />
+						</table:template>
+					</table:Column>
+					
+					<table:Column width="20%" sortProperty="Amountlc" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColEntryPrice'}">
+						<Label text="{i18n>tbtEntryPrice}" />
+						<table:template>
+							<Input value="{SelectedMovements>Amountlc}" type="Number" />
+						</table:template>
+					</table:Column>
+					
+					<table:Column width="20%" sortProperty="Aufnr" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColOrder'}">
+						<Label text="{i18n>tblColOrder}" />
+						<table:template>
+							<Label text="{SelectedMovements>Aufnr}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Kostl" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColCeco'}">
+						<Label text="{i18n>lblCeCo}" />
+						<table:template>
+							<Label text="{SelectedMovements>Kostl}" /> <!-- - {SelectedMovements>Ltext}-->
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Aufnr" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColWorkOrden'}">
+						<Label text="{i18n>lblWorkOrder}" /><!--duda -->
+						<table:template>
+							<Label text="{SelectedMovements>Aufnr}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Werks" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColCenterOrderRequest'}">
+						<Label text="{i18n>tblCenter}" />
+						<table:template>
+							<Label text="{SelectedMovements>Werks}" /> <!-- - {SelectedMovements>Name1}-->
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Werks" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColCenterDocMat'}">
+						<Label text="{i18n>tblCenter}" />
+						<table:template>
+							<Label text="{SelectedMovements>Werks}" /> <!-- - {SelectedMovements>Name1C}-->
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Lgort">
+						<Label text="{i18n>lblWarehouse}" />
+						<table:template>
+							<Label text="{SelectedMovements>Lgort}" /> <!-- - {SelectedMovements>Lgobe}-->
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Lgobe">
+						<Label text="{i18n>lblMatLocation}" />
+						<table:template>
+							<Label text="{SelectedMovements>Lgpbe}" />
+						</table:template>
+					</table:Column>
+					<table:Column width="20%" sortProperty="Dmbtr" visible="{path:'NewMovement>/PClMov', formatter:'.formatter.showColImport'}">
+						<Label text="{i18n>lblImport}" /><!--duda -->
+						<table:template>
+							<Label text="{SelectedMovements>Dmbtr}" />
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+		</content>
+		<footer>
+			<Bar>
+				<contentRight>
+					<Button text="{i18n>bntSend}" press="handleWizardSend" class="cpg_btnPress"/>
+					<Button text="{i18n>globalCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+				</contentRight>
+			</Bar>
+		</footer>
+	</Page>
+</core:FragmentDefinition>

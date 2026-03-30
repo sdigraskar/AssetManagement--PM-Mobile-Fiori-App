@@ -1,0 +1,207 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.StockReport" xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" height="100%" xmlns:core="sap.ui.core" core:require="{Util:'CFG/AssetsManagement/utils/Utils'}">
+	<m:Page enableScrolling="true" class="sapUiContentPadding"  >
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<!--<m:FlexBox fitContainer="true" height="100%">-->
+			<Table id="tblMaterial" selectionMode="None" rows="{Material>/}"  visibleRowCountMode="Auto"
+				ariaLabelledBy="title" enableColumnReordering="false" fixedColumnCount="4"> 
+				<extension>
+					<m:OverflowToolbar>
+						<m:Title id="tblStockReport" text="{i18n>tblStockReport}"/>
+						<m:ToolbarSeparator/>
+						<m:SearchField id="idSearchField" placeholder="{i18n>lblFilterSearch}" search="filterGlobally" width="15rem" liveChange="Util.materialZeroCheck"/>
+						<m:ToolbarSpacer/>
+						<!--m:Button icon="sap-icon://clear-filter" tooltip="{i18n>globalClearFilters}" press="clearAllFilters"  class="cpg_btnTable cpg_btnPress"/-->
+						<m:ToolbarSeparator/>
+						<m:Button icon="sap-icon://synchronize" tooltip="{i18n>globalSynchronize}" press="synchronize"  class="cpg_btnTable cpg_btnPress"/>
+						<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalExportSCV}" press="exportToCSV"  class="cpg_btnTable cpg_btnPress"/>
+					</m:OverflowToolbar>
+				</extension>
+				<columns>
+					<Column width="5rem" sortProperty="SWERK" >
+						<m:Label text="{i18n>tblCenter}" />
+						<template>
+							<m:Text text="{Material>SWERK}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="MATNR">
+						<m:Label text="{i18n>tblColMaterial}" />
+						<template>
+							<m:Link text="{Material>MATNR}" press="onOpenDetail"/>
+						</template>
+					</Column>
+					<Column width="10rem" sortProperty="MAKTX">
+						<m:Label text="{i18n>tblColMatDesc}" />
+						<template>
+							<m:Text text="{Material>MAKTX}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="8rem" sortProperty="LGORT">
+						<m:Label text="{i18n>tblWarehouse}" />
+						<template>
+							<m:Text text="{Material>LGORT}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="6rem" sortProperty="LGPBE" >
+						<m:Label text="{i18n>lblLocInWarehouse}" />
+						<template>
+							<m:Text text="{Material>LGPBE}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="10rem" sortProperty="MATKL" >
+						<m:Label text="{i18n>articleGroup}" />
+						<template>
+							<m:Text text="{Material>MATKL}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="LABST" >
+						<m:Label text="{i18n>tblColFreeLoc}" />
+						<template>
+							<m:Text text="{Material>LABST}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'LABST')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'LABST')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="MEINS" >
+						<m:Label text="{i18n>tblColUnit}" />
+						<template>
+							<m:Text text="{Material>MEINS}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="SALK3" >
+						<m:Label text="{i18n>tblColValue}" />
+						<template>
+							<m:Text text="{path:'Material>SALK3', formatter:'.formatter.formatNumberValue'}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'SALK3')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'SALK3')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="WAERS" >
+						<m:Label text="{i18n>lblCoin}" />
+						<template>
+							<m:Text text="{Material>WAERS}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="KZKRI" >
+						<m:Label text="{i18n>tblColCriticalPart}" />
+						<template>
+							<m:Text text="{Material>KZKRI}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="DISMM" >
+						<m:Label text="{i18n>tblColCaractPla}" />
+						<template>
+							<m:Text text="{Material>DISMM}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="MINBE" >
+						<m:Label text="{i18n>tblColPointOfOrder}" />
+						<template>
+							<m:Text text="{path:'Material>MINBE', formatter:'.formatter.formatNumberValue'}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'MINBE')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'MINBE')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="DISLS" >
+						<m:Label text="{i18n>tblColLotSizePlani}" />
+						<template>
+							<m:Text text="{Material>DISLS}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="BSTMI" >
+						<m:Label text="{i18n>tblColLotSizeMin}" />
+						<template>
+							<m:Text text="{path:'Material>BSTMI', formatter:'.formatter.formatNumberValue'}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'DSDMI')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'DSDMI')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="BSTMA" >
+						<m:Label text="{i18n>tblColLotSizeMax}" />
+						<template>
+							<m:Text text="{path:'Material>BSTMA', formatter:'.formatter.formatNumberValue'}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'DSTMA')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'DSTMA')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="BSTFE" >
+						<m:Label text="{i18n>tblColLotFixed}" />
+						<template>
+							<m:Text text="{path:'Material>BSTFE', formatter:'.formatter.formatNumberValue'}" wrapping="false" />
+						</template>
+						<menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC', 'BSTFE')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES', 'BSTFE')"/>
+								</u:items>	
+							</u:Menu>
+						</menu>
+					</Column>
+					<Column width="5rem" sortProperty="MABST" >
+						<m:Label text="{i18n>tblColStockMax}" />
+						<template>
+							<m:Text text="{Material>MABST}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="10rem" sortProperty="ZMANUFACTURER" >
+						<m:Label text="{i18n>tblMaker}" />
+						<template>
+							<m:Text text="{Material>ZMANUFACTURER}" wrapping="false" />
+						</template>
+					</Column>
+					<Column width="5rem" sortProperty="ZMANUF_REF" >
+						<m:Label text="{i18n>tblMakerRef}" />
+						<template>
+							<m:Text text="{Material>ZMANUF_REF}" wrapping="false" />
+						</template>
+					</Column>
+				</columns>
+			</Table>
+			<!--</m:FlexBox>-->
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:ToolbarSpacer/>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.stockReportFragments.StockDetailDialog" type="XML"/>
+		</m:dependents>
+	</m:Page>
+</mvc:View>

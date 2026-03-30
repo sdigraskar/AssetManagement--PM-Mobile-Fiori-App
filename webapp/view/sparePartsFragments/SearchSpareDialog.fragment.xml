@@ -1,0 +1,283 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"  xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:table="sap.ui.table" xmlns:u="sap.ui.unified" core:require="{Util:'CFG/AssetsManagement/utils/Utils'}">
+	<Dialog id="SearchSpareDialog" title="{i18n>titleSearchFilters}" class="cfg_searchMaterialDiallog">
+		<content>
+			<VBox id="idSearchMaterialButtons" class="cfg_searchMaterialButtons">
+				<Button text="{i18n>btnMaterialSearch}" icon="sap-icon://search" press="searchMaterial" class="cpg_btnPress"/>
+				<Button text="{i18n>btnMaterialCodeBar}" icon="sap-icon://bar-code" press="openReadBarCode" class="cpg_btnPress"/>
+				<Button id="btnNoRegistered" text="{i18n>btnMaterialNoRegis}" icon="sap-icon://cart" press="searchNoMaterial" visible="false" class="cpg_btnPress"/>
+			</VBox>
+			<Panel id="idFormSearchMaterial" headerText="{i18n>titleSearchFilters}" expandable="true" class="cfg_panelGraphFilters">
+				<form:Form editable="true" >
+					<form:layout>
+						<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+							emptySpanL="4" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement>
+									<form:fields>
+										<Label text="{i18n>lblWarehouse}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+											<layoutData>
+												<l:GridData span="L3 M3 S3" />
+											</layoutData>
+										</Label>
+										<MultiComboBox id="idWarehouse" items="{AL>/}" change="additionalInfoVerification" 
+											selectedKeys="{SearchMaterial>/LGORT/}">
+											<core:Item key="{AL>EXT_CODE}" text="{AL>EXT_CODE} - {AL>DESCRIPTION}"/>
+											<layoutData>
+												<l:GridData span="L5 M5 S5" />
+											</layoutData>
+										</MultiComboBox>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblSparePartCode}">
+									<form:fields>
+										<Input id="idSparePartCode" value="{SearchMaterial>/MATNR}" liveChange="Util.materialZeroCheck"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblSparePartDesc}">
+									<form:fields>
+										<Input id="idSparePartDesc" value="{SearchMaterial>/MAKTX}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>tblMaker}">
+									<form:fields>
+										<Input id="idMaker" value="{SearchMaterial>/ZMANUFACTURER}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>tblMakerRef}">
+									<form:fields>
+										<Input id="idMakerRef" value="{SearchMaterial>/ZMANUF_REF}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement label="{i18n>lblMatLocation}">
+									<form:fields>
+										<Input id="idLocationMaterial" value="{SearchMaterial>/LGPBE}"/>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement id="lblIdStock" label="{i18n>lblStock}">
+									<form:fields>
+										<CheckBox id="idStock" selected="{SearchMaterial>/STOCK}"/>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				<Toolbar class="toolbarWithoutBorderBottom">
+					<ToolbarSpacer/>
+					<Button id="idRemoveFilters" text="{i18n>btnRemoveFilters}" icon="sap-icon://clear-filter" press="clearAllDialogFilters" 
+						app:dialogName="SearchMaterialFilter" class="cpg_btnPress"/>
+					<Button id="idSearch" text="{i18n>btnSearch}" icon="sap-icon://search" press="searchMaterialHana" class="cpg_btnPress"/>
+				</Toolbar>
+				
+			</Panel>
+			
+			<form:Form id="idFormSearchNoMaterial" editable="true" visible="false">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>articleGroup}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Select id="idCreationMatkl" items="{GAR>/}" forceSelection="false" autoAdjustWidth="true" 
+										selectedKey="{NewMaterial>/Matkl}">
+										<core:Item key="{GAR>EXT_CODE}" text="{GAR>EXT_CODE} - {GAR>DESCRIPTION}"/>
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>lblSparePartDesc}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Input id="idCreationMaktxt" value="{NewMaterial>/Potx1}" maxLength="40">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Input>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>lblQuant}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Input id="idCreationBdmng" type="Number" value="{NewMaterial>/Bdmng}" liveChange="onChangeCantNewMat">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Input>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>tblColUnit}: " textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Select id="idCreationMeins" selectedKey="{NewMaterial>/Meins}">
+										<core:Item key="UN" text="UN - {i18n>txtUnits}" />
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement >
+								<form:fields>
+									<Label text="{i18n>lblPrice}: " textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Input id="idCreationGpreis" type="Number" value="{NewMaterial>/Gpreis}">
+										<layoutData>
+											<l:GridData span="XL4 L4 M4 S4"/>
+										</layoutData>
+									</Input>
+									<Input id="idCuky" value="€" editable="false">
+										<layoutData>
+											<l:GridData span="XL1 L1 M1 S2"/>
+										</layoutData>
+									</Input>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement>
+								<form:fields>
+									<Label text="{i18n>userGroup}: " required="true" textAlign="Right" class="sapUiSmallMarginTop">
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Label>
+									<Select id="idCreationEkgrp" selectedKey="{NewMaterial>/Ekgrp}" forceSelection="false" items="{UserGcom>/}">
+										<core:Item key="{UserGcom>key}" text="{UserGcom>key} - {UserGcom>text}" />
+										<layoutData>
+											<l:GridData span="L5 M5 S5" />
+										</layoutData>
+									</Select>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>ttlAttachments}" visible="false">
+								<form:fields>
+									<UploadCollection id="idUploadSparePartDialog"  maximumFilenameLength="55000"
+										maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false"
+										noDataDescription="{i18n>uploadNoData}" change="onChange"
+										fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed"
+										typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts">
+										<toolbar>
+											<OverflowToolbar >
+												<Title  />
+												<ToolbarSpacer />
+												<UploadCollectionToolbarPlaceholder/>
+											</OverflowToolbar>
+										</toolbar>
+									</UploadCollection>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+			<table:Table id="idSparePartsSearch" selectionMode="Multi" rows="{SparePartsSearch>/}"  visibleRowCount="10"  
+				rowSelectionChange="onSparePartsReplacement" ariaLabelledBy="title" enableColumnReordering="false" 
+				class="cfg_SelecTable" visible="false"> 
+				<table:columns>
+					<table:Column width="8%" sortProperty="MATNR">
+						<Label text="{i18n>tblColMaterial}" />
+						<table:template>
+							<Link text="{SparePartsSearch>MATNR}" press="onOpenMaterialDetail"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="21%" sortProperty="MAKTX">
+						<Label text="{i18n>tblColDesc}" />
+						<table:template>
+							<Text text="{SparePartsSearch>MAKTX}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="8%" sortProperty="LGORT">
+						<Label text="{i18n>tblColWarehouse}" />
+						<table:template>
+							<Text text="{SparePartsSearch>LGORT}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="LGPBE">
+						<Label text="{i18n>lblMatLocation}" />
+						<table:template>
+							<ObjectIdentifier text="{SparePartsSearch>LGPBE}"  />
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="ZMANUFACTURER">
+						<Label text="{i18n>tblMaker}" />
+						<table:template>
+							<Label text="{SpareParts>ZMANUFACTURER}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="15%" sortProperty="ZMANUF_REF">
+						<Label text="{i18n>tblMakerRef}" />
+						<table:template>
+							<Label text="{SparePartsSearch>ZMANUF_REF}"/>
+						</table:template>
+					</table:Column>
+					<table:Column width="8%" id="colQuantityAvailable">
+						<Label text="{i18n>tblColQuantityAvailable}" />
+						<table:template>
+							<ObjectIdentifier text="{parts:[{path:'SparePartsSearch>LABST'},{path:'SparePartsSearch>MEINS'}], formatter:'.formatter.formatCantValue'}" class="cfg_notBold"/>
+						</table:template>
+						<table:menu>
+							<u:Menu>
+								<u:items>
+									<u:MenuItem icon="sap-icon://sort-ascending" text="{i18n>sortAscending}" select=".onSortQuant('ASC')"/>
+									<u:MenuItem icon="sap-icon://sort-descending" text="{i18n>sortDescending}" select=".onSortQuant('DES')"/>
+								</u:items>	
+							</u:Menu>
+						</table:menu>
+					</table:Column>
+					<table:Column width="5%" sortProperty="MEINS">
+						<Label text="{i18n>tblColUnit}" />
+						<table:template>
+							<ObjectIdentifier text="{SparePartsSearch>MEINS}" class="cfg_notBold"/>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+			<UploadCollection id="idUploadCreateReqOrd" maximumFilenameLength="55000" maximumFileSize="1000" multiple="true" sameFilenameAllowed="true"
+				instantUpload="false" noDataDescription="{i18n>uploadNoData}" class="cfg_uploader" fileType="jpg,png,xls,doc,txt,ppt,docx,xls,pdf,csv" visible="false"/>
+		</content>
+		<buttons>
+			<!--Button id="idRemoveFilters" text="{i18n>btnRemoveFilters}" icon="sap-icon://clear-filter" press="clearAllDialogFilters" 
+				app:dialogName="SearchMaterialFilter" visible="false"/>
+			<Button id="idSearch" text="{i18n>btnSearch}" icon="sap-icon://search" press="searchMaterialSAP" visible="false"/-->
+			<Button id="idApplyDialog" text="{i18n>btnApply}" press="handleRequestSearch" app:title="{i18n>tltRequest}" app:label="{i18n>lblQuantityToRequest}"
+				visible="{= RegExp('btnApply', 'g').test(${Mode>/modeReplacementButtons}) }" class="cpg_btnPress"/>
+			<Button id="idBookDialog" text="{i18n>btnBook}" press="handleReserveSearch" app:title="{i18n>tltReserve}" app:label="{i18n>lblQuantityToReserve}" 
+				visible="{= RegExp('btnBook', 'g').test(${Mode>/modeReplacementButtons}) }" class="cpg_btnPress"/>
+			<Button id="idConsumeDialog" text="{i18n>btnConsume}"  class="cpg_btnPress" press="handleCosumSearch" app:title="{i18n>tltConsume}" app:label="{i18n>lblQuantityToConsume}"
+				visible="{= RegExp('btnConsume', 'g').test(${Mode>/modeReplacementButtons}) }"/>
+			<Button id="idAcceptDialog" text="{i18n>btnAccept}" class="cpg_btnPress" press="handleNewMaterial"
+				visible="{= RegExp('btnNewMaterial', 'g').test(${Mode>/modeReplacementButtons})}"/>
+			<Button id="idScanDialog" text="{i18n>btnMaterialCodeBar}" icon="sap-icon://bar-code" class="cpg_btnPress" press="openReadBarCode"
+				visible="{= RegExp('btnScanMaterial', 'g').test(${Mode>/modeReplacementButtons})}"/>
+			<Button id="idCancel" text="{i18n>btnCancel}" icon="sap-icon://undo" press="closeSearchMaterialForm" visible="false" class="cpg_btnPress"/>
+			<Button id="idClose" text="{i18n>btnClose}" icon="sap-icon://decline" press="closeMaterialDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

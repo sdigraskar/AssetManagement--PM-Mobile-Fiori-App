@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="FavoriteSearchList"
+		title="{i18n>selectFavoriteSearchDialogTitle}"
+		search=".onSearch"
+		confirm=".onFavoriteSearchClose"
+		cancel=".onFavoriteSearchClose"
+		contentHeight="24rem"
+		contentWidth="30rem"
+		class="selectWorkcenterDialogFilter"
+		items="{FavoriteSearch>/}">
+		<StandardListItem
+			title="{FavoriteSearch>FILTERNAME}"
+			type="Active" />
+	</SelectDialog>
+</core:FragmentDefinition>

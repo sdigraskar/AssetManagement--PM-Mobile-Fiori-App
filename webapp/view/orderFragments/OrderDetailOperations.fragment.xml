@@ -1,0 +1,40 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:m="sap.m" xmlns:core="sap.ui.core">
+	<Table id="tbOperations" selectionMode="Multi" rows="{OrderDetail>/OrdenToOperacion/results/}"  visibleRowCount="15" rowSelectionChange="onOperationSelectionChange"
+		ariaLabelledBy="title" enableColumnReordering="false" class="cfg_OperationTable"> 
+		<rowSettingsTemplate>
+			<RowSettings highlight="{OrderDetail>Status}" />
+		</rowSettingsTemplate>
+		<columns>
+			<Column width="15%" sortProperty="operationCode">
+				<m:Label text="{i18n>tblColOperation}" />
+				<template>
+					<m:Text text="{OrderDetail>Vornr}" class="cfg_opCode">
+						<m:customData>
+							<!--<core:CustomData key="typeOrder" value="{ parts: [{path:'Operations>job'}, {path:'Operations>notified'}], formatter: '.formatter.formatOrderStatusRow' }" writeToDom="true"></core:CustomData>-->
+							<core:CustomData key="typeOrder" value="{OrderDetail>Status}" writeToDom="true" ></core:CustomData>
+						</m:customData>
+					</m:Text>
+				</template>
+			</Column>
+			<Column width="35%" sortProperty="description" >
+				<m:Label text="{i18n>tblColDesc}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Ltxa1}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="30%" sortProperty="job">
+				<m:Label text="{i18n>tblColJob}" />
+				<template>
+					<m:ObjectIdentifier title="{OrderDetail>Arbid}" text="{OrderDetail>CrKtext}" class="cfg_notBold"/>
+				</template>
+			</Column>
+			<Column width="20%" sortProperty="status">
+				<m:Label text="{i18n>tblColUserStatus}" />
+				<template>
+					<m:Label text="{ path: 'OrderDetail>StatSistTxt04'}" />
+				</template>
+			</Column>
+		</columns>
+	</Table>
+</core:FragmentDefinition>

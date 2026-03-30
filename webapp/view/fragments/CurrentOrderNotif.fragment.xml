@@ -1,0 +1,45 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>showUserNotif}" class="cfg_selectDialog" id="CurrentOrderNotif">
+		<content>
+		
+		<Table items="{MyGroupNotif>/}">
+		<columns>
+			<Column>
+				<Text text="{i18n>lblOrderNumber}"/>
+			</Column>
+			<Column>
+				<Text text="{i18n>tblColOperation}" />
+			</Column>
+			<Column>
+				<Text text="{i18n>tblColDesc}" />
+			</Column>
+			<Column width="35%">
+				<Text text="{i18n>lblJob}"/>
+			</Column>
+			<Column>
+				<Text text="{i18n>tblColStartDate}"/>
+			</Column>
+			<Column>
+				<Text text="{i18n>shiftWork}"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem>
+				<cells>
+					<Link text="{MyGroupNotif>AUFNR}" press="onNavToDetail"></Link>
+					<Text text="{MyGroupNotif>VORNR}" />
+					<Text text="{MyGroupNotif>OP_DESCRIPTION}" />
+					<Text text="{MyGroupNotif>ARBID} - {MyGroupNotif>ARBID_DESC}" />
+					<Text text="{MyGroupNotif>START_DATE}" />
+					<Text text="{MyGroupNotif>WORK_SHIFT}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+		
+		</content>
+		<endButton>
+			<Button text="{i18n>btnClose}" press="handleCloseDialogButton" class="cpg_btnPress"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

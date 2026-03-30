@@ -1,0 +1,110 @@
+<mvc:View height="100%" controllerName="CFG.AssetsManagement.controller.OrderRequestCreation" xmlns:form="sap.ui.layout.form"
+		xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout">
+		<NavContainer id="wizardNavContainer">
+			<pages>
+				<Page id="wizardContentPage" showHeader="true">
+					<customHeader>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+					</customHeader>
+					<content>
+						<Wizard id="CreateOrderRequestWizard" class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+								complete="wizardCompletedHandler">
+							<WizardStep id="OrderRequestTypeStep" title="{i18n>ttlIdentification}" validated="false" activate="additionalInfoValidation">
+								<form:Form editable="true">
+									<form:layout>
+										<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+											emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+									</form:layout>
+									<form:formContainers>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement label="{i18n>tblColCreationDate}">
+													<form:fields>
+														<DatePicker id="idCreationDate" change="additionalInfoValidation" displayFormat="dd/MM/yyyy"/>
+													</form:fields>
+												</form:FormElement>
+												<form:FormElement label="{i18n>tblCenter}">
+													<form:fields>
+														<ComboBox id="idCenters" items="{Centers>/}" selectionChange="additionalInfoValidation"
+															selectedKey="{NewOrderRequest>/center}">
+															<core:Item key="{Centers>EQUNR}" text="{Centers>EQUNR} -- {Centers>SHTXT}"/>
+														</ComboBox>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement label="{i18n>tblWarehouse}">
+													<form:fields>
+														<ComboBox id="idWarehouses" items="{Warehouses>/}" selectionChange="additionalInfoValidation"
+															selectedKey="{NewOrderRequest>/warehouse}">
+															<core:Item key="{Warehouses>EQUNR}" text="{Warehouses>EQUNR} -- {Warehouses>SHTXT}"/>
+														</ComboBox>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+									</form:formContainers>
+								</form:Form>
+							</WizardStep>
+							<WizardStep id="OrderRequestInfoStep" validated="false" title="{i18n>ttlInformation}" activate="additionalInfoVerification">
+								<form:Form editable="true">
+									<form:layout>
+										<form:ResponsiveGridLayout labelSpanXL="2" labelSpanL="2" labelSpanM="2" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1"
+											emptySpanL="1" emptySpanM="0" emptySpanS="0"  singleContainerFullSize="true"/>
+									</form:layout>
+									<form:formContainers>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement label="{i18n>txtWholeWarehouse}">
+													<form:fields>
+														<CheckBox id="idWholeWarehouse" select="additionalInfoVerification"/>
+													</form:fields>
+												</form:FormElement>
+												<form:FormElement label="{i18n>txtWholeLocation}">
+													<form:fields>
+														<CheckBox id="idWholeLoc" select="additionalInfoVerification"/>
+													</form:fields>
+												</form:FormElement>
+												<form:FormElement label="{i18n>txtSelection}">
+													<form:fields>
+														<CheckBox id="idSelection" select="additionalInfoVerification"/>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+										<form:FormContainer>
+											<form:formElements>
+												<form:FormElement label="{i18n>txtWholeWarehouse}">
+													<form:fields>
+														<ComboBox id="idMaterials" items="{Warehouses>/}" selectionChange="additionalInfoVerification"
+															selectedKey="{NewOrderRequest>/warehouse}">
+															<core:Item key="{Warehouses>EQUNR}" text="{Warehouses>EQUNR} -- {Warehouses>SHTXT}"/>
+														</ComboBox>
+													</form:fields>
+												</form:FormElement>
+											</form:formElements>
+										</form:FormContainer>
+									</form:formContainers>
+								</form:Form>
+							</WizardStep>
+							<WizardStep id="OrderRequestAttachmentStep" validated="true" title="{i18n>ttlAttachments}" activate="additionalInfoVerification">
+								<Text text="Revise los datos antes de continuar"/>
+							</WizardStep>
+						</Wizard>
+					</content>
+					<dependents>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+						<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+					</dependents>
+					<footer>
+						<OverflowToolbar>
+							<ToolbarSpacer/>
+							<Button text="{i18n>btnCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+						</OverflowToolbar>
+					</footer>
+				</Page>
+			</pages>
+		</NavContainer>
+</mvc:View>

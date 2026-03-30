@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout">
+	<Dialog id="NotificationText" title="{i18n>tblColNofitText}">
+		<content>
+			<form:Form editable="true" width="500px">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement>
+								<form:fields>
+									<TextArea id="idTextNotif" editable="false" growing="true" growingMaxLines="7"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleCloseNotiText" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

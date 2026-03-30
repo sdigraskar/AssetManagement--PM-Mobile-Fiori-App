@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>btnCountDifferencies}" class="sapUiContentPadding" id="CountInventoryDialog">
+		<content>
+			<VBox>
+				<Text text="{countDialogData>/count}"></Text>
+				<Text text="{countDialogData>/total}" class="cfg_TotalCountText"></Text>
+				<Text text="{i18n>msgSaveInventoryDetail}"></Text>
+			</VBox>
+		</content>
+		
+		<buttons>
+			<Button text= "{i18n>formSwitchYes}" type="Accept" class="BigButton cpg_btnPress" press="onAcceptCountDialog"></Button>
+			<Button text= "{i18n>formSwitchNo}" type="Reject" class="BigButton cpg_btnPress" press="onCloseCountDialog"></Button>
+			<Button text= "{i18n>globalExportSCV}" class="BigButton cpg_btnPress" press="onExportCountdialog"></Button>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

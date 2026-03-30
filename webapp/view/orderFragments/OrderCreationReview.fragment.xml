@@ -1,0 +1,120 @@
+<core:FragmentDefinition height="100%" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns="sap.m" 
+ xmlns:u="sap.ui.unified" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Page id="wizardReviewPageOrder" >
+		<customHeader>
+			<!--<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>-->
+			<Bar>
+				<contentLeft>
+						<Button icon="sap-icon://nav-back" press="onNavBack" id="backButtonOrder" class="headerButton cpg_btnPress"></Button>
+						<Image src="images/LogoSigmaHeader.png" width="3rem" press="goToLaunchPad"></Image>
+					</contentLeft>
+					<contentMiddle>
+						<Title id="hdrTitleOrder" text=""></Title>
+					</contentMiddle>
+					<contentRight>
+						<Label id="idUserHeaderOrder" design="Bold" text="{CurrentUser>/name}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+						<Label id="clockHeaderOrder" design="Bold" text="{Clock>/clock}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+						<Button id="languageIconOrder" icon="sap-icon://hello-world" press="onLanguageIcon" class="headerButton cpg_btnPress" enabled="false"
+							visible="false"></Button>
+						<Button icon="sap-icon://log" press="onLogOut" class="headerButton cpg_btnPress"></Button>
+					</contentRight>
+				</Bar>
+		</customHeader>
+		<content>
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout"
+				labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+				columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlIdentification}" />
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editOrderStep="0" class="cpg_btnTable cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formOrderClass}"/>
+					<Text  text="{NewOrder>/ordenClassDesc}"/>
+					
+					<Label text="{i18n>location}" visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}"/>
+					<Text  text="{NewOrder>/locationDesc}" visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}"/>
+					<Label text="{i18n>equipment}" visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}"/>
+					<Text  text="{NewOrder>/equipmentDesc}" visible="{= (${NewOrder>/ordenClass} !== &apos;PM24&apos;)}"/>
+					
+					<Label text="{i18n>lblSparePartCode}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Text  text="{NewOrder>/Matnr} - {NewOrder>/Desc}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Label text="{i18n>lblQuant}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Text  text="{NewOrder>/Gamng} {NewOrder>/Gmeins}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					
+				</form:content>
+			</form:SimpleForm>
+
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout"
+				labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" emptySpanL="2" emptySpanM="2" emptySpanS="2"
+				columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlInformation}" />
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editOrderStep="1" class="cpg_btnTable cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formDescription}"/>
+					<Text  text="{NewOrder>/description}"/>
+					<Label text="{i18n>formPlaniGroup}"/>
+					<Text text="{NewOrder>/planiGroupDesc}"/>
+					<Label text="{i18n>formActivityClass}"/>
+					<Text text="{NewOrder>/activityClassDesc}"/>
+					<Label text="{i18n>userJobDefinition}"/>
+					<Text text="{NewOrder>/jobDesc}"/>
+					<Label text="{i18n>startDate}"/>
+					<Text text="{path:'NewOrder>/startDate', formatter:'.formatter.dateToText'}"/>
+					<Label text="{i18n>tblColCreationHour}"/>
+					<Text text="{path:'NewOrder>/startHour', formatter:'.formatter.timeToText'}"/>
+					
+					<Label text="{i18n>formFromCenter}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Text text="{NewOrder>/Werksfrom} - {NewOrder>/WerksfromDesc}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Label text="{i18n>formToCenter}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}" />
+					<Text text="{NewOrder>/Werksto} - {NewOrder>/WerksfromDesc}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Label text="{i18n>formFromWarehouse}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Text text="{NewOrder>/Lgortfrom} - {NewOrder>/LgortfromDesc}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Label text="{i18n>formToWarehouse}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+					<Text text="{NewOrder>/Lgortto} - {NewOrder>/LgorttoDesc}" visible="{= (${NewOrder>/ordenClass} === &apos;PM24&apos;)}"/>
+				</form:content>
+			</form:SimpleForm>
+			
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout"
+				labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+				columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlAttachments}" />
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editOrderStep="2" class="cpg_btnTable cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formInsertImage}"/>
+					<UploadCollection id="UploadCollection" uploadButtonInvisible="true" items="{Attachments>/}"
+						maximumFileSize="10" multiple="true" sameFilenameAllowed="true" instantUpload="false" noDataDescription=" ">
+						<items>
+							<UploadCollectionItem documentId="{documentId}" fileName="{Attachments>IFileName}"
+								mimeType="{mimeType}" enableEdit="{settings>/enableEdit}" enableDelete="{settings>/enableDelete}"
+								visibleDelete="false" visibleEdit="false" selected="{selected}">
+							</UploadCollectionItem>
+						</items>
+					</UploadCollection>
+				</form:content>
+			</form:SimpleForm>
+			
+		</content>
+		<footer>
+			<Bar>
+				<contentRight>
+					<Button text="{i18n>btnCreateOrder}" press="handleWizardSubmit" class="cpg_btnPress"/>
+					<Button text="{i18n>globalCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+				</contentRight>
+			</Bar>
+		</footer>
+	</Page>
+</core:FragmentDefinition>

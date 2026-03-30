@@ -1,0 +1,83 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog id="CardFilterDialog" title="{i18n>titleOrderFilters}" contentWidth="45rem">
+		<content>
+			<form:Form editable="true">
+				<form:layout>
+					<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+						emptySpanL="4" emptySpanM="0" emptySpanS="0" singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>startDate}">
+								<form:fields>
+									<DateRangeSelection id="idDateFilter" delimiter="-" dateValue="{path:'/dateValueDRS1'}" displayFormat="dd/MM/yyyy"
+										secondDateValue="{path:'/secondDateValueDRS1'}" change="handleChange"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>alertType}" visible="false">
+								<form:fields>
+									<MultiComboBox id="idAlertTypeFilter" width="500px" items="{TA>/}" selectedKey=" ">
+										<core:Item key="{TA>EXT_CODE}" text="{TA>EXT_CODE} - {TA>DESCRIPTION}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>location}">
+								<form:fields>
+									<MultiComboBox id="idLocationFilter" items="{Location>/}" > <!--selectionFinish="onEndSelLoc"-->
+										<core:Item key="{Location>TPLNR}" text="{Location>TPLNR} -- {Location>PLTXT}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>equipment}">
+								<form:fields>
+									<MultiComboBox id="idEquipmentFilter" items="{Equipment>/}" >
+										<core:Item key="{Equipment>EQUNR}" text="{Equipment>EQUNR} -- {Equipment>SHTXT} {Equipment>TIDNRSELECT}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>status}">
+								<form:fields>
+									<MultiComboBox id="idSatus" width="500px" items="{EA>/}">
+										<core:Item key="{EA>EXT_CODE}" text="{EA>DESCRIPTION}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>failureType}">
+								<form:fields>
+									<MultiComboBox id="idFailureTypeFilter" items="{TF>/}">
+										<core:Item key="{TF>EXT_CODE}" text="{TF>DESCRIPTION}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>alertNumber}">
+								<form:fields>
+									<Input id="idAlertFilter" liveChange="filterByAlert" type="Text" showSuggestion="false"
+										showTableSuggestionValueHelp="false" filterSuggests="false" autocomplete="false" enableSuggestionsHighlighting="false" />
+								</form:fields>
+							</form:FormElement>
+							<!-- nttData ACR - CFES00004094 - INICIO: Nuevo filtro de asignación solo para las tarjetas amarillas -->
+							<form:FormElement label="{i18n>lblAssignation}" visible="{= ${CurrentUser>/TPMYellowCard}}">
+								<form:fields>
+									<MultiComboBox id="idAssignationFilter" items="{ASGN>/}" >
+										<core:Item key="{ASGN>EXT_CODE}" text="{ASGN>DESCRIPTION}"/>
+									</MultiComboBox>
+								</form:fields>
+							</form:FormElement>
+							<!-- nttData ACR - CFES00004094 - FIN -->
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnLoad}" icon="sap-icon://favorite" class="cpg_btnUser cpg_btnPress" press="loadFavoriteListDialog"/>
+			<Button text="{i18n>globalDelete}" icon="sap-icon://favorite" class="cpg_btnUser cpg_btnPress" press="deleteFavoriteSearchDialog"/>
+			<Button text="{i18n>globalSave}" icon="sap-icon://add-favorite" type="Accept" press="saveSearchDialog" class="cpg_btnPress"/>
+			<Button text="{i18n>btnRemoveFilters}" icon="sap-icon://clear-filter" press="clearAllDialogFilters" class="cpg_btnPress"/>
+			<Button text="{i18n>btnSearch}" icon="sap-icon://search" press="searchMultiFilter" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="closeDialog" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,100 @@
+<mvc:View controllerName="CFG.AssetsManagement.controller.InventoryDetail" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:u="sap.ui.unified" height="100%" xmlns="sap.uxap" xmlns:form="sap.ui.layout.form" xmlns:layout="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<m:Page enableScrolling="true" class="detailPage">
+		<m:customHeader>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>
+		</m:customHeader>
+		<m:content>
+			<ObjectPageLayout id="idDetailPage" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true"
+				preserveHeaderStateOnScroll="true">
+				<headerTitle>
+					<ObjectPageDynamicHeaderTitle>
+						<expandedHeading>
+							<m:Title text="{i18n>ttlInventoryDetail}: {InventoryDetail>/IBLNR}" wrapping="true"/> <!--{InventoryDetail>/Qmnum}-->
+						</expandedHeading>
+						<expandedContent>
+							<!--<layout:VerticalLayout class="sapUiSmallMarginBeginEnd">-->
+							<!--	<m:ObjectStatus title="{i18n>tblCenter}" text="{InventoryDetail>/WERKS} - {InventoryDetail>/WERKS_NAME}"/>-->
+							<!--	<m:ObjectStatus title="{i18n>tblWarehouse}" text="{InventoryDetail>/LGORT} - {InventoryDetail>/LGORT_NAME}"/>-->
+							<!--</layout:VerticalLayout>-->
+							<form:Form editable="false">
+								<form:layout>
+									<form:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0"
+										emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false"/>
+								</form:layout>
+								<form:formContainers>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>tblCenter}">
+												<form:fields>
+													<m:Text text="{InventoryDetail>/WERKS} - {InventoryDetail>/WERKS_NAME}"/>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>tblWarehouse}">
+												<form:fields>
+													<m:Text text="{InventoryDetail>/LGORT} - {InventoryDetail>/LGORT_NAME}"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+									<form:FormContainer>
+										<form:formElements>
+											<form:FormElement label="{i18n>tblColCreationUser}">
+												<form:fields>
+													<m:Text text="{InventoryDetail>/CREA_USER} - {InventoryDetail>/CREA_USER_TEXT}"/>
+												</form:fields>
+											</form:FormElement>
+											<form:FormElement label="{i18n>tblColModifyUser}">
+												<form:fields>
+													<m:Text text="{InventoryDetail>/MOD_USER} - {InventoryDetail>/MOD_USER_TEXT}"/>
+												</form:fields>
+											</form:FormElement>
+										</form:formElements>
+									</form:FormContainer>
+								</form:formContainers>
+							</form:Form>
+						</expandedContent>
+						<actions>
+							<m:Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="editPage" class="cpg_btn cpg_btnPress" enabled="{= ${InventoryDetail>/STATUS} !== &apos;PR&apos;}" 
+								visible="{= ${Mode>/mode} === &apos;display&apos;}"/>
+							<!--<m:Button icon="sap-icon://excel-attachment" tooltip="{i18n>globalEdit}" press="printExcel" class="cpg_btn cpg_btnPress" enabled="{= ${InventoryDetail>/STATUS} !== &apos;PR&apos;}" 
+								visible="{= ${Mode>/mode} === &apos;display&apos;}"/>-->
+							<m:Button icon="sap-icon://save" tooltip="{i18n>globalSave}" press="savePage" class="cpg_btn cpg_btnPress" visible="{= ${Mode>/mode} !== &apos;display&apos;}"/>
+							<m:Button icon="sap-icon://decline" tooltip="{i18n>globalCancel}" press="cancelEdition" class="cpg_btn cpg_btnPress" visible="{= ${Mode>/mode} !== &apos;display&apos;}"/>
+							<m:Button icon="sap-icon://print" tooltip="{i18n>btnPrint}" press="printInventory" class="cpg_btn cpg_btnPress" visible="{= ${InventoryDetail>/STATUS} !== &apos;PR&apos;}"/>
+						</actions>
+					</ObjectPageDynamicHeaderTitle>
+				</headerTitle>
+				<sections>
+					<ObjectPageSection id="idInventoryData" title="{i18n>tabInventoryDetail}">
+						<subSections>
+							<ObjectPageSubSection >
+								<blocks>
+									<core:Fragment fragmentName="CFG.AssetsManagement.view.inventoryFragments.InventoryDetailTable" type="XML"/>
+								</blocks>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+				</sections>
+			</ObjectPageLayout>
+		</m:content>
+		<m:footer>
+			<m:OverflowToolbar>
+				<m:content>
+					<m:Button id="btnCountDifferencies" text="{i18n>btnCountDifferencies}" press="sendCountSAP" enabled="{Mode>/modeApprove}" visible="true" class="cpg_btnPress"/>
+					<m:ToolbarSpacer/>
+					<!--<m:Button id="btnSeachMaterial" text="{i18n>btnMaterialSearch}" press="searchInventory" class="cpg_btnPress"/>-->
+					<m:Button id="btnScanCodeBar" text="{i18n>btnMaterialCodeBar}" press="scanMaterial" class="cpg_btnPress"/>
+				</m:content>
+			</m:OverflowToolbar>
+		</m:footer>
+		<m:dependents>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.BusyDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.LanguagePopover" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.inventoryFragments.InventoryPrinterDialog" type="XML"/>
+			<core:Fragment fragmentName="CFG.AssetsManagement.view.inventoryFragments.CountInventoryDialog" type="XML"/>
+			<!--<core:Fragment fragmentName="CFG.AssetsManagement.view.inventoryFragments.SearchMaterialDialog" type="XML"/>-->
+ 		</m:dependents>
+	</m:Page>
+</mvc:View>

@@ -1,0 +1,109 @@
+<core:FragmentDefinition height="100%" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:u="sap.ui.unified"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Page id="wizardReviewPageAlert">
+		<customHeader>
+			<!--<core:Fragment fragmentName="CFG.AssetsManagement.view.fragments.Header" type="XML"/>-->
+			<Bar>
+				<contentLeft>
+					<Button icon="sap-icon://nav-back" press="onNavBack" id="backButtonAlert" class="headerButton cpg_btnPress"></Button>
+					<Image src="images/LogoSigmaHeader.png" width="3rem" press="goToLaunchPad"></Image>
+				</contentLeft>
+				<contentMiddle>
+					<Title id="hdrTitleAlert" text=""></Title>
+				</contentMiddle>
+				<contentRight>
+					<Label id="idUserHeaderAlert" design="Bold" text="{CurrentUser>/name}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+					<Label id="clockHeaderAlert" design="Bold" text="{Clock>/clock}" class="sapUiSmallMarginEnd sapUiSmallMarginBottom cfg_hdrUser"></Label>
+					<Button id="languageIconAlert" icon="sap-icon://hello-world" press="onLanguageIcon" class="headerButton cpg_btnPress" enabled="false"
+						visible="false"></Button>
+					<Button icon="sap-icon://log" press="onLogOut" class="headerButton cpg_btnPress"></Button>
+				</contentRight>
+			</Bar>
+		</customHeader>
+		<content>
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+				labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlIdentification}"/>
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editAlertStep="0" class="cpg_btn cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formFunctionalLocation}"/>
+					<Text text="{NewAlert>/locationDesc}"/>
+					<Label text="{i18n>formEquipment}"/>
+					<Text text="{NewAlert>/equipmentDesc}"/>
+					<Label text="{i18n>formNotificationType}"/>
+					<Text text="{NewAlert>/alertTypeDesc}"/>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+				labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlInformation}"/>
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editAlertStep="1" class="cpg_btn cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formDescription}"/>
+					<Text text="{NewAlert>/description}"/>
+					<Label text="{i18n>formPriority}"/>
+					<Text text="{NewAlert>/priorityDesc}"/>
+					<Label text="{i18n>formStop}"/>
+					<Text text="{NewAlert>/stopDesc}"/>
+					<Label text="{i18n>lblFailureTypeGroup}"/>
+					<Text text="{NewAlert>/failureGroupDesc}"/>
+					<Label text="{i18n>formFailureType}"/>
+					<Text text="{NewAlert>/failureTypeDesc}"/>
+					
+					<Label text="{i18n>whatPurpose}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/whatPurpose}" visible="{visbleModelPhen>/mode}"/>
+					<Label text="{i18n>howMethod}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/howMethod}" visible="{visbleModelPhen>/mode}"/>
+					<Label text="{i18n>whenEvent}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/whenEvent}" visible="{visbleModelPhen>/mode}"/>
+					<Label text="{i18n>wherePlace}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/wherePlace}" visible="{visbleModelPhen>/mode}"/>
+					<Label text="{i18n>whoPerson}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/whoPerson}" visible="{visbleModelPhen>/mode}"/>
+					<Label text="{i18n>whichTrend}" visible="{visbleModelPhen>/mode}"/>
+					<Text text="{breakdownFileModel>/whichTrend}" visible="{visbleModelPhen>/mode}"/>
+					<!--<Label text="{i18n>formDescriptionPhenomenon}" visible="{visbleModelPhen>/mode}"/>-->
+					<!--<Text text="{breakdownFileModel>/formDescriptionPhenomenon}" visible="{visbleModelPhen>/mode}"/>-->
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm minWidth="1024" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+				labelSpanS="12" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+				<form:toolbar>
+					<Toolbar>
+						<Title text="{i18n>ttlAttachments}"/>
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://edit" tooltip="{i18n>globalEdit}" press="goToEditPage" app:editAlertStep="2" class="cpg_btn cpg_btnPress"/>
+					</Toolbar>
+				</form:toolbar>
+				<form:content>
+					<Label text="{i18n>formInsertImage}"/>
+					<UploadCollection id="UploadCollectionAlert" uploadButtonInvisible="true" items="{Attachments>/}" maximumFileSize="10" multiple="true"
+						sameFilenameAllowed="true" instantUpload="false" noDataDescription=" ">
+						<items>
+							<UploadCollectionItem documentId="{documentId}" fileName="{Attachments>IFileName}" mimeType="{Attachments>IAnxTipo}"
+								enableEdit="{settings>/enableEdit}" enableDelete="false" visibleDelete="false" visibleEdit="false" selected="{selected}"></UploadCollectionItem>
+						</items>
+					</UploadCollection>
+				</form:content>
+			</form:SimpleForm>
+		</content>
+		<footer>
+			<Bar>
+				<contentRight>
+					<Button text="{i18n>bntSend}" press="handleWizardSubmit" app:creation="{i18n>txtNewAlert}" class="cpg_btn cpg_btnPress"/>
+					<Button text="{i18n>globalCancel}" press="handleWizardCancel" class="cpg_btnPress"/>
+				</contentRight>
+			</Bar>
+		</footer>
+	</Page>
+</core:FragmentDefinition>

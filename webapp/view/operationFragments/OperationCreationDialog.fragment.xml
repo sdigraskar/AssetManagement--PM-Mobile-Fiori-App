@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" >
+	<Dialog id="OperationCreationDialog" title="{i18n>titleNewOperation}"> 
+		<content>
+			<form:Form editable="true">
+				<form:layout>
+					<form:ResponsiveGridLayout singleContainerFullSize="true"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>tblColDesc}">
+								<form:fields>
+									<Input id="idCreationDescription"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement label="{i18n>lblJob}">
+								<form:fields>
+									<ComboBox id="idCreationOpWork" items="{Workcenter>/}" enabled="{Mode>/modeWorkspace}"> 
+										<core:Item key="{Workcenter>ARBPL}" text="{Workcenter>ARBPL} -- {Workcenter>KTEXT}"/>
+									</ComboBox>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<buttons>
+			<Button text="{i18n>btnCreateOperation}" icon="sap-icon://accept" press="handleSubmit" app:creation="{i18n>txtOperation}" class="cpg_btnPress"/>
+			<Button text="{i18n>btnClose}" icon="sap-icon://decline" press="handleCancel" class="cpg_btnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>
